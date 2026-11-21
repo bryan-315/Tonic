@@ -1,4 +1,4 @@
-/* Styles for the ingredient pages (list, create, edit). Phone first. */
+/* Styles for the ingredient AND recipe pages (list, create, edit). Phone first. */
 
 .page {
     width: 100%;
@@ -59,6 +59,27 @@
 .card:hover,
 .card:focus-visible {
     border-color: var(--third-color);
+}
+
+/* Cards with an optional photo on the left (ingredients and recipes) */
+.cardWithPhoto {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+/* Small square photo. object-fit: cover crops it instead of squashing it. */
+.thumb {
+    flex: 0 0 64px;
+    width: 64px;
+    height: 64px;
+    border-radius: 6px;
+    object-fit: cover;
+}
+
+.cardText {
+    flex: 1;
+    min-width: 0;
 }
 
 .name {

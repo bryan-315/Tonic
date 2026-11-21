@@ -1,5 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
+
+import ImageUploader from './ImageUploader';
+
+// toNumber ("1,5" -> 1.5) and isNumberText are shared with the recipe form
+import { toNumber, isNumberText } from '../utils/numberText';
 
 import styles from '../styles/IngredientForm.module.css';
 
@@ -14,6 +19,7 @@ export const blankIngredientForm = {
     protein: '',
     carbs: '',
     fat: '',
+    imageUrl: '', // '' = no photo
 };
 
 // Turn an ingredient from the server into form values.
@@ -25,16 +31,9 @@ export const ingredientToForm = (ingredient) => ({
     protein: ingredient.protein === null ? '' : String(ingredient.protein),
     carbs: ingredient.carbs === null ? '' : String(ingredient.carbs),
     fat: ingredient.fat === null ? '' : String(ingredient.fat),
+    // Ingredients saved before photos existed don't have this field at all
+    imageUrl: ingredient.imageUrl || '',
 });
-
-// Text from an input -> number. Accepts "1,5" too (phone keyboards in some languages use commas).
-// Returns NaN for text that isn't a number ("abc", "12g").
-const toNumber = (text) => Number(text.trim().replace(',', '.'));
-
-// true if the text is a real number. Must be checked BEFORE sending:
-// JSON can't hold NaN, so JSON.stringify quietly turns it into null,
-// and the server would save "abc" as a blank instead of complaining.
-const isNumberText = (text) => Number.isFinite(toNumber(text));
 
 // The number boxes, with the names used in error messages
 const MACRO_FIELDS = [
@@ -56,11 +55,16 @@ const formToPayload = (form) => ({
     protein: form.protein.trim() === '' ? null : toNumber(form.protein),
     carbs: form.carbs.trim() === '' ? null : toNumber(form.carbs),
     fat: form.fat.trim() === '' ? null : toNumber(form.fat),
+    imageUrl: form.imageUrl || null,
 });
 
-// The ingredient form. The page that uses it decides what "save" does (create or edit):
+// The ingredient form. Whoever uses it decides what "save" does (create or edit):
 // onSubmit(payload) should throw an Error with a message if saving fails.
-const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
+//
+// onCancel is optional. By default Cancel goes back a page, which is right on the
+// ingredient pages. Inside the recipe form's picker, going back would LEAVE the recipe,
+// so the picker passes its own onCancel that just closes the panel.
+const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel }) => {
     const [form, setForm] = useState(initialData);
     const [error, setError] = useState('');
     const [saving, setSaving] = useState(false);
@@ -70,6 +74,14 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
     useEffect(() => {
         setForm(initialData);
     }, [initialData]);
+
+    // useCallback: the uploader uses this inside its own hook, so keep it the same function
+    // between renders (see RecipeForm.js for the longer explanation)
+    const handleImageUpload = useCallback((url) => {
+        setForm((prev) => ({ ...prev, imageUrl: url }));
+    }, []);
+
+    const handleCancel = onCancel || (() => navigate(-1));
 
     // For the simple text boxes (name, calories, protein, carbs, fat)
     const handleChange = (e) => {
@@ -234,6 +246,20 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
                 </div>
             </fieldset>
 
+            {/* Photo (optional): the same Cloudinary uploader as recipes */}
+            <div className={styles.photo}>
+                <ImageUploader imageUrl={form.imageUrl} onUpload={handleImageUpload} />
+                {form.imageUrl && (
+                    <button
+                        type="button"
+                        className={styles.cancelBtn}
+                        onClick={() => setForm((prev) => ({ ...prev, imageUrl: '' }))}
+                    >
+                        Remove photo
+                    </button>
+                )}
+            </div>
+
             {/* role="alert" makes screen readers announce the error */}
             {error && <p className={styles.error} role="alert">{error}</p>}
 
@@ -241,7 +267,7 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
                 <button type="submit" className={styles.submitBtn} disabled={saving}>
                     {saving ? 'Saving…' : submitLabel}
                 </button>
-                <button type="button" className={styles.cancelBtn} onClick={() => navigate(-1)}>
+                <button type="button" className={styles.cancelBtn} onClick={handleCancel}>
                     Cancel
                 </button>
             </div>

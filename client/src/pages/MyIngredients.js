@@ -73,10 +73,19 @@ const MyIngredients = () => {
                 <ul className={styles.list}>
                     {ingredients.map((ingredient) => (
                         <li key={ingredient._id}>
-                            <Link to={`/ingredients/${ingredient._id}/edit`} className={styles.card}>
-                                <p className={styles.name}>{ingredient.name}</p>
-                                <p className={styles.serving}>{servingText(ingredient.serving)}</p>
-                                <p className={styles.macros}>{macrosText(ingredient)}</p>
+                            <Link
+                                to={`/ingredients/${ingredient._id}/edit`}
+                                className={`${styles.card} ${styles.cardWithPhoto}`}
+                            >
+                                {ingredient.imageUrl && (
+                                    // alt="" because the name right next to it already says what it is
+                                    <img src={ingredient.imageUrl} alt="" className={styles.thumb} />
+                                )}
+                                <div className={styles.cardText}>
+                                    <p className={styles.name}>{ingredient.name}</p>
+                                    <p className={styles.serving}>{servingText(ingredient.serving)}</p>
+                                    <p className={styles.macros}>{macrosText(ingredient)}</p>
+                                </div>
                             </Link>
                         </li>
                     ))}

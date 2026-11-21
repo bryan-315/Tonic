@@ -1,6 +1,7 @@
 // Shared database connection, opened once when the server starts (see db.js)
 const { db } = require("../db");
 const { ObjectId } = require("mongodb");
+const validateImageUrl = require("./validateImageUrl");
 
 // Checks and cleans a recipe sent by the browser. Two parts:
 //   1. validateRecipe(body)               -> is the data the right SHAPE? (no database needed)
@@ -22,7 +23,6 @@ const MAX_NAME_LENGTH = 100;
 const MAX_LINES = 100;
 const MAX_UNIT_LENGTH = 20;
 const MAX_DESCRIPTION_LENGTH = 5000;
-const MAX_URL_LENGTH = 500;
 const MIN_PORTIONS = 2;
 const MAX_PORTIONS = 50;
 const MAX_PORTION_NAME_LENGTH = 20;
@@ -84,15 +84,9 @@ const validateRecipe = (body) => {
         }
     }
 
-    // --- imageUrl: optional link to the uploaded photo ---
-    // Not sent / null / "" -> no photo. Otherwise it must be a normal https link.
-    let cleanImageUrl = null;
-    if (imageUrl !== undefined && imageUrl !== null && imageUrl !== "") {
-        if (typeof imageUrl !== "string" || !imageUrl.startsWith("https://") || imageUrl.length > MAX_URL_LENGTH) {
-            return { error: "Invalid photo link." };
-        }
-        cleanImageUrl = imageUrl;
-    }
+    // --- imageUrl: optional link to the uploaded photo (same rule as ingredients) ---
+    const cleanImageUrl = validateImageUrl(imageUrl);
+    if (cleanImageUrl.error) return cleanImageUrl;
 
     // --- portions: optional { count, name } ---
     // Not sent / null -> the recipe is one whole thing (no portions).
@@ -126,7 +120,7 @@ const validateRecipe = (body) => {
             name: cleanName,
             lines: cleanLines,
             description: cleanDescription,
-            imageUrl: cleanImageUrl,
+            imageUrl: cleanImageUrl.value,
             portions: cleanPortions,
         },
     };

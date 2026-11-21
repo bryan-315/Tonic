@@ -59,7 +59,8 @@ const Sidebar = ({ children }) => {
                             </NavLink>
                         </li>
                         <li>
-                            <NavLink to={`/user/${  user._id}/drinks`} 
+                            {/* The real recipes. The old drink pages (All Recipes, Liked) go away in step 4e. */}
+                            <NavLink to="/recipes"
                             className={({ isActive }) =>
                                 `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                             }>

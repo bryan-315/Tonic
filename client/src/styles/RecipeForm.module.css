@@ -1,0 +1,118 @@
+/* Extra styles for the recipe form. The shared form look (inputs, boxes, buttons)
+   comes from IngredientForm.module.css. Phone first. */
+
+/* --- Ingredient lines --- */
+
+.lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* One line: name + kcal + ✕ on top, amount + unit below.
+   Two rows because one row is too cramped on a phone. */
+.line {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #333;
+}
+.line:last-child {
+    border-bottom: none;
+    margin-bottom: 0.5rem;
+}
+
+.lineTop {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.lineName,
+.lineNameDeleted {
+    flex: 1;
+    min-width: 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* An ingredient that no longer exists: greyed out */
+.lineNameDeleted {
+    font-weight: normal;
+    font-style: italic;
+    opacity: 0.55;
+}
+
+.lineKcal {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    white-space: nowrap;
+}
+
+.lineInputs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+}
+
+.amountInput {
+    flex: 0 0 6rem;
+}
+
+.unitSelect {
+    flex: 1;
+    min-width: 0;
+}
+
+/* --- Totals --- */
+
+.totals {
+    margin: 0 0 1.25rem;
+}
+
+/* Whole recipe + per portion: stacked on phones */
+.totalsRow {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.skipped {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: #E5C07B;
+}
+
+/* --- Portions --- */
+
+.portionsRow {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.portionsCount {
+    flex: 0 0 6rem;
+}
+
+.portionsName {
+    flex: 1;
+}
+
+/* --- Description --- */
+
+.description {
+    min-height: 8rem;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+.counter {
+    align-self: flex-end;
+    font-size: 0.75rem;
+    opacity: 0.7;
+}
+
+/* Wider screens: the two totals boxes side by side */
+@media (min-width: 600px) {
+    .totalsRow {
+        flex-direction: row;
+    }
+}

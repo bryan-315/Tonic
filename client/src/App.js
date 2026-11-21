@@ -13,6 +13,10 @@ import Signup from './pages/Signup';
 import MyIngredients from './pages/MyIngredients';
 import CreateIngredient from './pages/CreateIngredient';
 import EditIngredient from './pages/EditIngredient';
+// Recipes
+import MyRecipes from './pages/MyRecipes';
+import CreateRecipe from './pages/CreateRecipe';
+import EditRecipe from './pages/EditRecipe';
 // Drinks
 import CreateDrink from './pages/CreateDrink';
 import DrinkPage from './pages/DrinkPage';
@@ -51,6 +55,10 @@ const App = () => {
                         <Route path='/ingredients' element={<MyIngredients />} />
                         <Route path='/ingredients/new' element={<CreateIngredient />} />
                         <Route path='/ingredients/:id/edit' element={<EditIngredient />} />
+                        {/* Recipes */}
+                        <Route path='/recipes' element={<MyRecipes />} />
+                        <Route path='/recipes/new' element={<CreateRecipe />} />
+                        <Route path='/recipes/:id/edit' element={<EditRecipe />} />
                         {/* Drinks */}
                         <Route path='/create' element={<CreateDrink />} />
                         <Route path='/all-drinks' element={<AllDrinks />} />

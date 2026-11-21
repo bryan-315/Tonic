@@ -9,8 +9,11 @@
 // {
 //   name: "Whey",
 //   serving: [{ amount: 1, unit: "scoop" }, { amount: 30, unit: "g" }],
-//   calories: 120, protein: 24, carbs: 3, fat: null
+//   calories: 120, protein: 24, carbs: 3, fat: null,
+//   imageUrl: "https://res.cloudinary.com/..."   (optional)
 // }
+
+const validateImageUrl = require("./validateImageUrl");
 
 // Limits so nobody can save absurdly long text or huge lists.
 // (Numbers have no upper limit: a big number is odd but still a number.)
@@ -38,7 +41,7 @@ const validateIngredient = (body) => {
     if (!body || typeof body !== "object") {
         return { error: "Missing ingredient data." };
     }
-    const { name, serving, calories, protein, carbs, fat } = body;
+    const { name, serving, calories, protein, carbs, fat, imageUrl } = body;
 
     // --- name: required text ---
     // Type check BEFORE .trim(), otherwise a number or undefined would crash
@@ -90,6 +93,10 @@ const validateIngredient = (body) => {
     const cleanFat = cleanOptionalMacro(fat, "Fat");
     if (cleanFat.error) return cleanFat;
 
+    // --- imageUrl: optional photo (same rule as recipes) ---
+    const cleanImageUrl = validateImageUrl(imageUrl);
+    if (cleanImageUrl.error) return cleanImageUrl;
+
     // Everything passed: only these fields get saved, anything extra in the body is ignored
     return {
         value: {
@@ -99,6 +106,7 @@ const validateIngredient = (body) => {
             protein: cleanProtein.value,
             carbs: cleanCarbs.value,
             fat: cleanFat.value,
+            imageUrl: cleanImageUrl.value,
         },
     };
 };

@@ -130,7 +130,7 @@ Tasks (built 2026-11-20):
 
 Build steps (each tested and committed on its own):
 - [x] **4a** Server: recipes API + one shared macro-math function (well tested): `client/src/utils/macros.js` + `macros.test.js` (run `yarn test` in `client/`)
-- [ ] **4b** Recipe form (pick ingredients, amount + unit, live totals) + My Recipes list
+- [x] **4b** Recipe form (pick ingredients, amount + unit, live totals) + My Recipes list, plus ingredient photos and "+ New ingredient" inside the picker
 - [ ] **4c** Recipe page: adjust amounts without saving, reset, portions
 - [ ] **4d** Ingredient delete dialog (used in recipes → delete / keep / cancel), soft delete, block removing a used unit
 - [ ] **4e** Remove drinks: pages, likes, badge, old data; rename sidebar; update home page
@@ -153,8 +153,10 @@ Build steps (each tested and committed on its own):
 - The panel lists all my ingredients with a **search box** on top; tap rows to select (✓), then **"Add 3 ingredients"**
 - Ingredients already in the recipe show an "in recipe" tag but can still be picked
 - A newly added line is pre-filled with the ingredient's **first unit and its amount** (Whey → `1 scoop`, Oats → `100 g`)
+- Changing a line's unit does **not** convert the amount (`1 scoop` → `1 g`); the totals jump so the user notices (decided 2026-11-21)
 - Totals update live while editing
-- Missing ingredient: for now, just a link to "New ingredient" (creating one inside the form is a future idea)
+- Missing ingredient: **"+ New ingredient"** in the picker opens the ingredient form as another layer on top, so the recipe isn't lost. After saving, it's back in the picker already ✓ selected (decided 2026-11-21)
+- Ingredients can have an optional photo too (same uploader and rule as recipes). It shows on My Ingredients cards and as a small picture at the right of each picker row (decided 2026-11-21)
 
 *Showing numbers*
 - Calories as whole numbers (`412 kcal`), grams with 1 decimal (`31.5 g`); rounding is display-only, saved values stay exact
@@ -245,7 +247,6 @@ Done when:
 
 ## Ideas (not planned yet)
 
-- Create a new ingredient from inside the recipe form, without leaving it
 - Reorder ingredient lines in a recipe (drag and drop)
 - Formatting (bold, lists) in the recipe description
 - Several photos per recipe
