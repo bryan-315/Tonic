@@ -305,7 +305,7 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save', recipeIngredi
                                 name="portionsCount"
                                 value={form.portionsCount}
                                 onChange={handleChange}
-                                placeholder="0"
+                                placeholder="1"
                             />
                         </label>
                         <label className={`${formStyles.field} ${styles.portionsName}`}>

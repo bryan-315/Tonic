@@ -183,7 +183,7 @@ const RecipePage = () => {
                         inputMode="numeric"
                         value={adjusted.portionsCount}
                         onChange={handlePortionsChange}
-                        placeholder="–"
+                        placeholder="1"
                     />
                     <span className={formStyles.label}>{portionWord}</span>
                 </label>
@@ -193,6 +193,12 @@ const RecipePage = () => {
                     </p>
                 )}
 
+                {/* h4: it's a heading INSIDE the "Adjust for today" section (an h3) */}
+                <h4 className={styles.linesTitle}>Ingredients</h4>
+                {/* A recipe can be left empty when its last ingredient is deleted (step 4d) */}
+                {adjusted.lines.length === 0 && (
+                    <p className={formStyles.hint}>No ingredients yet. Add some with Edit.</p>
+                )}
                 <RecipeLines
                     lines={adjusted.lines}
                     ingredientsById={ingredientsById}

@@ -42,6 +42,13 @@
     font-size: 1.1rem;
 }
 
+/* "Ingredients", above the lines. A bit smaller than the section title,
+   with space above so it doesn't stick to the portions box. */
+.linesTitle {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1rem;
+}
+
 .resetBtn {
     min-height: 44px;
     padding: 0 1rem;
