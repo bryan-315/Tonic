@@ -91,7 +91,7 @@ Done when:
 - [x] I can add more units for the same serving ("+ add unit"), e.g. `1 scoop` = `30 g` = `2 tbsp`
 - [x] Units are typed by me (scoop, g, ml, cup, slice...) and can't repeat within one ingredient
 - [x] Only calories are required; protein, carbs and fat are optional (so beginners can start with just calories)
-- [ ] A blank optional macro counts as 0 in totals (totals arrive with recipes, Feature 4)
+- [x] A blank optional macro counts as 0 in totals (totals arrive with recipes, Feature 4)
 - [x] Amounts must be more than 0; macros can't be negative (no upper limit)
 - [x] Ingredient names are unique per user, ignoring capitals (different users can share names)
 
@@ -99,16 +99,16 @@ Done when:
 
 Done when:
 - [x] Editing an ingredient lets me add or remove units
-- [ ] I can't remove a unit that a recipe still uses (or I get a clear warning) (Feature 4)
+- [x] I can't remove a unit that a recipe still uses (or I get a clear warning) (Feature 4)
 
 **Story 2.3:** As a user, I want to choose what happens to my recipes when I delete an ingredient they use.
 
 Done when:
 - [x] If no recipe uses it: a simple "Delete Whey?" confirm
-- [ ] If recipes use it, I'm asked: "Whey is used in 2 recipes (Shake, Pancakes)." **[Delete from recipes too] [Keep it in recipes] [Cancel]** (Feature 4)
-- [ ] "Delete from recipes too" removes it everywhere (those recipes' totals change) (Feature 4)
-- [ ] "Keep it in recipes" hides it from my ingredient list, but recipes still show it and count its macros; it just can't be opened or edited (Feature 4)
-- [ ] "Keep" is done with a **soft delete** (`deleted: true`), not a real delete (Feature 4)
+- [x] If recipes use it, I'm asked: "Whey is used in 2 recipes (Shake, Pancakes)." **[Delete from recipes too] [Keep it in recipes] [Cancel]** (Feature 4)
+- [x] "Delete from recipes too" removes it everywhere (those recipes' totals change) (Feature 4)
+- [x] "Keep it in recipes" hides it from my ingredient list, but recipes still show it and count its macros; it just can't be opened or edited (Feature 4)
+- [x] "Keep" is done with a **soft delete** (`deleted: true`), not a real delete (Feature 4)
 - [x] I can see a list of my ingredients
 - [x] I can edit and delete my ingredients
 
@@ -132,7 +132,7 @@ Build steps (each tested and committed on its own):
 - [x] **4a** Server: recipes API + one shared macro-math function (well tested): `client/src/utils/macros.js` + `macros.test.js` (run `yarn test` in `client/`)
 - [x] **4b** Recipe form (pick ingredients, amount + unit, live totals) + My Recipes list, plus ingredient photos and "+ New ingredient" inside the picker
 - [x] **4c** Recipe page: adjust amounts without saving, reset, portions (cards open it; Edit is a button on it)
-- [ ] **4d** Ingredient delete dialog (used in recipes → delete / keep / cancel), soft delete, block removing a used unit
+- [x] **4d** Ingredient delete dialog (used in recipes → delete / keep / cancel), soft delete, block removing a used unit. A recipe left with no ingredients is kept (empty); kept ingredients show as "Whey (deleted)" (decided 2026-11-22)
 - [x] **4e** Remove drinks: pages, likes, badge, old data; rename sidebar; update home page (moved up: done before 4c/4d). Checked on a narrow phone screen; fixed the footer being wider than the screen.
 
 **Design decisions (grilling session, 2026-11-21):**
@@ -166,15 +166,15 @@ Build steps (each tested and committed on its own):
 - Change any line's amount or unit, **and the portion count** ("made 5 instead of 6"), without saving; totals update instantly; **Reset** goes back to the saved recipe
 
 *Deleted ingredients and deleting recipes*
-- A "kept" (soft-deleted) ingredient shows greyed out as "(deleted ingredient)": its amount/unit can still be changed or the line removed, but it can't be opened and isn't in the picker
+- A "kept" (soft-deleted) ingredient shows greyed out with its name, e.g. "Whey (deleted)" (decided 2026-11-22): its amount/unit can still be changed or the line removed, but it can't be opened and isn't in the picker
 - Deleting a recipe: a simple "Delete Chili? This can't be undone." confirm
 
 **Story 4.1:** As a user, I want to build a recipe from my saved ingredients and amounts, so I can see its total calories and protein.
 
 Done when:
-- [ ] I can create, edit and delete recipes as described above
-- [ ] Recipe page and card show totals (calories, protein, carbs, fat), calculated from the ingredients
-- [ ] A blank optional macro counts as 0 in totals
+- [x] I can create, edit and delete recipes as described above
+- [x] Recipe page and card show totals (calories, protein, carbs, fat), calculated from the ingredients
+- [x] A blank optional macro counts as 0 in totals
 
 **Story 4.2:** As a user, I want to change amounts (and the portion count) on a recipe page and see new totals instantly, without editing the saved recipe.
 
@@ -183,8 +183,8 @@ Done when:
 **Story 4.4:** As a meal prepper, I want to say a recipe makes several portions (e.g. 6 burritos), so I can see and log the macros for one portion.
 
 Done when:
-- [ ] By default a recipe shows totals for the whole thing
-- [ ] With portions set, it also shows macros per portion (total ÷ 6)
+- [x] By default a recipe shows totals for the whole thing
+- [x] With portions set, it also shows macros per portion (total ÷ 6)
 - [ ] In the diary I can log portions (e.g. "2 burritos") (Feature 5)
 
 ---

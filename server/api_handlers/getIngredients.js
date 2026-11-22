@@ -8,7 +8,9 @@ const getIngredients = async (req, res) => {
     try {
         const ingredients = await db
             .collection("ingredients")
-            .find({ ownerId: req.userId })
+            // $ne = "not equal": leave out "kept" (soft deleted) ingredients.
+            // { deleted: { $ne: true } } also matches ingredients with no `deleted` field at all.
+            .find({ ownerId: req.userId, deleted: { $ne: true } })
             // Same collation as the duplicate check, so "apple" and "Banana" sort A to Z
             // together instead of all capitals first
             .collation(NAME_COLLATION)

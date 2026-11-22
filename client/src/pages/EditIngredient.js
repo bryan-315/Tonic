@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 
 import Loading from '../components/Loading';
 import IngredientForm, { ingredientToForm } from '../components/IngredientForm';
+import DeleteIngredientDialog from '../components/DeleteIngredientDialog';
 
 import styles from '../styles/Ingredients.module.css';
 
@@ -16,6 +17,8 @@ const EditIngredient = () => {
 
     const [ingredient, setIngredient] = useState(null); // the saved ingredient (null = loading)
     const [formData, setFormData] = useState(null);     // the same data, as form text
+    const [usedIn, setUsedIn] = useState([]);           // recipes using it: [{ _id, name, onlyThisIngredient }]
+    const [dialogOpen, setDialogOpen] = useState(false); // the "used in recipes" pop-up
     const [error, setError] = useState('');
     const [deleting, setDeleting] = useState(false);
     // Depend on the ID, not the whole user object (see MyIngredients.js for why)
@@ -32,6 +35,7 @@ const EditIngredient = () => {
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.message || 'Could not load this ingredient.');
                 setIngredient(data.ingredient);
+                setUsedIn(data.usedIn);
                 setFormData(ingredientToForm(data.ingredient));
             } catch (err) {
                 setError(err.message === 'Failed to fetch'
@@ -56,24 +60,45 @@ const EditIngredient = () => {
         navigate('/ingredients');
     };
 
-    const handleDelete = async () => {
-        // Simple confirm for now. In Feature 4 (recipes) this becomes the
-        // "used in 2 recipes" choice, since deleting will affect recipes.
-        if (!window.confirm(`Delete ${ingredient.name}? This can't be undone.`)) return;
-
+    // Send the delete. `choice` is "remove" or "keep" when recipes use it, otherwise undefined.
+    const sendDelete = async (choice) => {
         setDeleting(true);
         try {
-            const res = await authFetch(`/api/ingredients/${id}`, { method: 'DELETE' });
+            const url = choice ? `/api/ingredients/${id}?recipes=${choice}` : `/api/ingredients/${id}`;
+            const res = await authFetch(url, { method: 'DELETE' });
             const data = await res.json();
+
+            // 409 = a recipe started using it since this page loaded (e.g. in another tab).
+            // The server sends the up-to-date list, so show the pop-up with it.
+            if (res.status === 409 && data.usedIn) {
+                setUsedIn(data.usedIn);
+                setDialogOpen(true);
+                setDeleting(false);
+                return;
+            }
             if (!res.ok) throw new Error(data.message || 'Could not delete this ingredient.');
 
-            toast.success(`${ingredient.name} deleted`);
+            toast.success(data.message);
             navigate('/ingredients');
         } catch (err) {
             toast.error(err.message);
             setDeleting(false);
         }
     };
+
+    const handleDelete = () => {
+        // Not used in any recipe: the simple confirm is enough
+        if (usedIn.length === 0) {
+            if (window.confirm(`Delete ${ingredient.name}? This can't be undone.`)) sendDelete();
+            return;
+        }
+        // Used in recipes: ask what should happen to them
+        setDialogOpen(true);
+    };
+
+    // useCallback: the pop-up uses this inside its own useEffect (for the Escape key),
+    // so it should be the SAME function on every render
+    const closeDialog = useCallback(() => setDialogOpen(false), []);
 
     if (!user) {
         return (
@@ -115,7 +140,23 @@ const EditIngredient = () => {
                 >
                     {deleting ? 'Deleting…' : 'Delete ingredient'}
                 </button>
+                {/* Said up front, so the pop-up isn't a surprise */}
+                {usedIn.length > 0 && (
+                    <p className={styles.serving}>
+                        Used in {usedIn.length} recipe{usedIn.length === 1 ? '' : 's'}: {usedIn.map((r) => r.name).join(', ')}
+                    </p>
+                )}
             </div>
+
+            {dialogOpen && (
+                <DeleteIngredientDialog
+                    name={ingredient.name}
+                    usedIn={usedIn}
+                    onChoose={sendDelete}
+                    onCancel={closeDialog}
+                    busy={deleting}
+                />
+            )}
         </div>
     );
 };

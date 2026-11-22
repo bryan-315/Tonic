@@ -15,8 +15,9 @@ const createIngredient = async (req, res) => {
 
         // Block duplicate names for the SAME user, ignoring upper/lowercase.
         // Two different users can both have a "Whey".
+        // A "kept" (soft deleted) Whey doesn't count: it's gone from your list, so you can make a new one.
         const duplicate = await ingredients.findOne(
-            { ownerId: req.userId, name: value.name },
+            { ownerId: req.userId, name: value.name, deleted: { $ne: true } },
             { collation: NAME_COLLATION }
         );
         if (duplicate) {

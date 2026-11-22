@@ -2,6 +2,7 @@
 const { db } = require("../db");
 const { validateIngredient, NAME_COLLATION } = require("../helpers/validateIngredient");
 const findOwnIngredient = require("../helpers/findOwnIngredient");
+const { recipesUsingIngredient } = require("../helpers/recipesUsingIngredient");
 
 // PATCH /api/ingredients/:id  (protected by requireAuth, so req.userId is the logged-in user)
 // The edit form always sends the WHOLE ingredient, so it goes through the exact same
@@ -23,16 +24,48 @@ const editIngredient = async (req, res) => {
         const ingredients = db.collection("ingredients");
 
         // 3. Renaming to a name you already use? (ignore THIS ingredient itself,
-        //    so saving "Whey" without renaming it isn't flagged as a duplicate)
+        //    so saving "Whey" without renaming it isn't flagged as a duplicate,
+        //    and ignore "kept" (soft deleted) ingredients, which are gone from your list)
         const duplicate = await ingredients.findOne(
-            { ownerId: req.userId, name: value.name, _id: { $ne: found.ingredient._id } },
+            {
+                ownerId: req.userId,
+                name: value.name,
+                _id: { $ne: found.ingredient._id },
+                deleted: { $ne: true },
+            },
             { collation: NAME_COLLATION }
         );
         if (duplicate) {
             return res.status(409).json({ status: 409, message: `You already have an ingredient called "${duplicate.name}".` });
         }
 
-        // 4. Save
+        // 4. Removing a unit a recipe still uses? Block it: the recipe's "1 scoop" line
+        //    would have no way to be calculated. (Renaming a unit counts as removing it.)
+        const newUnits = value.serving.map((row) => row.unit);
+        const removedUnits = found.ingredient.serving
+            .map((row) => row.unit)
+            .filter((unit) => !newUnits.includes(unit));
+
+        if (removedUnits.length > 0) {
+            const recipes = await recipesUsingIngredient(found.ingredient._id, req.userId);
+            // Find the first removed unit that some recipe uses, and which recipes use it.
+            // .equals() compares ObjectIds by value (=== would compare the objects themselves).
+            for (const unit of removedUnits) {
+                const usingIt = recipes.filter((recipe) =>
+                    recipe.lines.some((line) => line.ingredientId.equals(found.ingredient._id) && line.unit === unit)
+                );
+                if (usingIt.length > 0) {
+                    const names = usingIt.map((recipe) => recipe.name).join(", ");
+                    const which = usingIt.length === 1 ? "that recipe" : "those recipes";
+                    return res.status(409).json({
+                        status: 409,
+                        message: `Can't remove "${unit}": ${names} ${usingIt.length === 1 ? "uses" : "use"} it. Change ${which} first.`,
+                    });
+                }
+            }
+        }
+
+        // 5. Save
         const updated = { ...value, updatedAt: new Date() };
         await ingredients.updateOne({ _id: found.ingredient._id }, { $set: updated });
 

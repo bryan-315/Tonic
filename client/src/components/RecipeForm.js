@@ -28,6 +28,10 @@ export const MAX_PORTIONS = 50;
 let nextLineKey = 1;
 const newLineKey = () => nextLineKey++;
 
+// Default for the recipeIngredients prop. Defined once out here, so it's the same
+// empty list on every render (a new [] each time would look like a "change" to React).
+const NO_INGREDIENTS = [];
+
 // An empty form, used by the create page.
 // Like the ingredient form, inputs hold TEXT; it's turned into numbers when saving.
 export const blankRecipeForm = {
@@ -89,7 +93,11 @@ const formToPayload = (form) => ({
 
 // The recipe form, shared by the create and edit pages.
 // The page decides what "save" does: onSubmit(payload) should throw an Error with a message if it fails.
-const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
+//
+// recipeIngredients (edit page only): the ingredients the saved recipe uses, as sent with the recipe.
+// They can include "kept" (soft deleted) ingredients, which /api/ingredients leaves out.
+// They're used for the line names and the math, but never offered in the picker.
+const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save', recipeIngredients = NO_INGREDIENTS }) => {
     // Hooks first, before any early return
     const { authFetch } = useAuth();
     const navigate = useNavigate();
@@ -132,8 +140,10 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
         setForm((prev) => ({ ...prev, imageUrl: url }));
     }, []);
 
-    // { id: ingredient } for quick lookups (see macros.js)
-    const byId = indexById(ingredients || []);
+    // { id: ingredient } for quick lookups (see macros.js).
+    // The recipe's own ingredients go first, then the fresh list: when an ID is in both,
+    // the later one wins, so a normal ingredient always uses its latest data.
+    const byId = indexById([...recipeIngredients, ...(ingredients || [])]);
 
     // Live totals, recalculated on every keystroke.
     // Lines whose amount isn't a number yet are skipped (and counted in `skipped`).

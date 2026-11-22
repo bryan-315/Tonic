@@ -1,0 +1,113 @@
+/* The "used in recipes" delete pop-up. Phone first:
+   on a phone it sits at the bottom of the screen (easy to reach with a thumb),
+   on a wider screen it's a box in the middle. */
+
+/* Dark see-through layer over the whole page, above the sidebar (z-index 100) */
+.backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: flex-end; /* box at the bottom on phones */
+    justify-content: center;
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.box {
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto; /* a long recipe list scrolls inside the box */
+    padding: 1.25rem 1rem 1rem;
+    box-sizing: border-box;
+    border-radius: 12px 12px 0 0;
+    background-color: var(--bg-color);
+    border-top: 1px solid #333;
+}
+
+.title {
+    margin: 0 0 0.5rem;
+    font-size: 1.25rem;
+}
+
+.text {
+    margin: 0;
+}
+
+.recipes {
+    margin: 0.35rem 0 1rem;
+    padding-left: 1.25rem;
+    line-height: 1.5;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.choices {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Each choice is a big button: a bold name, then a line saying what it does */
+.choice {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.75rem;
+    box-sizing: border-box;
+    border: 1px solid #444;
+    border-radius: 8px;
+    background-color: #1C1C1C;
+    color: var(--text-color);
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.choice:hover:not(:disabled) {
+    border-color: var(--third-color);
+}
+.choice:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.choiceName {
+    font-weight: bold;
+}
+
+.choiceText {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* Same yellow as the "lines aren't counted" note on the recipe form */
+.warning {
+    font-size: 0.85rem;
+    color: #E5C07B;
+}
+
+.cancelBtn {
+    min-height: 48px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
+}
+.cancelBtn:hover:not(:disabled) {
+    background-color: #2A2A2A;
+}
+
+/* Wider screens: a box in the middle instead of a sheet at the bottom */
+@media (min-width: 600px) {
+    .backdrop {
+        align-items: center;
+    }
+    .box {
+        max-width: 440px;
+        border-radius: 12px;
+        border: 1px solid #333;
+    }
+}

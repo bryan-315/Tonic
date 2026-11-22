@@ -22,8 +22,12 @@ const RecipeLines = ({ lines, ingredientsById, onLineChange, onRemoveLine, isCha
     <ul className={styles.lines}>
         {lines.map((line, index) => {
             const ing = ingredientsById[line.ingredientId];
-            // undefined = the ingredient was deleted (4d will keep these properly)
-            const name = ing ? ing.name : '(deleted ingredient)';
+            // Three cases:
+            // - normal ingredient
+            // - "kept" ingredient (deleted: true): its macros still count, shown greyed with its name
+            // - undefined: really deleted before "keep" existed, so its macros are gone
+            const name = !ing ? '(deleted ingredient)' : ing.deleted ? `${ing.name} (deleted)` : ing.name;
+            const greyed = !ing || ing.deleted;
             const macros = lineMacros(ing, numberOrNaN(line.amount), line.unit);
             const units = ing ? ing.serving.map((row) => row.unit) : [];
             // A unit removed from the ingredient after it was used: keep it visible
@@ -35,7 +39,7 @@ const RecipeLines = ({ lines, ingredientsById, onLineChange, onRemoveLine, isCha
             return (
                 <li key={line.key} className={changed ? `${styles.line} ${styles.changed}` : styles.line}>
                     <div className={styles.lineTop}>
-                        <span className={ing ? styles.lineName : styles.lineNameDeleted}>
+                        <span className={greyed ? styles.lineNameDeleted : styles.lineName}>
                             {name}
                         </span>
                         {/* kcal for this line, or a dash while the amount isn't a number */}

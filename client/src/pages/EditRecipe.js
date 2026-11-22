@@ -16,6 +16,8 @@ const EditRecipe = () => {
 
     const [recipe, setRecipe] = useState(null);     // the saved recipe (null = loading)
     const [formData, setFormData] = useState(null); // the same data, as form text
+    // The ingredients it uses, including "kept" ones the normal ingredient list leaves out
+    const [recipeIngredients, setRecipeIngredients] = useState([]);
     const [error, setError] = useState('');
     const [deleting, setDeleting] = useState(false);
     // Depend on the ID, not the whole user object (see MyIngredients.js for why)
@@ -32,6 +34,7 @@ const EditRecipe = () => {
                 const data = await res.json();
                 if (!res.ok) throw new Error(data.message || 'Could not load this recipe.');
                 setRecipe(data.recipe);
+                setRecipeIngredients(data.ingredients);
                 setFormData(recipeToForm(data.recipe));
             } catch (err) {
                 setError(err.message === 'Failed to fetch'
@@ -105,6 +108,7 @@ const EditRecipe = () => {
                 initialData={formData}
                 onSubmit={handleUpdate}
                 submitLabel="Save changes"
+                recipeIngredients={recipeIngredients}
             />
 
             <div className={styles.dangerZone}>
