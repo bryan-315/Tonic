@@ -1,5 +1,9 @@
 .footer {
-    width: 100%;    
+    width: 100%;
+    /* border-box: the padding goes INSIDE the 100% width. Without it, the padding is added
+       on top (100% + 2rem), the footer sticks out past the right edge of a phone screen,
+       and the whole page becomes a bit wider than the phone. */
+    box-sizing: border-box;
     background-color: #1A1A1A;      /* match navbar background */
     color: var(--text-color);
     text-align: center;

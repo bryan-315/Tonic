@@ -4,7 +4,7 @@ const About = () => (
     <div className={styles.page}>
         <h2 className={styles.title}>About Tonic</h2>
         <p className={styles.text}>
-            Tonic is a macro tracker for people who lift and cook. Save the foods you use with
+            Tonic is a macro tracker for people who want to stay on top of their diets. Save the foods you use with
             their macros, build your recipes from them, and see exactly what's in a meal, for the
             whole pot or one portion.
         </p>

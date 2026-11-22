@@ -22,7 +22,8 @@ const CreateRecipe = () => {
         if (!res.ok) throw new Error(data.message || 'Could not save the recipe.');
 
         toast.success(`${data.recipe.name} saved!`);
-        navigate('/recipes');
+        // Show the new recipe. `replace` so Back doesn't return to a filled-in "New recipe" form.
+        navigate(`/recipes/${data.recipe._id}`, { replace: true });
     };
 
     if (!user) {

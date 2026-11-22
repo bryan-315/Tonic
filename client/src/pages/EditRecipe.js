@@ -53,7 +53,10 @@ const EditRecipe = () => {
         if (!res.ok) throw new Error(data.message || 'Could not save your changes.');
 
         toast.success(`${data.recipe.name} updated!`);
-        navigate('/recipes');
+        // Back to the recipe page, which loads the saved recipe fresh.
+        // `replace` swaps the edit page out of the browser history, so the phone's
+        // Back button doesn't return to this (already saved) form.
+        navigate(`/recipes/${id}`, { replace: true });
     };
 
     const handleDelete = async () => {

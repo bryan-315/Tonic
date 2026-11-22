@@ -1,0 +1,69 @@
+/* The ingredient lines of a recipe (form and recipe page). Phone first. */
+
+.lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* One line: name + kcal (+ ✕) on top, amount + unit below.
+   Two rows because one row is too cramped on a phone. */
+.line {
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #333;
+}
+.line:last-child {
+    border-bottom: none;
+    margin-bottom: 0.5rem;
+}
+
+/* Recipe page: a line that's different from the saved recipe.
+   A coloured bar on the left, and the padding moves the content off the bar. */
+.changed {
+    padding-left: 0.6rem;
+    border-left: 3px solid var(--third-color);
+}
+
+.lineTop {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    /* Same height with or without the ✕ button, so the form and the page line up */
+    min-height: 44px;
+}
+
+.lineName,
+.lineNameDeleted {
+    flex: 1;
+    min-width: 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+/* An ingredient that no longer exists: greyed out */
+.lineNameDeleted {
+    font-weight: normal;
+    font-style: italic;
+    opacity: 0.55;
+}
+
+.lineKcal {
+    font-size: 0.85rem;
+    opacity: 0.8;
+    white-space: nowrap;
+}
+
+.lineInputs {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.35rem;
+}
+
+.amountInput {
+    flex: 0 0 6rem;
+}
+
+.unitSelect {
+    flex: 1;
+    min-width: 0;
+}

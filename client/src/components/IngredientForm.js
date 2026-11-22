@@ -152,7 +152,6 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel 
                     name="name"
                     value={form.name}
                     onChange={handleChange}
-                    placeholder="e.g. Whey protein"
                     maxLength={100}
                     autoComplete="off"
                 />
@@ -178,7 +177,7 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel 
                             inputMode="decimal"
                             value={row.amount}
                             onChange={(e) => handleServingChange(index, 'amount', e.target.value)}
-                            placeholder="1"
+                            placeholder="Amount"
                             aria-label={`Amount ${index + 1}`}
                         />
                         <input
@@ -188,7 +187,7 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel 
                             list="unit-suggestions"
                             value={row.unit}
                             onChange={(e) => handleServingChange(index, 'unit', e.target.value)}
-                            placeholder={index === 0 ? 'scoop' : 'g'}
+                            placeholder={index === 0 ? 'Unit' : 'g'}
                             maxLength={20}
                             autoCapitalize="none"
                             aria-label={`Unit ${index + 1}`}
@@ -226,7 +225,7 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel 
                     <label className={styles.field}>
                         <span className={styles.label}>Calories <span className={styles.unit}>kcal</span></span>
                         <input className={styles.input} type="text" inputMode="decimal"
-                            name="calories" value={form.calories} onChange={handleChange} placeholder="120" />
+                            name="calories" value={form.calories} onChange={handleChange} />
                     </label>
                     <label className={styles.field}>
                         <span className={styles.label}>Protein <span className={styles.unit}>g · optional</span></span>

@@ -131,9 +131,9 @@ Tasks (built 2026-11-20):
 Build steps (each tested and committed on its own):
 - [x] **4a** Server: recipes API + one shared macro-math function (well tested): `client/src/utils/macros.js` + `macros.test.js` (run `yarn test` in `client/`)
 - [x] **4b** Recipe form (pick ingredients, amount + unit, live totals) + My Recipes list, plus ingredient photos and "+ New ingredient" inside the picker
-- [ ] **4c** Recipe page: adjust amounts without saving, reset, portions
+- [x] **4c** Recipe page: adjust amounts without saving, reset, portions (cards open it; Edit is a button on it)
 - [ ] **4d** Ingredient delete dialog (used in recipes → delete / keep / cancel), soft delete, block removing a used unit
-- [x] **4e** Remove drinks: pages, likes, badge, old data; rename sidebar; update home page (moved up: done before 4c/4d). Still to check: Home, top bar and sidebar on a narrow phone screen.
+- [x] **4e** Remove drinks: pages, likes, badge, old data; rename sidebar; update home page (moved up: done before 4c/4d). Checked on a narrow phone screen; fixed the footer being wider than the screen.
 
 **Design decisions (grilling session, 2026-11-21):**
 

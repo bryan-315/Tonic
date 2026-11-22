@@ -80,12 +80,12 @@ const MyRecipes = () => {
                 </p>
             )}
 
-            {/* 4. Results. For now a card opens the edit page; the recipe page comes in step 4c. */}
+            {/* 4. Results. A card opens the recipe page (view + adjust); editing is a button there. */}
             {!error && recipes && recipes.length > 0 && (
                 <ul className={pageStyles.list}>
                     {recipes.map((recipe) => (
                         <li key={recipe._id}>
-                            <Link to={`/recipes/${recipe._id}/edit`} className={`${pageStyles.card} ${pageStyles.cardWithPhoto}`}>
+                            <Link to={`/recipes/${recipe._id}`}className={`${pageStyles.card} ${pageStyles.cardWithPhoto}`}>
                                 {recipe.imageUrl && (
                                     // alt="" because the recipe name right next to it already says what it is
                                     <img src={recipe.imageUrl} alt="" className={pageStyles.thumb} />

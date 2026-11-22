@@ -6,18 +6,20 @@ import Loading from './Loading';
 import ImageUploader from './ImageUploader';
 import IngredientPicker from './IngredientPicker';
 import MacroTotals from './MacroTotals';
-import { toNumber, isNumberText } from '../utils/numberText';
-import { lineMacros, recipeTotals, perPortion, indexById, formatKcal } from '../utils/macros';
+import RecipeLines from './RecipeLines';
+import { toNumber, isNumberText, numberOrNaN } from '../utils/numberText';
+import { recipeTotals, perPortion, indexById } from '../utils/macros';
 
 // The general form look (inputs, boxes, buttons) is shared with the ingredient form.
 // RecipeForm.module.css only adds what's special here (ingredient lines, portions...).
 import formStyles from '../styles/IngredientForm.module.css';
 import styles from '../styles/RecipeForm.module.css';
 
-// Same limits as the server (server/helpers/validateRecipe.js)
+// Same limits as the server (server/helpers/validateRecipe.js).
+// The portion limits are exported because the recipe page checks them too.
 const MAX_DESCRIPTION_LENGTH = 5000;
-const MIN_PORTIONS = 2;
-const MAX_PORTIONS = 50;
+export const MIN_PORTIONS = 2;
+export const MAX_PORTIONS = 50;
 
 // Every line needs a unique "key" so React can tell lines apart.
 // The ingredient ID isn't enough (the same ingredient can be in a recipe twice),
@@ -53,12 +55,17 @@ export const recipeToForm = (recipe) => ({
     portionsName: recipe.portions && recipe.portions.name !== 'portion' ? recipe.portions.name : '',
 });
 
-// The amount box's text -> a number for the math. Not a number (yet) -> NaN,
-// which the macro functions treat as "can't calculate this line".
-const amountOf = (line) => (isNumberText(line.amount) ? toNumber(line.amount) : NaN);
+// Live totals for lines whose amounts are still TEXT (form and recipe page).
+// An amount that isn't a number (yet) becomes NaN, so that line is skipped and counted.
+// Returns { totals, skipped } like recipeTotals in macros.js.
+export const textLinesTotals = (lines, ingredientsById) =>
+    recipeTotals(
+        lines.map((line) => ({ ...line, amount: numberOrNaN(line.amount) })),
+        ingredientsById
+    );
 
 // true if the portions box holds a whole number from 2 to 50
-const isValidPortions = (text) => {
+export const isValidPortions = (text) => {
     if (!isNumberText(text)) return false;
     const n = toNumber(text);
     return Number.isInteger(n) && n >= MIN_PORTIONS && n <= MAX_PORTIONS;
@@ -130,10 +137,7 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
 
     // Live totals, recalculated on every keystroke.
     // Lines whose amount isn't a number yet are skipped (and counted in `skipped`).
-    const { totals, skipped } = recipeTotals(
-        form.lines.map((line) => ({ ...line, amount: amountOf(line) })),
-        byId
-    );
+    const { totals, skipped } = textLinesTotals(form.lines, byId);
     const portionsOk = isValidPortions(form.portionsCount);
     const portion = portionsOk ? perPortion(totals, toNumber(form.portionsCount)) : null;
     const portionName = form.portionsName.trim() || 'portion';
@@ -144,9 +148,7 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
         setForm((prev) => ({ ...prev, [name]: value }));
     };
 
-    // Change the amount or unit of one line.
-    // Changing the unit does NOT convert the amount (decided 2026-11-21):
-    // "1 scoop" switched to g becomes "1 g", and the totals jump so you notice.
+    // Change the amount or unit of one line (the unit is NOT converted, see RecipeLines.js)
     const handleLineChange = (key, field, value) => {
         setForm((prev) => ({
             ...prev,
@@ -190,7 +192,7 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
             return;
         }
         // findIndex (not .some) so the message can say WHICH line is wrong
-        const badIndex = form.lines.findIndex((line) => !(amountOf(line) > 0));
+        const badIndex = form.lines.findIndex((line) => !(numberOrNaN(line.amount) > 0));
         if (badIndex !== -1) {
             const ing = byId[form.lines[badIndex].ingredientId];
             const name = ing ? ing.name : 'deleted ingredient';
@@ -236,7 +238,6 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
                         name="name"
                         value={form.name}
                         onChange={handleChange}
-                        placeholder="e.g. Chicken burritos"
                         maxLength={100}
                         autoComplete="off"
                     />
@@ -250,67 +251,13 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
                         <p className={formStyles.hint}>No ingredients yet. Add the first one below.</p>
                     )}
 
-                    <ul className={styles.lines}>
-                        {form.lines.map((line, index) => {
-                            const ing = byId[line.ingredientId];
-                            // undefined = the ingredient was deleted (4d will keep these properly)
-                            const name = ing ? ing.name : '(deleted ingredient)';
-                            const macros = lineMacros(ing, amountOf(line), line.unit);
-                            const units = ing ? ing.serving.map((row) => row.unit) : [];
-                            // A unit removed from the ingredient after it was used: keep it visible
-                            // in the dropdown so the line doesn't silently change. Saving will
-                            // show the server's "doesn't have the unit" message.
-                            const unitMissing = !units.includes(line.unit);
-
-                            return (
-                                <li key={line.key} className={styles.line}>
-                                    <div className={styles.lineTop}>
-                                        <span className={ing ? styles.lineName : styles.lineNameDeleted}>
-                                            {name}
-                                        </span>
-                                        {/* kcal for this line, or a dash while the amount isn't a number */}
-                                        <span className={styles.lineKcal}>
-                                            {macros ? formatKcal(macros.calories) : '–'}
-                                        </span>
-                                        <button
-                                            type="button"
-                                            className={formStyles.removeBtn}
-                                            onClick={() => removeLine(line.key)}
-                                            aria-label={`Remove line ${index + 1} (${name})`}
-                                        >
-                                            ✕
-                                        </button>
-                                    </div>
-                                    <div className={styles.lineInputs}>
-                                        <input
-                                            className={`${formStyles.input} ${styles.amountInput}`}
-                                            type="text"
-                                            inputMode="decimal"
-                                            value={line.amount}
-                                            onChange={(e) => handleLineChange(line.key, 'amount', e.target.value)}
-                                            aria-label={`Amount of ${name}`}
-                                        />
-                                        {/* Only this ingredient's own units can be picked */}
-                                        <select
-                                            className={`${formStyles.input} ${styles.unitSelect}`}
-                                            value={line.unit}
-                                            onChange={(e) => handleLineChange(line.key, 'unit', e.target.value)}
-                                            aria-label={`Unit for ${name}`}
-                                        >
-                                            {units.map((unit) => (
-                                                <option key={unit} value={unit}>{unit}</option>
-                                            ))}
-                                            {unitMissing && (
-                                                <option value={line.unit}>
-                                                    {ing ? `${line.unit} (removed)` : line.unit}
-                                                </option>
-                                            )}
-                                        </select>
-                                    </div>
-                                </li>
-                            );
-                        })}
-                    </ul>
+                    {/* Name, kcal, amount and unit for each line (shared with the recipe page) */}
+                    <RecipeLines
+                        lines={form.lines}
+                        ingredientsById={byId}
+                        onLineChange={handleLineChange}
+                        onRemoveLine={removeLine}
+                    />
 
                     <button type="button" className={formStyles.addBtn} onClick={() => setPickerOpen(true)}>
                         + Add ingredient
@@ -348,7 +295,7 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save' }) => {
                                 name="portionsCount"
                                 value={form.portionsCount}
                                 onChange={handleChange}
-                                placeholder="6"
+                                placeholder="0"
                             />
                         </label>
                         <label className={`${formStyles.field} ${styles.portionsName}`}>

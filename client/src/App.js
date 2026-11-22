@@ -16,6 +16,7 @@ import EditIngredient from './pages/EditIngredient';
 import MyRecipes from './pages/MyRecipes';
 import CreateRecipe from './pages/CreateRecipe';
 import EditRecipe from './pages/EditRecipe';
+import RecipePage from './pages/RecipePage';
 import NotFound from './pages/NotFound';
 
 // Component imports
@@ -51,6 +52,9 @@ const App = () => {
                         {/* Recipes */}
                         <Route path='/recipes' element={<MyRecipes />} />
                         <Route path='/recipes/new' element={<CreateRecipe />} />
+                        {/* React Router picks the most specific match, so "/recipes/new" above
+                            still wins over ":id" (it won't think "new" is a recipe ID) */}
+                        <Route path='/recipes/:id' element={<RecipePage />} />
                         <Route path='/recipes/:id/edit' element={<EditRecipe />} />
                         {/* "*" matches any other address: show a friendly "not found" page */}
                         <Route path='*' element={<NotFound />} />

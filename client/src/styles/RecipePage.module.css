@@ -1,0 +1,83 @@
+/* The recipe page (view + adjust for today). Phone first.
+   Page width and the header come from Ingredients.module.css,
+   inputs from IngredientForm.module.css, the totals boxes from RecipeForm.module.css. */
+
+/* "← My Recipes" at the top: a big enough area to tap */
+.back {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 0.5rem;
+    color: var(--third-color);
+}
+
+/* The photo fills the width but doesn't take over the whole phone screen */
+.photo {
+    display: block;
+    width: 100%;
+    max-height: 260px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.section {
+    margin-bottom: 1.5rem;
+    padding: 1rem;
+    border: 1px solid #333;
+    border-radius: 8px;
+}
+
+/* Section title on the left, Reset on the right */
+.sectionHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 44px;
+}
+
+.sectionTitle {
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.resetBtn {
+    min-height: 44px;
+    padding: 0 1rem;
+    border: 1px solid var(--third-color);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--third-color);
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.resetBtn:hover {
+    background-color: #2A2A2A;
+}
+
+/* "Makes [6] × burrito" on one row */
+.portions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0.5rem 0;
+}
+
+.portionsInput {
+    flex: 0 0 4.5rem;
+    text-align: center;
+}
+
+/* The portions box when it's different from the saved recipe */
+.inputChanged {
+    border-color: var(--third-color);
+}
+
+/* pre-wrap keeps the line breaks the user typed (normal HTML would squash them) */
+.description {
+    margin: 0.5rem 0 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.6;
+}

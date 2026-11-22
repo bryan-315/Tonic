@@ -1,66 +1,7 @@
 /* Extra styles for the recipe form. The shared form look (inputs, boxes, buttons)
    comes from IngredientForm.module.css. Phone first. */
 
-/* --- Ingredient lines --- */
-
-.lines {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-
-/* One line: name + kcal + ✕ on top, amount + unit below.
-   Two rows because one row is too cramped on a phone. */
-.line {
-    padding: 0.5rem 0;
-    border-bottom: 1px solid #333;
-}
-.line:last-child {
-    border-bottom: none;
-    margin-bottom: 0.5rem;
-}
-
-.lineTop {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-}
-
-.lineName,
-.lineNameDeleted {
-    flex: 1;
-    min-width: 0;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-/* An ingredient that no longer exists: greyed out */
-.lineNameDeleted {
-    font-weight: normal;
-    font-style: italic;
-    opacity: 0.55;
-}
-
-.lineKcal {
-    font-size: 0.85rem;
-    opacity: 0.8;
-    white-space: nowrap;
-}
-
-.lineInputs {
-    display: flex;
-    gap: 0.5rem;
-    margin-top: 0.35rem;
-}
-
-.amountInput {
-    flex: 0 0 6rem;
-}
-
-.unitSelect {
-    flex: 1;
-    min-width: 0;
-}
+/* The ingredient lines have their own file: RecipeLines.module.css */
 
 /* --- Totals --- */
 

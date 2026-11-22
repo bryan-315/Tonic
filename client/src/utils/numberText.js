@@ -11,3 +11,9 @@ export const toNumber = (text) => Number(text.trim().replace(',', '.'));
 // JSON can't hold NaN, so JSON.stringify quietly turns it into null,
 // and the server would save "abc" as a blank instead of complaining.
 export const isNumberText = (text) => text.trim() !== '' && Number.isFinite(toNumber(text));
+
+// Text from an input -> a number for live math, or NaN if it isn't one (yet).
+// Blank also gives NaN (not 0), so a line the user is still typing isn't counted as "0 g".
+// The macro functions treat NaN as "can't calculate this line" (see macros.js).
+// Used for the live totals on the recipe form and the recipe page.
+export const numberOrNaN = (text) => (isNumberText(text) ? toNumber(text) : NaN);
