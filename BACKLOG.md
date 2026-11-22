@@ -133,7 +133,7 @@ Build steps (each tested and committed on its own):
 - [x] **4b** Recipe form (pick ingredients, amount + unit, live totals) + My Recipes list, plus ingredient photos and "+ New ingredient" inside the picker
 - [ ] **4c** Recipe page: adjust amounts without saving, reset, portions
 - [ ] **4d** Ingredient delete dialog (used in recipes → delete / keep / cancel), soft delete, block removing a used unit
-- [ ] **4e** Remove drinks: pages, likes, badge, old data; rename sidebar; update home page
+- [x] **4e** Remove drinks: pages, likes, badge, old data; rename sidebar; update home page (moved up: done before 4c/4d). Still to check: Home, top bar and sidebar on a narrow phone screen.
 
 **Design decisions (grilling session, 2026-11-21):**
 
@@ -238,8 +238,8 @@ Done when:
 
 ## Small fixes and cleanup
 
-- [ ] Rename `Error` component imports to `ErrorMessage` in every file
-- [ ] Remove unused imports (e.g. `bcrypt` in `editDrink.js`)
+- [x] Rename `Error` component imports to `ErrorMessage` in every file (only drink pages used it; removed in 4e)
+- [x] Remove unused imports (e.g. `bcrypt` in `editDrink.js`) (drink files removed in 4e)
 - [ ] Check that every `useEffect` lists what it uses
 - [ ] Decide whether to keep blocking "tonic" in usernames
 
@@ -250,6 +250,9 @@ Done when:
 - Reorder ingredient lines in a recipe (drag and drop)
 - Formatting (bold, lists) in the recipe description
 - Several photos per recipe
+- Bottom tab bar instead of the sidebar on phones (Diary / Recipes / Ingredients), once the diary exists
+- Home page becomes "Today" (the diary page) once the diary exists
+- Search box on My Recipes / My Ingredients if the lists get long
 - Make Tonic installable on phones (PWA: home-screen icon, full screen)
 - Real phone app with React Native, using the same server
 - Daily goals (e.g. 180 g protein) with a progress bar

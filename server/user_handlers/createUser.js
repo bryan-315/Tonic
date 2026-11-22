@@ -53,7 +53,6 @@ const createUser = async (req, res) => {
             username: cleanUsername,
             email: cleanEmail,
             password: hashedPassword,
-            likedDrinks: [],
         };
 
         //remove password before sending back to client

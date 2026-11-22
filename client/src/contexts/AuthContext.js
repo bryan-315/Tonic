@@ -104,9 +104,8 @@ export const AuthProvider = ({ children }) => {
     }, []);
 
     return (
-        // setUser is still shared because the like button updates user.likedDrinks.
-        // For logging in and out, use login() and logout().
-        <AuthContext.Provider value={{ user, setUser, token, login, logout, authFetch }}>
+        // Pages log in and out with login() and logout(); setUser stays private to this file
+        <AuthContext.Provider value={{ user, token, login, logout, authFetch }}>
             {children}
         </AuthContext.Provider>
     );

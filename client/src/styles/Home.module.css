@@ -1,103 +1,115 @@
-/* Wrapper to add extra left padding so content isn’t too close to sidebar */
-.homeWrapper {
+/* Home page. Phone first: these base styles are for a narrow screen. */
+
+.page {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 1.5rem 1rem;
+    box-sizing: border-box;
+}
+
+.title {
+    margin: 0 0 1rem;
+    font-size: 1.6rem;
+    line-height: 1.25;
+}
+
+/* --- Logged out --- */
+
+.hero {
+    margin-bottom: 1.5rem;
+}
+
+.text {
+    margin: 0;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+/* Sign up + Log in: full width and stacked on phones */
+.buttons {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    padding-left: 1rem;
+    gap: 0.5rem;
 }
 
-/* Hero section: stacked headings on a colored background */
-.hero {
-    background-color: var(--second-color);
-    color: var(--text-color);
-    padding: 4.5rem 1rem;
-}
-.hero h2 {
-    margin: 0.5rem 0;
-    font-size: 2rem;
-    line-height: 1.2;
-}
-
-/* Quick Links: responsive grid of cards */
-.quickLinks {
+.primaryBtn,
+.secondaryBtn {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
-    gap: 1rem;
-    padding: 4rem 1rem;
-    margin-bottom: 2rem
-}
-
-.card {
-    background-color: var(--text-color);
-    color: var(--bg-color);
-    padding: 1rem 1.5rem;
-    border-radius: 8px;
-    text-decoration: none;
-    font-size: 1.1rem;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    transition: transform 0.2s, box-shadow 0.2s;
-}
-.card:hover {
-    transform: scale(1.03);
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-    }
-    
-  /* Welcome heading for logged-in users */
-.welcome {
-    text-align: center;
-    font-size: 1.5rem;
-    margin: 1rem 0;
-    color: var(--text-color);
-}
-
-  /* Call-to-Action section: full-width colored band */
-.cta {
-    background-color: var(--third-color);
-    color: var(--text-color);
-    text-align: center;
-    padding: 4rem 1rem;
-}
-.cta h2 {
-    margin: 0 0 1rem;
-    font-size: 1.75rem;
-}
-
-.btnPrimary {
-    background-color: var(--text-color);
-    color: var(--bg-color);
-    padding: 0.75rem 1.5rem;
-    border: none;
-    border-radius: 4px;
+    min-height: 48px;
+    border-radius: 6px;
     font-size: 1rem;
-    text-decoration: none;
-    display: inline-block;
-    transition: background 0.2s, transform 0.2s;
-}
-.btnPrimary:hover {
-    background-color: rgba(204, 194, 177, 0.9);
-    transform: translateY(-2px);
 }
 
-  /* Responsive tweaks */
-@media (max-width: 600px) {
-    .hero h2 {
-        font-size: 1.5rem;
-    }
-    .card {
-        width: 100%;          /* make cards full-width on mobile */
-        text-align: center;
-    }
-    .welcome {
-        font-size: 1.25rem;
-    }
-    .cta h2 {
-        font-size: 1.5rem;
-    }
-    .btnPrimary {
-        width: 100%;          /* full-width button on mobile */
-        padding: 0.75rem;
-    }
+.primaryBtn {
+    background-color: var(--second-color);
+    color: #fff;
+}
+.primaryBtn:hover {
+    background-color: var(--third-color);
+    color: var(--bg-color);
 }
 
+.secondaryBtn {
+    border: 1px solid #444;
+    color: var(--text-color);
+}
+.secondaryBtn:hover {
+    border-color: var(--third-color);
+}
 
+/* --- Logged in --- */
+
+.sections {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+/* One big card per section */
+.sectionCard {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 1.25rem 1rem;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    background-color: #1C1C1C;
+    color: var(--text-color);
+}
+.sectionCard:hover,
+.sectionCard:focus-visible {
+    border-color: var(--third-color);
+}
+
+.sectionName {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--third-color);
+}
+
+.sectionText {
+    font-size: 0.9rem;
+    opacity: 0.8;
+}
+
+/* Wider screens: buttons and cards side by side */
+@media (min-width: 600px) {
+    .page {
+        padding: 2.5rem 2rem;
+    }
+    .title {
+        font-size: 2rem;
+    }
+    .buttons,
+    .sections {
+        flex-direction: row;
+    }
+    .primaryBtn,
+    .secondaryBtn,
+    .sectionCard {
+        flex: 1;
+    }
+}

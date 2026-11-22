@@ -37,29 +37,9 @@ const Sidebar = ({ children }) => {
                         </span>}
                         </NavLink>
                     </li>
-                    <li>
-                        <NavLink to="/all-drinks" 
-                        className={({ isActive }) =>
-                            `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
-                        }>
-                            <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
-                            All Recipes
-                            </span>
-                        </NavLink>
-                    </li>
+                    {/* Recipes and ingredients are private, so these links only show when logged in */}
                     {user && <>
                         <li>
-                            <NavLink to="/ingredients"
-                            className={({ isActive }) =>
-                                `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
-                            }>
-                                <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
-                                    My Ingredients
-                                </span>
-                            </NavLink>
-                        </li>
-                        <li>
-                            {/* The real recipes. The old drink pages (All Recipes, Liked) go away in step 4e. */}
                             <NavLink to="/recipes"
                             className={({ isActive }) =>
                                 `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
@@ -69,14 +49,13 @@ const Sidebar = ({ children }) => {
                                 </span>
                             </NavLink>
                         </li>
-                        
                         <li>
-                            <NavLink to="/liked-drinks" 
+                            <NavLink to="/ingredients"
                             className={({ isActive }) =>
                                 `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                             }>
                                 <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
-                                    Liked Recipes
+                                    My Ingredients
                                 </span>
                             </NavLink>
                         </li>

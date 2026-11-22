@@ -2,7 +2,7 @@
 
 Tonic is a personal macro-tracking recipe app for people who lift and cook. Users save their own ingredients with macros, build recipes from them (the app calculates totals), and log what they eat in a diary with adjustable amounts. Following friends is optional and secondary.
 
-It started as a cocktail-sharing app for a web dev bootcamp final project; the cocktail code is being replaced step by step. See `BACKLOG.md` for the goal and plan.
+It started as a cocktail-sharing app for a web dev bootcamp final project; the cocktail code was removed in Feature 4 (step 4e). See `BACKLOG.md` for the goal and plan.
 
 The owner is relearning web development after a year away, so clarity matters more than cleverness.
 
@@ -11,7 +11,8 @@ The owner is relearning web development after a year away, so clarity matters mo
 - `client/`: React 19 (Create React App), React Router 7, CSS Modules, react-hot-toast, Cloudinary for image uploads
 - `server/`: Express 5, MongoDB (Atlas), bcrypt
   - `server.js`: routes
-  - `api_handlers/`: one file per drink/recipe endpoint
+  - `api_handlers/`: one file per ingredient/recipe endpoint
+  - `helpers/`: shared validation and "is it yours?" checks
   - `user_handlers/`: signup and login
   - `db.js`: the shared MongoDB client
 - Database name: `tonic`
@@ -83,7 +84,7 @@ The client proxies `/api` and `/user` requests to port 8000.
 
 **Style**
 - Use `===` / `!==`, not `==` / `!=`.
-- Commit messages: start with a present-tense verb, around 50–70 characters (e.g. `fix crash on My Recipes when user has no drinks`).
+- Commit messages: start with a present-tense verb, around 50–70 characters (e.g. `fix crash on My Recipes when user has no recipes`).
 
 ## Planned work
 

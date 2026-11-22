@@ -8,7 +8,6 @@ import About from './pages/About';
 // Users
 import Login from './pages/Login';
 import Signup from './pages/Signup';
-//import Profile from './pages/Profile';
 // Ingredients
 import MyIngredients from './pages/MyIngredients';
 import CreateIngredient from './pages/CreateIngredient';
@@ -17,13 +16,7 @@ import EditIngredient from './pages/EditIngredient';
 import MyRecipes from './pages/MyRecipes';
 import CreateRecipe from './pages/CreateRecipe';
 import EditRecipe from './pages/EditRecipe';
-// Drinks
-import CreateDrink from './pages/CreateDrink';
-import DrinkPage from './pages/DrinkPage';
-import AllDrinks from './pages/AllDrinks';
-import UserCreations from './pages/UserCreations';
-import LikedDrinks from './pages/LikedDrinks';
-import EditDrink from './pages/EditDrink';
+import NotFound from './pages/NotFound';
 
 // Component imports
 import Navbar from './components/Navbar';
@@ -59,14 +52,8 @@ const App = () => {
                         <Route path='/recipes' element={<MyRecipes />} />
                         <Route path='/recipes/new' element={<CreateRecipe />} />
                         <Route path='/recipes/:id/edit' element={<EditRecipe />} />
-                        {/* Drinks */}
-                        <Route path='/create' element={<CreateDrink />} />
-                        <Route path='/all-drinks' element={<AllDrinks />} />
-                        <Route path='/user/:userId/drinks' element={<UserCreations />} />
-                        <Route path='/liked-drinks' element={<LikedDrinks />} />
-                        <Route path='/drinks/:drinkId' element={<DrinkPage />} />
-                        <Route path='/drinks/:drinkId/edit' element={<EditDrink />} />
-                        {/* Add more routes as needed */}
+                        {/* "*" matches any other address: show a friendly "not found" page */}
+                        <Route path='*' element={<NotFound />} />
                     </Routes>
                 </main>
                 <Footer />

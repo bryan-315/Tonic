@@ -1,22 +1,24 @@
+import styles from '../styles/Home.module.css';
 
-const About = () => {
-    return (
-        <div>
-            <h2>About Us</h2>
-            <p>
-                This is a simple place to record any drink idea
-                you have — save it for yourself or share it so
-                others can give it a try. Whether it's a smoothie,
-                mocktail, latte, cocktail or even food recipes,
-                it's all welcome here.
-            </p>
-            <p>
-                Thank you for taking the time
-                to visit my website. Take it at your own pace,
-                experiment, and enjoy.
-            </p>
-        </div>
-    );
-}
+const About = () => (
+    <div className={styles.page}>
+        <h2 className={styles.title}>About Tonic</h2>
+        <p className={styles.text}>
+            Tonic is a macro tracker for people who lift and cook. Save the foods you use with
+            their macros, build your recipes from them, and see exactly what's in a meal, for the
+            whole pot or one portion.
+        </p>
+        <br />
+        <p className={styles.text}>
+            Only calories are required, so it's easy to start. Add protein, carbs and fat whenever
+            you want more detail.
+        </p>
+        <br />
+        <p className={styles.text}>
+            Tonic started as a cocktail-sharing app for a web development bootcamp, and is being
+            rebuilt step by step. Thanks for visiting.
+        </p>
+    </div>
+);
 
 export default About;

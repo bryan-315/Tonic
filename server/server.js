@@ -20,16 +20,6 @@ const {
     getOneRecipe,
     editRecipe,
     deleteRecipe,
-    getAllDrinks,
-    getOneDrink,
-    getUserDrinks,
-    getLikedDrinks,
-    createDrink,
-    editDrink,
-    likeDrink,
-    unlikeDrink,
-    deleteDrink
-
 } = require("./api_handlers/api_handlers.js");
 
 // Other handlers
@@ -81,19 +71,6 @@ App.get("/api/recipes", requireAuth, getRecipes);                // my recipes
 App.get("/api/recipes/:id", requireAuth, getOneRecipe);
 App.patch("/api/recipes/:id", requireAuth, editRecipe);
 App.delete("/api/recipes/:id", requireAuth, deleteRecipe);
-
-// Drinks (old cocktail routes, replaced by recipes in Feature 4)
-App.post("/api/drinks", createDrink);
-App.get("/api/drinks", getAllDrinks);
-App.get("/api/drinks/:drinkId", getOneDrink);
-App.get("/api/user/:userId/liked", getLikedDrinks);
-App.get("/api/user/:userId/drinks", getUserDrinks);
-
-App.patch("/api/drinks/:drinkId", editDrink);
-App.patch("/api/drinks/:drinkId/like", likeDrink);
-App.patch("/api/drinks/:drinkId/unlike", unlikeDrink);
-
-App.delete("/api/drinks/:drinkId", deleteDrink);
 
 // Users endpoints
 App.post("/user/signup", createUser);
