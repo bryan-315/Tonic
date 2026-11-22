@@ -222,6 +222,50 @@ Done when:
 
 **Story 5.6:** As a user, I want to edit or delete any block on a day if I made a mistake.
 
+**Story 5.7:** As a user, I want my diary to work with no signal (gym basement, grocery store, a sleeping server), and still be backed up so I can't lose it.
+
+Done when:
+- [ ] Diary changes save on the phone first, with or without a connection
+- [ ] Changes are backed up to the server when online, and other devices can load the diary
+- [ ] The diary page shows a backup note ("✓ Backed up" / "2 changes waiting" / "Log in again to back up")
+- [ ] I can view my recipes and ingredients offline, and pick them when logging a meal
+
+**Story 5.8:** As a user, I want Log out to warn me before it throws away diary changes that aren't backed up yet.
+
+**Offline design decisions (grilling session, 2026-11-22):**
+
+*Why phone first*
+- The diary is written on the go, so it must work with no signal. Recipes and ingredients are set up at home, so viewing them offline is enough.
+- Same pattern as Paprika (recipes) and Day One (journal): data on the device, a server for backup and other devices.
+- The big calorie trackers are mostly online because their food database is huge. Tonic's data is the user's own and small, so offline is much easier here.
+
+*Diary (phone first, server as backup)*
+- Every diary change saves on the phone first; no spinner, no "network error"
+- The phone keeps **every** diary day (text is tiny). A new device downloads the whole diary once.
+- Backup is sent: right after a change (if online), when the connection comes back, and when the app opens. Tapping the backup note retries.
+- Backup note on the diary page: on trial, remove it if it's annoying
+- Two devices changed the same thing: **the newest change wins, block by block** (no merging)
+- The diary needs a login
+- Only pressing **Log out** wipes the phone's copy. It warns first if anything isn't backed up yet.
+- A login that runs out (30 days) does **not** wipe anything: the diary keeps working, and the note says "Log in again to back up"
+- A **different** account logging in on the phone wipes the old diary (same warning first)
+- Stored in the browser's IndexedDB with **Dexie** (installed inside `client/`). In a future real phone app this moves to the phone's own storage (e.g. SQLite); the rules above stay the same.
+
+*Recipes and ingredients (server first, view-only offline)*
+- The phone keeps a copy, so they can be viewed and picked offline
+- Lists show the saved copy instantly, then refresh. With no connection: a bar saying "Offline: showing saved data."
+- Create / edit / delete need a connection; their buttons say so
+- Photos show the grey placeholder offline. Diary photo blocks (5.4) need a connection to upload.
+
+*Order*
+1. Diary saved **only on the phone**, plus the offline copy of recipes and ingredients
+2. Backup to the server, and loading the diary on other devices
+3. After the app goes online: installable + opens with no connection (see Ideas)
+
+Testing tip: stopping `yarn dev` makes the website act exactly as if the server were down.
+
+*Still to decide:* the diary's own design (days, meals, counter, weight) in its own grilling session.
+
 ---
 
 ## 6. Social (optional)
@@ -253,8 +297,7 @@ Done when:
 - Bottom tab bar instead of the sidebar on phones (Diary / Recipes / Ingredients), once the diary exists
 - Home page becomes "Today" (the diary page) once the diary exists
 - Search box on My Recipes / My Ingredients if the lists get long
-- Make Tonic installable on phones (PWA: home-screen icon, full screen)
-- Real phone app with React Native, using the same server
+- Real phone app with React Native, using the same server. Store the diary in the phone's own storage (e.g. SQLite); the offline rules from Feature 5 stay the same.
 - Daily goals (e.g. 180 g protein) with a progress bar
 - Weight chart from the diary's daily weights
 - Meal prep batches: weigh the whole cooked pot, then log just the portion you eat
@@ -262,4 +305,5 @@ Done when:
 - Charts of calories / protein over time
 - Free food databases (USDA, Open Food Facts), barcode scanning
 - Put the app online (deploy)
+- Right after deploying: make Tonic installable on phones (PWA: home-screen icon, full screen) and able to open with no connection (service worker). Test on Chrome on Android (Samsung). Only works on the deployed app, not with `yarn start`.
 - Profile page
