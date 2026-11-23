@@ -193,25 +193,30 @@ Done when:
 
 The diary is a **blank page per day**, like a simple journal app. Nothing is forced; the user adds whatever building blocks they want.
 
-**Story 5.1:** As a user, I want a Diary tab that lists dates, where clicking a date opens that day's page.
+**Story 5.1:** As a user, I want a Diary tab that opens today, with a calendar that shows how consistent I've been.
 
 Done when:
-- [ ] Diary tab shows dates (today at the top)
-- [ ] Clicking a date opens that day; a new day starts empty
-- [ ] The page has an "add" button with the block types below
+- [ ] Diary is first in the sidebar, in a different color from the recipe-book links
+- [ ] The Diary tab opens today's page; ‹ › go to the day before/after; 📅 opens the calendar
+- [ ] The calendar shows a month (‹ › to change month); days with anything filled in are colored, today is outlined
+- [ ] Past and future days can be filled in
+- [ ] The page has a "+ Add" button: Meal / Quick food / Note
 
 **Story 5.2:** As a user, I want to add meals to a day, with the amounts I actually used, so a counter adds up my calories.
 
 Done when:
-- [ ] I can add a recipe (adjusting amounts or portions first) or a single ingredient (e.g. a banana)
+- [ ] I can add a recipe (adjusting it first if needed, then saying how much I ate) as **one** block
+- [ ] I can add a single ingredient (amount + one of its units)
+- [ ] I can add a **quick food** that isn't saved anywhere else (name optional, calories required, macros optional)
 - [ ] The day has a counter that always shows calories
-- [ ] I can choose to also show protein, carbs and/or fat in the counter
+- [ ] Settings lets me also show protein, carbs and/or fat in the counter and on meal blocks
 
 **Story 5.3:** As a user, I want to write notes and record my body weight on a day.
 
 Done when:
-- [ ] I can add a text block with anything I want
-- [ ] I can add my weight for the day (one per day)
+- [ ] Every day has a weight box and a note box at the top, under the counter, that save on their own
+- [ ] Weight is in lbs by default; Settings can switch to kg any time
+- [ ] I can add more note blocks further down (e.g. "Lunch")
 
 **Story 5.4:** As a user, I want to add photos to a day (very optional, low priority maybe in the future), using the image uploader that already exists.
 
@@ -264,7 +269,46 @@ Done when:
 
 Testing tip: stopping `yarn dev` makes the website act exactly as if the server were down.
 
-*Still to decide:* the diary's own design (days, meals, counter, weight) in its own grilling session.
+**Diary design decisions (grilling session, 2026-11-23):**
+
+*Getting around*
+- The Diary tab opens **today's page**: ‹ › for the day before/after, 📅 for the calendar
+- Calendar: one month at a time, ‹ › to change month. A day is colored if **anything** is filled in (meal, note or weight). Today is outlined. One color only (shades for "hit my goal" could come with daily goals).
+- A day is the phone's date. Past **and future** days can be filled in (it's a diary, people do what they want).
+- Sidebar: Diary first, in a different color, because it's a different part of the app from the recipe book. In a future phone app: a round button in the middle of the bottom bar.
+
+*A day's page, top to bottom*
+1. **Counter:** calories always, plus protein / carbs / fat if turned on in Settings. A blank macro counts as 0 (same as recipe totals).
+2. **Weight box** (always there): saves on its own when you tap out of it; empty = no weight that day. One per day.
+3. **Note box** (always there): saves on its own when you tap out of it.
+4. **Blocks**, in the order added. **No times** on blocks: a block simply belongs to a day (times can go in a note).
+5. **+ Add** → Meal / Quick food / Note
+
+Empty weight and note boxes don't count as "something" for the calendar color.
+
+*Block types*
+- **Recipe meal:** pick the recipe → adjust it for today if needed (same boxes as the recipe page) → "I ate [1] portion" (or "I ate [1] × the whole recipe" if it has no portions; decimals OK) → Add to diary. **One block**, saving a copy of: the recipe name, the lines as adjusted, how much was eaten, and the macros for that.
+- **Ingredient meal:** pick it → amount + one of its units (e.g. "1 banana" or "118 g").
+- **Quick food:** name optional (shows "Quick food" if blank), calories required, protein / carbs / fat optional. No amount or unit. Diary only: not saved as an ingredient.
+- **Extra note:** plain text like the recipe description (line breaks kept, max 5,000 characters).
+- **Photo:** later (Story 5.4).
+- "Meal" opens one picker with two tabs, **Recipes | Ingredients**, and a search box (like the recipe form's ingredient picker).
+- Each meal block shows its calories plus the macros turned on in Settings, e.g. "Chicken burrito · 2 portions · 840 kcal · 62 g protein".
+
+*Changing things*
+- Tap a meal block to change how much was eaten (and a recipe's adjusted amounts). The food itself can't be swapped: delete it and add the other one. Quick foods: every field can be edited.
+- Changes only touch the block's saved copy. Editing a recipe or ingredient later never changes past days.
+- Delete has no "Are you sure?": the block disappears and a "Burrito deleted · Undo" message shows for a few seconds.
+
+*Limits* (to catch typos)
+- Weight: above 0, up to 1,500 (either unit), decimals OK
+- How much was eaten: above 0, up to 100
+- Quick food: the same limits as ingredients (e.g. name up to 100 characters)
+
+*Settings page* (new sidebar link)
+- Counter: show protein / carbs / fat (on/off each)
+- Weight unit: lbs (default) / kg. Each weight saves the number and unit as typed; all weights are **shown** in the current unit, converted and rounded to 0.1.
+- Saved on the phone only (it's how things look, not worth syncing)
 
 ---
 
@@ -294,7 +338,9 @@ Done when:
 - Reorder ingredient lines in a recipe (drag and drop)
 - Formatting (bold, lists) in the recipe description
 - Several photos per recipe
-- Bottom tab bar instead of the sidebar on phones (Diary / Recipes / Ingredients), once the diary exists
+- Bottom tab bar instead of the sidebar on phones (Diary / Recipes / Ingredients), once the diary exists. Diary is a round button in the middle of the bar, styled differently from the recipe-book tabs.
+- "Save as ingredient" button on a quick food in the diary
+- "Add to diary" button on a recipe's page (logs what was adjusted to today)
 - Home page becomes "Today" (the diary page) once the diary exists
 - Search box on My Recipes / My Ingredients if the lists get long
 - Real phone app with React Native, using the same server. Store the diary in the phone's own storage (e.g. SQLite); the offline rules from Feature 5 stay the same.
