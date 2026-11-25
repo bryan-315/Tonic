@@ -59,11 +59,17 @@ const Signup = () => {
                 }
                 
                 // Successful signup: save the user AND their login token
-                login(data.user, data.token);
-                // Show success message
-                toast.success("Account created successfully!");
-                // Redirect to home page
-                navigate('/');
+                // login() returns false if this device holds another account's diary changes
+                // that aren't backed up, and the person chose not to lose them (see AuthContext.js).
+                // The account is still created; they can log in later.
+                if (await login(data.user, data.token)) {
+                    // Show success message
+                    toast.success("Account created successfully!");
+                    // Redirect to home page
+                    navigate('/');
+                } else {
+                    toast("Account created. Log in when you're ready.");
+                }
         } catch (err) {
                 setError(err.message);
         }

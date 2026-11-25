@@ -56,8 +56,9 @@ const Login = () => {
             }
             // Successful login: save the user AND their login token
             setLoading(false);
-            login(data.user, data.token);
-            navigate('/');
+            // login() returns false if this device holds another account's diary changes that
+            // aren't backed up, and the person chose not to lose them (see AuthContext.js)
+            if (await login(data.user, data.token)) navigate('/');
         } catch (err) {
             setLoading(false);
             // Handle error

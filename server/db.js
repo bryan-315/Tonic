@@ -20,6 +20,15 @@ const connectToDb = async () => {
     // connect() can succeed lazily, so ping to be sure the database really answers
     await db.command({ ping: 1 });
     console.log("Connected to MongoDB");
+
+    // Diary backup indexes (an index is like a book's index: it makes finding things fast).
+    // createIndex does nothing if the index already exists, so running it at every start is fine.
+    // - unique (ownerId, id): a user can't have two entries with the same id. pushDiary.js
+    //   RELIES on this for "the newest change wins", so it must exist before any request.
+    // - (ownerId, seq): "this user's changes after number 41", sorted, for GET /api/diary/changes
+    const diaryEntries = db.collection("diaryEntries");
+    await diaryEntries.createIndex({ ownerId: 1, id: 1 }, { unique: true });
+    await diaryEntries.createIndex({ ownerId: 1, seq: 1 });
 };
 
 // Called when the server shuts down (Ctrl+C), to hang up politely.

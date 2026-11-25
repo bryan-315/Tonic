@@ -20,6 +20,8 @@ const {
     getOneRecipe,
     editRecipe,
     deleteRecipe,
+    pushDiary,
+    getDiaryChanges,
 } = require("./api_handlers/api_handlers.js");
 
 // Other handlers
@@ -71,6 +73,12 @@ App.get("/api/recipes", requireAuth, getRecipes);                // my recipes
 App.get("/api/recipes/:id", requireAuth, getOneRecipe);
 App.patch("/api/recipes/:id", requireAuth, editRecipe);
 App.delete("/api/recipes/:id", requireAuth, deleteRecipe);
+
+// Diary backup. The diary lives on the phone first (it works offline); these routes
+// keep a backup copy here so it's safe, and other devices can download it.
+// The newest change wins, per entry (see pushDiary.js).
+App.post("/api/diary/push", requireAuth, pushDiary);           // send my changes
+App.get("/api/diary/changes", requireAuth, getDiaryChanges);   // get changes made elsewhere
 
 // Users endpoints
 App.post("/user/signup", createUser);

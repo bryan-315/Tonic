@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
 import Loading from '../components/Loading';
+import OnlineLink from '../components/OnlineLink';
+import useCachedFetch from '../utils/useCachedFetch';
 import { recipeTotals, perPortion, indexById, formatKcal, formatGrams } from '../utils/macros';
 
 // Page layout (heading, "+ New", cards, empty/error messages) is shared with My Ingredients
@@ -22,34 +23,12 @@ const cardMacros = (recipe, ingredientsById) => {
 // Handles the four list states: loading, error, empty, results.
 const MyRecipes = () => {
     // Hooks first, before any early return
-    const { user, authFetch } = useAuth();
-    const [recipes, setRecipes] = useState(null); // null = still loading
-    const [ingredientsById, setIngredientsById] = useState({});
-    const [error, setError] = useState('');
-    // Depend on the ID, not the whole user object (see MyIngredients.js for why)
-    const userId = user?._id;
-
-    useEffect(() => {
-        if (!userId) return;
-
-        const loadRecipes = async () => {
-            setError('');
-            try {
-                const res = await authFetch('/api/recipes');
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'Could not load your recipes.');
-                // The server sends the recipes AND the ingredients they use,
-                // so the totals can be calculated here
-                setIngredientsById(indexById(data.ingredients));
-                setRecipes(data.recipes);
-            } catch (err) {
-                setError(err.message === 'Failed to fetch'
-                    ? 'Network error - is the server running?'
-                    : err.message);
-            }
-        };
-        loadRecipes();
-    }, [userId, authFetch]);
+    const { user } = useAuth();
+    // Saved copy first (works offline), then the latest (see utils/useCachedFetch.js).
+    // The server sends the recipes AND the ingredients they use, so the totals can be calculated here.
+    const { data, error } = useCachedFetch('/api/recipes');
+    const recipes = data ? data.recipes : null; // null = still loading
+    const ingredientsById = data ? indexById(data.ingredients) : {};
 
     if (!user) {
         return (
@@ -63,7 +42,13 @@ const MyRecipes = () => {
         <div className={pageStyles.page}>
             <div className={pageStyles.header}>
                 <h2 className={pageStyles.heading}>My Recipes</h2>
-                <Link to="/recipes/new" className={pageStyles.newBtn}>+ New</Link>
+                <OnlineLink
+                    to="/recipes/new"
+                    className={pageStyles.newBtn}
+                    offlineMessage="Making a recipe needs a connection."
+                >
+                    + New
+                </OnlineLink>
             </div>
 
             {/* 1. Error */}

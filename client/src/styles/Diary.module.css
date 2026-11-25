@@ -1,0 +1,526 @@
+/* The diary day page and its parts. Phone first.
+   The diary uses its own color (--diary-color, warm orange) so it looks different
+   from the recipe book (blue). */
+
+.page {
+    max-width: 560px;
+}
+
+/* ---------- Day switcher: ‹ Today › ---------- */
+
+.dayNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+/* Big, easy-to-tap arrows */
+.arrow {
+    display: flex;
+    border: none;           /* the calendar arrows are buttons, the day arrows are links */
+    background: transparent;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 48px;
+    height: 48px;
+    border-radius: 50%;
+    color: var(--diary-color);
+    font-size: 2rem;
+    line-height: 1;
+}
+.arrow:hover,
+.arrow:focus-visible {
+    background-color: #2A2A2A;
+}
+
+/* The day title is a button (it opens the calendar), so remove the button look */
+.dayTitleBox {
+    flex: 1;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0.25rem;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+    text-align: center;
+    cursor: pointer;
+}
+.dayTitleBox:hover,
+.dayTitleBox:focus-visible {
+    background-color: #2A2A2A;
+}
+
+.dayTitle {
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.daySubtitle {
+    margin: 0.15rem 0 0;
+    font-size: 0.85rem;
+    opacity: 0.75;
+}
+
+.backToToday {
+    margin: 0.25rem 0 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+.backToToday a {
+    color: var(--diary-color);
+    text-decoration: underline;
+}
+
+/* ---------- The counter ---------- */
+
+.counter {
+    margin: 1rem 0;
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--diary-color);
+    border-radius: 10px;
+    background-color: rgba(244, 162, 97, 0.08);
+    text-align: center;
+}
+
+.counterKcal {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--diary-color);
+}
+
+.counterMacros {
+    margin: 0.25rem 0 0;
+    font-size: 0.9rem;
+}
+
+/* ---------- The weight and note boxes at the top of the day ---------- */
+
+.dayBox {
+    margin-bottom: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    background-color: #1C1C1C;
+}
+
+.dayBoxLabel {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.weightRow {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.weightInput {
+    flex: 0 0 6.5rem; /* weights are short: "182.4" */
+    text-align: right;
+}
+
+.weightUnit {
+    opacity: 0.8;
+}
+
+/* "Saved", shown for a moment after the box saves itself */
+.saved {
+    margin-left: auto;
+    font-size: 0.8rem;
+    color: #98C379;
+}
+
+.noteLabelRow {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.noteInput {
+    display: block;
+    resize: vertical;
+    line-height: 1.4;
+    /* Grows with the text in browsers that support it (Chrome does), so long
+       notes don't hide inside a tiny box. Other browsers just keep the 2 rows. */
+    field-sizing: content;
+    min-height: 3.5rem;
+}
+
+.boxError {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: #F2A7AE;
+}
+
+/* ---------- The blocks (meals, quick foods, extra notes) ---------- */
+
+.noBlocks {
+    margin: 1.25rem 0 0.5rem;
+    text-align: center;
+    font-size: 0.9rem;
+    opacity: 0.7;
+}
+
+.blocks {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* Each block is one big button (tap to edit) */
+.block {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.7rem 0.85rem;
+    border: 1px solid #3a3a3a;
+    border-radius: 8px;
+    background-color: #1C1C1C;
+    color: var(--text-color);
+    text-align: left;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.block:hover,
+.block:focus-visible {
+    border-color: var(--diary-color);
+}
+
+.blockIcon {
+    flex: 0 0 1.5rem;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.blockText {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    min-width: 0;
+}
+
+.blockName {
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.blockDetails {
+    font-size: 0.85rem;
+    opacity: 0.8;
+}
+
+/* A note shows its text as typed: line breaks kept, long words wrapped */
+.blockNote {
+    min-width: 0;
+    line-height: 1.4;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- + Add ---------- */
+
+.addBtn {
+    width: 100%;
+    min-height: 52px;
+    margin-top: 1rem;
+    border: 1px dashed var(--diary-color);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--diary-color);
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.addBtn:hover {
+    background-color: rgba(244, 162, 97, 0.08);
+}
+
+/* The three choices, side by side, plus a small ✕ */
+.addChoices {
+    display: flex;
+    gap: 0.4rem;
+    margin-top: 1rem;
+}
+
+.addChoice {
+    flex: 1;
+    min-height: 52px;
+    padding: 0.25rem;
+    border: 1px solid var(--diary-color);
+    border-radius: 8px;
+    background-color: rgba(244, 162, 97, 0.1);
+    color: var(--text-color);
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+.addChoice:hover {
+    background-color: rgba(244, 162, 97, 0.2);
+}
+
+.addCancel {
+    flex: 0 0 44px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+/* ---------- The panels (picker and forms) ---------- */
+
+.tabs {
+    display: flex;
+    margin-bottom: 0.75rem;
+    border: 1px solid #444;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.tab {
+    flex: 1;
+    min-height: 44px;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
+}
+.tab + .tab {
+    border-left: 1px solid #444;
+}
+.tabOn {
+    background-color: var(--diary-color);
+    color: #1C1C1C;
+    font-weight: bold;
+}
+
+.sheetForm {
+    padding-bottom: 1rem;
+}
+
+/* "Makes [6] portions" and "I ate [2] × burrito": label, small box, word, in one row */
+.inlineField {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1rem 0 0;
+}
+
+.smallNumber {
+    flex: 0 0 5rem;
+    width: 5rem;
+}
+
+/* "I ate" is the main question, so it gets a highlight */
+.eatenField {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--diary-color);
+    border-radius: 8px;
+    background-color: rgba(244, 162, 97, 0.08);
+}
+
+.mealTotals {
+    margin-top: 1rem;
+}
+
+.sheetError {
+    margin: 1rem 0 0;
+    padding: 0.75rem;
+    border-radius: 6px;
+    background-color: rgba(224, 108, 117, 0.15);
+    color: #F2A7AE;
+}
+
+.noteFormInput {
+    min-height: 8rem;
+}
+
+/* Bottom bar of a panel: [Delete] [Save changes] */
+.sheetButtons {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.sheetDeleteBtn {
+    flex: 0 0 auto;
+    min-height: 48px;
+    padding: 0 1rem;
+    border: 1px solid #E06C75;
+    border-radius: 6px;
+    background: transparent;
+    color: #E06C75;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.sheetDeleteBtn:hover {
+    background-color: rgba(224, 108, 117, 0.15);
+}
+
+/* ---------- "Burrito deleted · Undo" message ---------- */
+
+.undoToast {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.undoBtn {
+    min-height: 36px;
+    padding: 0 0.75rem;
+    border: 1px solid #2B5F6D;
+    border-radius: 6px;
+    background: transparent;
+    color: #2B5F6D;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+}
+
+/* ---------- The calendar ---------- */
+
+.calendar {
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.monthNav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.monthTitle {
+    margin: 0;
+    font-size: 1.15rem;
+}
+
+.monthGrid {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; /* 7 equal columns */
+}
+
+.monthGrid th {
+    padding: 0.35rem 0;
+    font-size: 0.8rem;
+    font-weight: normal;
+    opacity: 0.7;
+}
+
+.monthGrid td {
+    padding: 3px;
+    text-align: center;
+}
+
+/* One day: a round button. aspect-ratio keeps it a circle whatever the screen width. */
+.dayCell {
+    width: 100%;
+    max-width: 48px;
+    aspect-ratio: 1;
+    border: 2px solid transparent;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+.dayCell:hover {
+    background-color: #2A2A2A;
+}
+
+/* Something logged that day */
+.dayFilled,
+.dayFilled:hover {
+    background-color: var(--diary-color);
+    color: #1C1C1C;
+    font-weight: bold;
+}
+
+/* Today: an outline */
+.dayToday {
+    border-color: var(--text-color);
+}
+
+/* The day that is open right now */
+.daySelected {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+/* The little legend under the calendar */
+.calendarKey {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1rem 0 0;
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+.keySwatch {
+    display: inline-block;
+    width: 1rem;
+    height: 1rem;
+    margin-left: 0.6rem;
+    border: 2px solid transparent;
+    border-radius: 50%;
+}
+.keySwatch:first-child {
+    margin-left: 0;
+}
+/* The legend's "Today" circle needs its outline back (.keySwatch above makes it transparent) */
+.keySwatch.dayToday {
+    border-color: var(--text-color);
+}
+
+/* ---------- The backup note ("✓ Backed up") ---------- */
+
+.backupNote {
+    display: block;
+    margin: 0.25rem auto 0;
+    font-size: 0.8rem;
+    text-align: center;
+    opacity: 0.8;
+}
+
+/* It's a button (tap to back up now), but it should look like a small line of text */
+.backupBtn {
+    min-height: 32px;
+    padding: 0.25rem 0.75rem;
+    border: none;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--text-color);
+    font-family: inherit;
+    cursor: pointer;
+}
+.backupBtn:hover:not(:disabled) {
+    background-color: #2A2A2A;
+}
+.backupBtn:disabled {
+    cursor: default;
+}
+
+.backupWarn {
+    color: #E5C07B;
+    opacity: 1;
+}
+.backupWarn a {
+    color: #E5C07B;
+    text-decoration: underline;
+}

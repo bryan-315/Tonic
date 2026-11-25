@@ -20,7 +20,7 @@ const EditRecipe = () => {
     const [recipeIngredients, setRecipeIngredients] = useState([]);
     const [error, setError] = useState('');
     const [deleting, setDeleting] = useState(false);
-    // Depend on the ID, not the whole user object (see MyIngredients.js for why)
+    // Depend on the ID, not the whole user object (see EditIngredient.js for why)
     const userId = user?._id;
 
     // Load the recipe to edit

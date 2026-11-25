@@ -1,0 +1,55 @@
+import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+
+// Display settings: what the diary counter shows, and lbs or kg.
+// Saved on this device only (localStorage), on purpose: it's how things LOOK,
+// not data worth backing up (decided in the diary grilling, 2026-11-23).
+
+const SETTINGS_KEY = 'tonicSettings';
+
+export const DEFAULT_SETTINGS = {
+    showProtein: false,
+    showCarbs: false,
+    showFat: false,
+    weightUnit: 'lbs',
+};
+
+// Read the saved settings once, before the first render.
+// Missing keys fall back to the defaults, so adding a new setting later can't break old saves.
+// try/catch: localStorage can throw (blocked storage), and broken JSON shouldn't crash the app.
+const getSavedSettings = () => {
+    try {
+        const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
+        return { ...DEFAULT_SETTINGS, ...(saved && typeof saved === 'object' ? saved : {}) };
+    } catch {
+        return DEFAULT_SETTINGS;
+    }
+};
+
+const SettingsContext = createContext();
+
+export const SettingsProvider = ({ children }) => {
+    const [settings, setSettings] = useState(getSavedSettings);
+
+    // Save whenever they change
+    useEffect(() => {
+        try {
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+        } catch {
+            // Storage blocked: the settings still work until the page is closed
+        }
+    }, [settings]);
+
+    // Change some settings: updateSettings({ weightUnit: 'kg' })
+    const updateSettings = useCallback((changes) => {
+        setSettings((prev) => ({ ...prev, ...changes }));
+    }, []);
+
+    return (
+        <SettingsContext.Provider value={{ settings, updateSettings }}>
+            {children}
+        </SettingsContext.Provider>
+    );
+};
+
+// const { settings, updateSettings } = useSettings();
+export const useSettings = () => useContext(SettingsContext);

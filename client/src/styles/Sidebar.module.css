@@ -65,6 +65,15 @@
     background-color: rgba(255, 255, 255, 0.2);
 }
 
+/* The Diary link: its own color, so it stands apart from the recipe-book links */
+.diaryLink {
+    color: var(--diary-color);
+    font-weight: bold;
+}
+.diaryLinkActive {
+    background-color: rgba(244, 162, 97, 0.2);
+}
+
 /* Text next to icon */
 .linkText {
     margin-left: 0.75rem;

@@ -1,8 +1,10 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
 import Loading from '../components/Loading';
+import OnlineLink from '../components/OnlineLink';
+import useCachedFetch from '../utils/useCachedFetch';
 import MacroTotals from '../components/MacroTotals';
 import RecipeLines from '../components/RecipeLines';
 import {
@@ -34,36 +36,27 @@ const toAdjustable = (recipe) => {
 const RecipePage = () => {
     // Hooks first, before any early return
     const { id } = useParams();
-    const { user, authFetch } = useAuth();
+    const { user } = useAuth();
 
-    const [recipe, setRecipe] = useState(null);           // the SAVED recipe (null = loading)
-    const [ingredientsById, setIngredientsById] = useState({});
-    const [adjusted, setAdjusted] = useState(null);       // what's in the boxes right now
-    const [error, setError] = useState('');
-    // Depend on the ID, not the whole user object (see MyIngredients.js for why)
-    const userId = user?._id;
+    // Saved copy first (works offline), then the latest (see utils/useCachedFetch.js).
+    // The server sends the recipe AND the ingredients it uses, for the math.
+    const { data, error } = useCachedFetch(`/api/recipes/${id}`);
+    const recipe = data ? data.recipe : null;              // the SAVED recipe (null = loading)
+    const ingredientsById = data ? indexById(data.ingredients) : {};
 
-    useEffect(() => {
-        if (!userId) return;
+    // What's in the boxes right now, plus which version of the recipe they started from:
+    // { version: "<id> <updatedAt>", lines, portionsCount }
+    const [adjusted, setAdjusted] = useState(null);
 
-        const loadRecipe = async () => {
-            setError('');
-            try {
-                const res = await authFetch(`/api/recipes/${id}`);
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'Could not load this recipe.');
-                // The server sends the recipe AND the ingredients it uses, for the math
-                setRecipe(data.recipe);
-                setIngredientsById(indexById(data.ingredients));
-                setAdjusted(toAdjustable(data.recipe));
-            } catch (err) {
-                setError(err.message === 'Failed to fetch'
-                    ? 'Network error - is the server running?'
-                    : err.message);
-            }
-        };
-        loadRecipe();
-    }, [id, userId, authFetch]);
+    // Fill the boxes when the recipe arrives, and again if a NEWER version arrives
+    // (the saved copy shows first, then the server's answer, which may be newer).
+    // This sets state while rendering, which React allows for exactly this case
+    // ("adjust state when a prop changes"): React re-renders straight away with the new value.
+    // Comparing versions means the fresh-but-identical answer doesn't wipe what you typed.
+    const version = recipe ? `${recipe._id} ${recipe.updatedAt}` : null;
+    if (recipe && (!adjusted || adjusted.version !== version)) {
+        setAdjusted({ version, ...toAdjustable(recipe) });
+    }
 
     if (!user) {
         return (
@@ -127,7 +120,7 @@ const RecipePage = () => {
     };
 
     // Back to the saved recipe
-    const handleReset = () => setAdjusted(toAdjustable(recipe));
+    const handleReset = () => setAdjusted({ version, ...toAdjustable(recipe) });
 
     return (
         <div className={pageStyles.page}>
@@ -140,7 +133,13 @@ const RecipePage = () => {
             <div className={pageStyles.header}>
                 <h2 className={pageStyles.heading}>{recipe.name}</h2>
                 {/* Permanent changes happen on the edit page, which starts from the SAVED recipe */}
-                <Link to={`/recipes/${id}/edit`} className={pageStyles.newBtn}>Edit</Link>
+                <OnlineLink
+                    to={`/recipes/${id}/edit`}
+                    className={pageStyles.newBtn}
+                    offlineMessage="Editing a recipe needs a connection. Adjusting it below still works."
+                >
+                    Edit
+                </OnlineLink>
             </div>
 
             {/* Totals: whole recipe, plus one portion when the portion count is valid */}

@@ -23,9 +23,15 @@
     margin-bottom: 0.75rem;
 }
 
+/* When nothing sits under the title (diary panels with no search box) */
+.titleRowAlone {
+    margin-bottom: 0;
+}
+
 .title {
     margin: 0;
     font-size: 1.2rem;
+    overflow-wrap: anywhere; /* long recipe names wrap instead of stretching the page */
 }
 
 .closeBtn {

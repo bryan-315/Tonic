@@ -21,7 +21,8 @@ const EditIngredient = () => {
     const [dialogOpen, setDialogOpen] = useState(false); // the "used in recipes" pop-up
     const [error, setError] = useState('');
     const [deleting, setDeleting] = useState(false);
-    // Depend on the ID, not the whole user object (see MyIngredients.js for why)
+    // Depend on the ID, not the whole user object: the app refreshes `user` once on load
+    // (a new object with the same ID), and that should not trigger a second fetch
     const userId = user?._id;
 
     // Load the ingredient to edit

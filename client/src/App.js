@@ -17,12 +17,16 @@ import MyRecipes from './pages/MyRecipes';
 import CreateRecipe from './pages/CreateRecipe';
 import EditRecipe from './pages/EditRecipe';
 import RecipePage from './pages/RecipePage';
+// Diary and settings
+import Diary from './pages/Diary';
+import Settings from './pages/Settings';
 import NotFound from './pages/NotFound';
 
 // Component imports
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import Footer from './components/Footer';
+import OfflineBar from './components/OfflineBar';
 
 //Style imports
 import layout from "./styles/Layout.module.css";
@@ -37,6 +41,8 @@ const App = () => {
             toastOptions={{ duration: 4000 }}
             />
             <div className={layout.container}>
+                {/* "Offline: showing saved data." (only shows while the server can't be reached) */}
+                <OfflineBar />
                 <Navbar />
                 <main className={layout.mainContent}>
                     <Routes>
@@ -45,6 +51,10 @@ const App = () => {
                         {/* Users */}
                         <Route path='/login' element={<Login />} />
                         <Route path='/signup' element={<Signup />} />
+                        {/* Diary: /diary is today, /diary/2026-11-23 is that day */}
+                        <Route path='/diary' element={<Diary />} />
+                        <Route path='/diary/:date' element={<Diary />} />
+                        <Route path='/settings' element={<Settings />} />
                         {/* Ingredients */}
                         <Route path='/ingredients' element={<MyIngredients />} />
                         <Route path='/ingredients/new' element={<CreateIngredient />} />

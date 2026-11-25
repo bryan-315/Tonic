@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
 import Loading from '../components/Loading';
+import OnlineLink from '../components/OnlineLink';
+import useCachedFetch from '../utils/useCachedFetch';
 import { servingText, macrosText } from '../utils/ingredientText';
 
 import styles from '../styles/Ingredients.module.css';
@@ -11,33 +12,11 @@ import styles from '../styles/Ingredients.module.css';
 // Handles the four list states: loading, error, empty, results.
 const MyIngredients = () => {
     // Hooks first, before any early return
-    const { user, authFetch } = useAuth();
-    const [ingredients, setIngredients] = useState(null); // null = still loading
-    const [error, setError] = useState('');
-    // Depend on the ID, not the whole user object: the app refreshes `user` once on load
-    // (a new object with the same ID), and that shouldn't trigger a second fetch
-    const userId = user?._id;
-
-    useEffect(() => {
-        // Logged out: nothing to load (the page shows a login prompt instead)
-        if (!userId) return;
-
-        const loadIngredients = async () => {
-            setError('');
-            try {
-                // authFetch adds the login token; the server knows whose list to send from it
-                const res = await authFetch('/api/ingredients');
-                const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'Could not load your ingredients.');
-                setIngredients(data.ingredients);
-            } catch (err) {
-                setError(err.message === 'Failed to fetch'
-                    ? 'Network error - is the server running?'
-                    : err.message);
-            }
-        };
-        loadIngredients();
-    }, [userId, authFetch]); // re-run if a different user logs in, or the token changes
+    const { user } = useAuth();
+    // Shows the copy saved on the phone first (works offline), then the latest from the server.
+    // See utils/useCachedFetch.js. (Logged out, it loads nothing.)
+    const { data, error } = useCachedFetch('/api/ingredients');
+    const ingredients = data ? data.ingredients : null; // null = still loading
 
     if (!user) {
         return (
@@ -51,7 +30,13 @@ const MyIngredients = () => {
         <div className={styles.page}>
             <div className={styles.header}>
                 <h2 className={styles.heading}>My Ingredients</h2>
-                <Link to="/ingredients/new" className={styles.newBtn}>+ New</Link>
+                <OnlineLink
+                    to="/ingredients/new"
+                    className={styles.newBtn}
+                    offlineMessage="Adding an ingredient needs a connection."
+                >
+                    + New
+                </OnlineLink>
             </div>
 
             {/* 1. Error */}

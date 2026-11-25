@@ -1,0 +1,43 @@
+/* Settings page. Phone first: big rows that are easy to tap. */
+
+.switchRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    cursor: pointer;
+}
+
+.checkbox {
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: var(--diary-color); /* colors the tick box itself */
+    cursor: pointer;
+}
+
+/* lbs | kg: two joined buttons */
+.segmented {
+    display: flex;
+    margin-bottom: 0.75rem;
+    border: 1px solid #444;
+    border-radius: 8px;
+    overflow: hidden; /* keeps the inner buttons inside the rounded corners */
+}
+
+.segment {
+    flex: 1;
+    min-height: 48px;
+    border: none;
+    background: transparent;
+    color: var(--text-color);
+    font-size: 1rem;
+    cursor: pointer;
+}
+.segment + .segment {
+    border-left: 1px solid #444;
+}
+.segmentOn {
+    background-color: var(--diary-color);
+    color: #1C1C1C;
+    font-weight: bold;
+}

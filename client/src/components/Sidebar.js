@@ -1,6 +1,6 @@
 //import { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { FaBars, FaTimes, FaHome } from 'react-icons/fa';
+import { FaBars, FaTimes, FaHome, FaBookOpen, FaCog } from 'react-icons/fa';
 
 import styles from '../styles/Sidebar.module.css'; 
 
@@ -37,8 +37,21 @@ const Sidebar = ({ children }) => {
                         </span>}
                         </NavLink>
                     </li>
-                    {/* Recipes and ingredients are private, so these links only show when logged in */}
+                    {/* The diary, recipes and ingredients are private, so these links only show when logged in */}
                     {user && <>
+                        {/* Diary first and in its own color: it's the part of the app you'll
+                            open most, and it's a different job from the recipe book below */}
+                        <li>
+                            <NavLink to="/diary"
+                            className={({ isActive }) =>
+                                `${styles.navLink} ${styles.diaryLink} ${isActive ? styles.diaryLinkActive : ''}`
+                            }>
+                                <FaBookOpen />
+                                <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
+                                    Diary
+                                </span>
+                            </NavLink>
+                        </li>
                         <li>
                             <NavLink to="/recipes"
                             className={({ isActive }) =>
@@ -60,6 +73,18 @@ const Sidebar = ({ children }) => {
                             </NavLink>
                         </li>
                     </>}
+                    {/* Settings are saved on the device, so they work logged in or not */}
+                    <li>
+                        <NavLink to="/settings"
+                        className={({ isActive }) =>
+                            `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                        }>
+                            <FaCog />
+                            <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
+                                Settings
+                            </span>
+                        </NavLink>
+                    </li>
                 </ul>
                 {children}
             </nav>}

@@ -64,8 +64,8 @@ Moved before Ingredients (2026-11-19) so every new route is built with real logi
 
 Done when:
 - [x] The server can tell who is making a request from a signed token, without trusting a user ID sent by the browser
-- [ ] Creating, editing and deleting require a valid login (each new route in Features 3+ uses `requireAuth`)
-- [ ] Trying to change someone else's things is refused (each new route checks `ownerId === req.userId`)
+- [x] Creating, editing and deleting require a valid login (each new route in Features 3+ uses `requireAuth`)
+- [x] Trying to change someone else's things is refused (each new route checks `ownerId === req.userId`)
 - [x] When my login expires, I'm logged out with a clear message
 
 Tasks (built 2026-11-20):
@@ -185,7 +185,7 @@ Done when:
 Done when:
 - [x] By default a recipe shows totals for the whole thing
 - [x] With portions set, it also shows macros per portion (total ÷ 6)
-- [ ] In the diary I can log portions (e.g. "2 burritos") (Feature 5)
+- [x] In the diary I can log portions (e.g. "2 burritos") (Feature 5)
 
 ---
 
@@ -196,46 +196,64 @@ The diary is a **blank page per day**, like a simple journal app. Nothing is for
 **Story 5.1:** As a user, I want a Diary tab that opens today, with a calendar that shows how consistent I've been.
 
 Done when:
-- [ ] Diary is first in the sidebar, in a different color from the recipe-book links
-- [ ] The Diary tab opens today's page; ‹ › go to the day before/after; 📅 opens the calendar
-- [ ] The calendar shows a month (‹ › to change month); days with anything filled in are colored, today is outlined
-- [ ] Past and future days can be filled in
-- [ ] The page has a "+ Add" button: Meal / Quick food / Note
+- [x] Diary is first in the sidebar, in a different color from the recipe-book links
+- [x] The Diary tab opens today's page; ‹ › go to the day before/after; 📅 opens the calendar
+- [x] The calendar shows a month (‹ › to change month); days with anything filled in are colored, today is outlined
+- [x] Past and future days can be filled in
+- [x] The page has a "+ Add" button: Meal / Quick food / Note
 
 **Story 5.2:** As a user, I want to add meals to a day, with the amounts I actually used, so a counter adds up my calories.
 
 Done when:
-- [ ] I can add a recipe (adjusting it first if needed, then saying how much I ate) as **one** block
-- [ ] I can add a single ingredient (amount + one of its units)
-- [ ] I can add a **quick food** that isn't saved anywhere else (name optional, calories required, macros optional)
-- [ ] The day has a counter that always shows calories
-- [ ] Settings lets me also show protein, carbs and/or fat in the counter and on meal blocks
+- [x] I can add a recipe (adjusting it first if needed, then saying how much I ate) as **one** block
+- [x] I can add a single ingredient (amount + one of its units)
+- [x] I can add a **quick food** that isn't saved anywhere else (name optional, calories required, macros optional)
+- [x] The day has a counter that always shows calories
+- [x] Settings lets me also show protein, carbs and/or fat in the counter and on meal blocks
 
 **Story 5.3:** As a user, I want to write notes and record my body weight on a day.
 
 Done when:
-- [ ] Every day has a weight box and a note box at the top, under the counter, that save on their own
-- [ ] Weight is in lbs by default; Settings can switch to kg any time
-- [ ] I can add more note blocks further down (e.g. "Lunch")
+- [x] Every day has a weight box and a note box at the top, under the counter, that save on their own
+- [x] Weight is in lbs by default; Settings can switch to kg any time
+- [x] I can add more note blocks further down (e.g. "Lunch")
 
 **Story 5.4:** As a user, I want to add photos to a day (very optional, low priority maybe in the future), using the image uploader that already exists.
 
 **Story 5.5:** As a user, I want my past days to stay correct even if I edit a recipe or ingredient later.
 
 Done when:
-- [ ] A meal entry saves a **copy** of the names, amounts and macros at the time it's logged
+- [x] A meal entry saves a **copy** of the names, amounts and macros at the time it's logged
 
 **Story 5.6:** As a user, I want to edit or delete any block on a day if I made a mistake.
+
+Done when:
+- [x] Tapping a block opens it to edit (meals: how much was eaten and the adjusted amounts; quick food and notes: everything)
+- [x] Delete has no "Are you sure?"; a "Burrito deleted · Undo" message shows for a few seconds
 
 **Story 5.7:** As a user, I want my diary to work with no signal (gym basement, grocery store, a sleeping server), and still be backed up so I can't lose it.
 
 Done when:
-- [ ] Diary changes save on the phone first, with or without a connection
-- [ ] Changes are backed up to the server when online, and other devices can load the diary
-- [ ] The diary page shows a backup note ("✓ Backed up" / "2 changes waiting" / "Log in again to back up")
-- [ ] I can view my recipes and ingredients offline, and pick them when logging a meal
+- [x] Diary changes save on the phone first, with or without a connection
+- [x] Changes are backed up to the server when online, and other devices can load the diary
+- [x] The diary page shows a backup note ("✓ Backed up" / "2 changes waiting" / "Log in again to back up")
+- [x] I can view my recipes and ingredients offline, and pick them when logging a meal
 
 **Story 5.8:** As a user, I want Log out to warn me before it throws away diary changes that aren't backed up yet.
+
+Done when:
+- [x] Log out tries a last backup, then warns if anything still isn't backed up
+- [x] A login that runs out keeps the diary working ("Log in again to back up")
+- [x] Logging in as a different account on the same device warns first if the old diary has changes that aren't backed up
+
+**Build steps (2026-11-23):**
+- [x] **5a** Diary page (today, ‹ ›), weight and note boxes, Settings page, Diary first in the sidebar. Phone database (Dexie).
+- [x] **5b** + Add: meals (recipe or ingredient), quick food, notes; the counter
+- [x] **5c** Edit and delete blocks, with Undo
+- [x] **5d** Calendar with colored days
+- [x] **5e** Offline copy of recipes and ingredients, "Offline" bar, create/edit buttons say they need a connection
+- [x] **5f** Server backup (`POST /api/diary/push`, `GET /api/diary/changes`), backup note, login rules
+- Story 5.4 (photos on a day) is still for later
 
 **Offline design decisions (grilling session, 2026-11-22):**
 

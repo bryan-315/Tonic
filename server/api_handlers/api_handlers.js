@@ -12,8 +12,13 @@ const getRecipes = require("./getRecipes.js");
 const getOneRecipe = require("./getOneRecipe.js");
 const editRecipe = require("./editRecipe.js");
 const deleteRecipe = require("./deleteRecipe.js");
+// Diary backup
+const pushDiary = require("./pushDiary.js");
+const getDiaryChanges = require("./getDiaryChanges.js");
 
 module.exports = {
+    pushDiary,
+    getDiaryChanges,
     createIngredient,
     getIngredients,
     getOneIngredient,
