@@ -14,7 +14,7 @@ Tonic is a **personal macro-tracking recipe app**, mainly for lifters who cook.
 - They combine ingredients into **recipes**, and the app calculates the totals.
 - A **diary** logs what they actually ate each day, with adjustable amounts.
 - Social features (following friends) are optional and come last. The app must be fully useful without them.
-- **Phone first:** every page is designed for a phone screen first, then made to look good on a computer. Long-term goal: a real phone app (PWA first, maybe React Native later) that reuses the same server.
+- **Phone first:** every page is designed for a phone screen first, then made to look good on a computer. Long-term goal: a real phone app (React Native with Expo) that uses the same server as the website, so both stay in sync. Before that: the website goes online and becomes installable (PWA).
 - **Simple for beginners:** only calories are required. Everything else is optional.
 
 ### How the math works
@@ -330,7 +330,71 @@ Empty weight and note boxes don't count as "something" for the calendar color.
 
 ---
 
-## 6. Social (optional)
+## 6. Put Tonic online
+
+Right now Tonic only works while my PC runs `yarn dev` and `yarn start`. Putting it online lets me use it every day on my phone, anywhere, and tells me what's missing before the React Native app is built. The future phone app will use the same online server, so the website and the app stay in sync (like YouTube's website and app).
+
+**Story 6.1:** As a user, I want to open Tonic from anywhere, on any device, at a real web address.
+
+Done when:
+- [ ] The website is online (Netlify) and opens instantly, even while the server is asleep
+- [ ] The server (API) is online (Render) and the website talks to it
+- [ ] Refreshing any page (e.g. `/diary/2026-12-12`) works, not just the home page
+- [ ] Pushing to `tonic-supercharged1` updates the website and the server by themselves
+- [ ] The online app uses its own database, separate from the one my PC and tests use
+
+**Story 6.2:** As a user, I want my account and data to be safe now that anyone on the internet can reach the app.
+
+Done when:
+- [ ] Too many login or signup attempts in a short time get "Try again later"
+- [ ] Nobody can flood the server with saves or giant requests
+- [ ] One account can't grow forever (caps no real person would reach)
+- [ ] Photos must be images under the size limit, with a friendly message in the website
+- [ ] The online server has its own secrets (database user and `JWT_SECRET`), different from my PC's
+
+**Story 6.3:** As a user, I want to install Tonic on my Samsung like an app, and open it with no signal.
+
+Done when:
+- [ ] Chrome on Android offers "Install app"; Tonic gets a home-screen icon and opens full screen
+- [ ] Once installed, the app opens with no connection (the diary works; recipes and ingredients show the saved copy)
+
+**Build steps (planned 2026-12-12):**
+- [ ] **6a** Get the code ready for hosting: the server reads its port, database name and website address from settings; the website reads the server's address from a setting; refresh rule for Netlify. Still works the same on my PC.
+- [ ] **6b** Security: limits on login/signup attempts and on saves, safety headers (`helmet`), request size limit, per-user caps, photo size check in the website
+- [ ] **6c** Dashboards, together, step by step (I create the accounts and type the secrets; Claude explains each screen): Atlas (new database user, network access), Render (server), Netlify (website), Cloudinary (upload preset limits). First deploy, then test on my phone.
+- [ ] **6d** Installable app (PWA): placeholder icon, app info file (manifest), offline start (service worker). Test the install on my Samsung.
+
+**Hosting decisions (grilling session, 2026-12-12):**
+
+*Where things live*
+- **Website:** Netlify (free). It only hosts the finished website files and copies them around the world (a CDN), so it loads fast and never sleeps. Chosen over Vercel because its free plan also allows a commercial app one day.
+- **Server (API):** Render, free plan. It falls asleep after ~15 min without visits and takes ~30–60 s to wake up. The diary and the saved recipe/ingredient lists still work instantly while it wakes; only logging in and creating/editing foods wait. If that gets annoying: a free "keep-awake" service or a paid plan (no code changes).
+- Website and server are **separate** (not one server doing both), so the website still opens instantly while the free server sleeps or if it crashes.
+- The Render server goes in the **same region as the Atlas database** (they talk the most).
+- **Database:** the same Atlas account, two databases. The current `tonic` database becomes the **testing** one (my PC, test scripts). The online app gets a **new, empty** database. I sign up fresh there; nothing is copied.
+- **Addresses:** the free ones from Netlify and Render for now. Buy a domain (~$10–20/year) closer to the app store; no code changes needed.
+- **Auto-deploy** from `tonic-supercharged1`. A push means "ready to go live" (we only commit working steps, and Claude asks before pushing). If a build fails, the old version stays online.
+
+*Security* (a public website gets bot visits within days; they scan every site, nobody targets Tonic personally)
+- Login and signup: limited attempts per visitor (stops password guessing and spam accounts)
+- Saves: limited per minute; request size limit
+- Per-user caps (e.g. 2,000 ingredients, 1,000 recipes): one account can't fill the free 512 MB database
+- `helmet` safety headers; HTTPS comes free from both hosts
+- The online server gets **its own secrets**: a separate Atlas database user (long random password, only Tonic's databases) and a new `JWT_SECRET`. I type them into Render myself. Secrets never go in code or in the website.
+- Atlas must accept connections from anywhere (a free Render server has no fixed address), so the database password is the main lock. The connection is encrypted (TLS), and the password itself is never sent.
+- Cloudinary upload preset (dashboard): images only, shrink on upload (~1600 px wide). The website's size check is only for a friendly message; the dashboard limit is the real protection.
+- Tip, not a build step: turn on 2FA, most importantly for GitHub (it controls the live site through auto-deploy) and Atlas (all the data).
+
+*Installable app (PWA)*
+- The last step, because it only works on the online site
+- Placeholder icon: a white "T" on Tonic's teal, replaceable any time
+
+*After this feature*
+- Use Tonic for real for a while, then build the **React Native app (Expo)**, one feature at a time, using the same server. Stop adding new screens to the web version until then (they would be rebuilt).
+
+---
+
+## 7. Social (optional)
 
 **Story:** As a user, I want to follow friends and see what they eat, just for fun, without it being required.
 
@@ -361,13 +425,11 @@ Done when:
 - "Add to diary" button on a recipe's page (logs what was adjusted to today)
 - Home page becomes "Today" (the diary page) once the diary exists
 - Search box on My Recipes / My Ingredients if the lists get long
-- Real phone app with React Native, using the same server. Store the diary in the phone's own storage (e.g. SQLite); the offline rules from Feature 5 stay the same.
+- Real phone app with React Native (Expo), using the same server, so it stays in sync with the website. **Next big step after Feature 6.** Store the diary in the phone's own storage (e.g. SQLite); the offline rules from Feature 5 stay the same. Plan it with a grilling session (web version kept? Android first? same repo?).
 - Daily goals (e.g. 180 g protein) with a progress bar
 - Weight chart from the diary's daily weights
 - Meal prep batches: weigh the whole cooked pot, then log just the portion you eat
 - Copy yesterday's meals into today
 - Charts of calories / protein over time
 - Free food databases (USDA, Open Food Facts), barcode scanning
-- Put the app online (deploy)
-- Right after deploying: make Tonic installable on phones (PWA: home-screen icon, full screen) and able to open with no connection (service worker). Test on Chrome on Android (Samsung). Only works on the deployed app, not with `yarn start`.
 - Profile page
