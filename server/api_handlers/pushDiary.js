@@ -1,6 +1,7 @@
 // Shared database connection, opened once when the server starts (see db.js)
 const { db } = require("../db");
 const validateDiaryEntry = require("../helpers/validateDiaryEntry");
+const { diaryCapError } = require("../helpers/userLimits");
 
 // The phone sends its diary changes in small batches (it splits bigger ones)
 const MAX_ENTRIES = 50;
@@ -49,6 +50,12 @@ const pushDiary = async (req, res) => {
         const valid = [...newestById.values()];
         if (valid.length === 0) {
             return res.status(200).json({ status: 200, synced: [], invalid });
+        }
+
+        // Would the new entries go over the cap? (see helpers/userLimits.js)
+        const capError = await diaryCapError(req.userId, valid.map((entry) => entry.id));
+        if (capError) {
+            return res.status(403).json({ status: 403, message: capError });
         }
 
         // 3. Reserve one seq number per entry from this user's counter.

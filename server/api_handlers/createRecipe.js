@@ -1,6 +1,7 @@
 // Shared database connection, opened once when the server starts (see db.js)
 const { db } = require("../db");
 const { validateRecipe, checkRecipeIngredients, NAME_COLLATION } = require("../helpers/validateRecipe");
+const { recipeCapError } = require("../helpers/userLimits");
 
 // POST /api/recipes  (protected by requireAuth, so req.userId is the logged-in user)
 const createRecipe = async (req, res) => {
@@ -9,6 +10,12 @@ const createRecipe = async (req, res) => {
         const { error, value } = validateRecipe(req.body);
         if (error) {
             return res.status(400).json({ status: 400, message: error });
+        }
+
+        // At the cap? (see helpers/userLimits.js)
+        const capError = await recipeCapError(req.userId);
+        if (capError) {
+            return res.status(403).json({ status: 403, message: capError });
         }
 
         // 2. Are the ingredients yours, and does each line use one of their units?

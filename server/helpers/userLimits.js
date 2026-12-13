@@ -1,0 +1,53 @@
+// Per-user caps (Feature 6, step 6b).
+// The free database holds 512 MB for EVERYONE. Without caps, one account (say, a bot) could
+// keep saving until it's full, and then saving breaks for every user.
+// The numbers are far above what a real person needs, so nobody normal ever sees them.
+const { db } = require("../db");
+
+const MAX_INGREDIENTS = 2000;
+const MAX_RECIPES = 1000;
+// About 10 diary entries a day for 13 years. Deleted entries count too: they're kept as
+// "tombstones" so other devices learn about the delete (see pushDiary.js).
+const MAX_DIARY_ENTRIES = 50000;
+
+// "2000" -> "2,000", for friendlier messages
+const nice = (n) => n.toLocaleString("en-US");
+
+// Each returns an error message if the user is at the cap, or null if there's room.
+
+// Ingredients removed with "keep" (soft delete) don't count: they're gone from your list.
+const ingredientCapError = async (userId) => {
+    const count = await db.collection("ingredients").countDocuments({ ownerId: userId, deleted: { $ne: true } });
+    return count >= MAX_INGREDIENTS
+        ? `You've reached the limit of ${nice(MAX_INGREDIENTS)} ingredients. Delete some to add new ones.`
+        : null;
+};
+
+const recipeCapError = async (userId) => {
+    const count = await db.collection("recipes").countDocuments({ ownerId: userId });
+    return count >= MAX_RECIPES
+        ? `You've reached the limit of ${nice(MAX_RECIPES)} recipes. Delete some to add new ones.`
+        : null;
+};
+
+// For a diary backup: only entries the server doesn't have yet make the diary grow
+// (changes to existing entries replace them). `ids` are the ids being backed up.
+const diaryCapError = async (userId, ids) => {
+    const entries = db.collection("diaryEntries");
+    const alreadySaved = await entries.countDocuments({ ownerId: userId, id: { $in: ids } });
+    const newOnes = ids.length - alreadySaved;
+    if (newOnes === 0) return null;
+    const count = await entries.countDocuments({ ownerId: userId });
+    return count + newOnes > MAX_DIARY_ENTRIES
+        ? `Your diary has reached the limit of ${nice(MAX_DIARY_ENTRIES)} entries.`
+        : null;
+};
+
+module.exports = {
+    MAX_INGREDIENTS,
+    MAX_RECIPES,
+    MAX_DIARY_ENTRIES,
+    ingredientCapError,
+    recipeCapError,
+    diaryCapError,
+};

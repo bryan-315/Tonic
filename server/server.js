@@ -24,6 +24,15 @@ const morgan = require("morgan");
 const cors = require("cors");
 const { connectToDb, closeDb } = require("./db");
 const { requireAuth } = require("./auth");
+const {
+    setUpProxy,
+    safetyHeaders,
+    generalLimiter,
+    loginLimiter,
+    signupLimiter,
+    readJsonBody,
+    errorHandler,
+} = require("./security");
 // import the handlers
 
 // Api
@@ -52,20 +61,34 @@ const {
 
 const App = express();
 
-// Middleware
-// CORS ("Cross-Origin Resource Sharing"):
+// Read the real visitor's address from the host's proxy, if there is one (see security.js)
+setUpProxy(App);
+
+// Middleware. ORDER MATTERS: each request goes through these top to bottom.
+
+// 1. Log every request first, so refused ones (e.g. 429 "too many") show in the log too
+App.use(morgan("tiny"));
+
+// 2. Safety headers on every answer (see security.js)
+App.use(safetyHeaders);
+
+// 3. CORS ("Cross-Origin Resource Sharing"):
 // A browser only lets a website read answers from a server at ANOTHER address if that server
 // says "I allow requests from that website". Online, the website (Netlify) and this server
 // (Render) have different addresses, so this list must include the website's address.
 // It's a browser rule: it stops OTHER websites from using a visitor's login on our API.
 // (It doesn't stop scripts or apps; that's what requireAuth and the other checks are for.)
+// CORS comes BEFORE the rate limit on purpose: a "too many requests" answer also needs the CORS
+// "allowed" stamp, or the browser hides it and the website thinks the server is unreachable.
 App.use(cors({
     origin: CLIENT_URLS,
 }));
 
-//Log info to the console
-App.use(morgan("tiny"));
-App.use(express.json());
+// 4. Rate limit for every request (login and signup have stricter ones on their routes below)
+App.use(generalLimiter);
+
+// 5. Read JSON bodies, with a size limit (bigger for diary backups, see security.js)
+App.use(readJsonBody);
 
 
 
@@ -101,8 +124,9 @@ App.post("/api/diary/push", requireAuth, pushDiary);           // send my change
 App.get("/api/diary/changes", requireAuth, getDiaryChanges);   // get changes made elsewhere
 
 // Users endpoints
-App.post("/user/signup", createUser);
-App.post("/user/login", logIn);
+// Each has its own stricter limit, which runs before the handler (see security.js)
+App.post("/user/signup", signupLimiter, createUser);
+App.post("/user/login", loginLimiter, logIn);
 
 // Protected routes: requireAuth runs first and checks the login token.
 // Only if it's valid does the handler run, with req.userId set from the token.
@@ -115,6 +139,9 @@ App.use((req, res) => {
         message: "You have reached a 404 error. This is not the page you are looking for.",
     });
 });
+
+// Errors (too-big or broken requests, anything unexpected) answered in JSON. Must be LAST.
+App.use(errorHandler);
 
 // Start-up order matters:
 // 1. connect to the database once

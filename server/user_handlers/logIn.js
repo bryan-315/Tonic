@@ -18,13 +18,16 @@ const logIn = async (req, res) => {
         // `const` matters: without it, cleanEmail becomes a global variable shared by every request
         const cleanEmail = email.trim().toLowerCase();
         const user = await users.findOne({ email: cleanEmail });
+        // The SAME message whether the email or the password is wrong. Different messages
+        // ("User not found" vs "Wrong password") would tell a bot which emails have accounts here.
+        const wrongLogin = { status: 400, message: 'Wrong email or password.' };
         if (!user) {
-            return res.status(400).json({ status: 400, message: 'User not found.' });
+            return res.status(400).json(wrongLogin);
         }
         // Check password
         const isPasswordValid = await bcrypt.compare(password, user.password);
         if (!isPasswordValid) {
-            return res.status(400).json({ status: 400, message: 'Invalid credentials.' });
+            return res.status(400).json(wrongLogin);
         }
         // Remove password from user object before sending response
         const { password: _, ...userWithoutPassword } = user;

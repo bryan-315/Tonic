@@ -1,6 +1,7 @@
 // Shared database connection, opened once when the server starts (see db.js)
 const { db } = require("../db");
 const { validateIngredient, NAME_COLLATION } = require("../helpers/validateIngredient");
+const { ingredientCapError } = require("../helpers/userLimits");
 
 // POST /api/ingredients  (protected by requireAuth, so req.userId is the logged-in user)
 const createIngredient = async (req, res) => {
@@ -9,6 +10,12 @@ const createIngredient = async (req, res) => {
         const { error, value } = validateIngredient(req.body);
         if (error) {
             return res.status(400).json({ status: 400, message: error });
+        }
+
+        // At the cap? (see helpers/userLimits.js)
+        const capError = await ingredientCapError(req.userId);
+        if (capError) {
+            return res.status(403).json({ status: 403, message: capError });
         }
 
         const ingredients = db.collection("ingredients");

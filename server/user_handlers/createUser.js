@@ -29,12 +29,33 @@ const createUser = async (req, res) => {
             return res.status(400).json({ status: 400, message: "Passwords do not match." });
         }
 
-        // Check if user already exists
-        const users = db.collection("users");
-
         // Clean up text before checking
         const cleanEmail = email.trim().toLowerCase();
         const cleanUsername = username.trim();
+
+        // Sizes and shapes (step 6b: the app is public, so the server can't trust the form).
+        // Without limits, someone could sign up with a 100,000-letter username.
+        if (cleanUsername.length < 3 || cleanUsername.length > 30) {
+            return res.status(400).json({ status: 400, message: "Username must be 3 to 30 characters." });
+        }
+        // A light check: something@something, no spaces, at most 254 characters (the longest a
+        // real email address can be). Fully checking emails is famously hard; this catches typos.
+        if (cleanEmail.length > 254 || !/^[^\s@]+@[^\s@]+$/.test(cleanEmail)) {
+            return res.status(400).json({ status: 400, message: "Please enter a valid email." });
+        }
+        // At least 8 characters, so passwords like "1" aren't allowed.
+        // At most 72 BYTES: bcrypt (which scrambles passwords) quietly ignores everything after
+        // that, so a longer password would only look stronger. Bytes, not letters: an emoji
+        // takes 4 bytes. (Accounts made before this rule can still log in.)
+        if (password.length < 8) {
+            return res.status(400).json({ status: 400, message: "Password must be at least 8 characters." });
+        }
+        if (Buffer.byteLength(password, "utf8") > 72) {
+            return res.status(400).json({ status: 400, message: "Password is too long (72 characters at most)." });
+        }
+
+        // Check if user already exists
+        const users = db.collection("users");
 
         //check email then check username
         const existingUser = await users.findOne({ email: cleanEmail });
