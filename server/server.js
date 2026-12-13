@@ -66,8 +66,11 @@ setUpProxy(App);
 
 // Middleware. ORDER MATTERS: each request goes through these top to bottom.
 
-// 1. Log every request first, so refused ones (e.g. 429 "too many") show in the log too
-App.use(morgan("tiny"));
+// 1. Log every request first, so refused ones (e.g. 429 "too many") show in the log too.
+// Like morgan's "tiny" format, plus the visitor's address (:remote-addr, which is req.ip) at the
+// start. Online, that shows whether TRUST_PROXY is right: it should be the visitor's real address,
+// not the address of Render's or Cloudflare's "front desk". It also helps spot bots in the logs.
+App.use(morgan(":remote-addr :method :url :status :res[content-length] - :response-time ms"));
 
 // 2. Safety headers on every answer (see security.js)
 App.use(safetyHeaders);
