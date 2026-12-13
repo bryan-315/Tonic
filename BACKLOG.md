@@ -337,20 +337,20 @@ Right now Tonic only works while my PC runs `yarn dev` and `yarn start`. Putting
 **Story 6.1:** As a user, I want to open Tonic from anywhere, on any device, at a real web address.
 
 Done when:
-- [ ] The website is online (Netlify) and opens instantly, even while the server is asleep
-- [ ] The server (API) is online (Render) and the website talks to it
-- [ ] Refreshing any page (e.g. `/diary/2026-12-12`) works, not just the home page
-- [ ] Pushing to `tonic-supercharged1` updates the website and the server by themselves
-- [ ] The online app uses its own database, separate from the one my PC and tests use
+- [x] The website is online (Netlify) and opens instantly, even while the server is asleep
+- [x] The server (API) is online (Render) and the website talks to it
+- [x] Refreshing any page (e.g. `/diary/2026-12-12`) works, not just the home page
+- [x] Pushing to `tonic-supercharged1` updates the website and the server by themselves
+- [x] The online app uses its own database, separate from the one my PC and tests use
 
 **Story 6.2:** As a user, I want my account and data to be safe now that anyone on the internet can reach the app.
 
 Done when:
-- [ ] Too many login or signup attempts in a short time get "Try again later"
-- [ ] Nobody can flood the server with saves or giant requests
-- [ ] One account can't grow forever (caps no real person would reach)
-- [ ] Photos must be images under the size limit, with a friendly message in the website
-- [ ] The online server has its own secrets (database user and `JWT_SECRET`), different from my PC's
+- [x] Too many login or signup attempts in a short time get "Try again later"
+- [x] Nobody can flood the server with saves or giant requests
+- [x] One account can't grow forever (caps no real person would reach)
+- [x] Photos must be images under the size limit, with a friendly message in the website
+- [x] The online server has its own secrets (database user and `JWT_SECRET`), different from my PC's
 
 **Story 6.3:** As a user, I want to install Tonic on my Samsung like an app, and open it with no signal.
 
@@ -361,9 +361,10 @@ Done when:
 **Build steps (planned 2026-12-12):**
 - [x] **6a** Get the code ready for hosting: the server reads its port, database name and website address from settings; the website reads the server's address from a setting; refresh rule for Netlify. Still works the same on my PC.
 - [x] **6b** Security: limits on login/signup attempts and on saves, safety headers (`helmet`), request size limit, per-user caps, photo size check in the website
-- [ ] **6c** Dashboards, together, step by step (I create the accounts and type the secrets; Claude explains each screen): Atlas (new database user, network access), Render (server), Netlify (website), Cloudinary (upload preset limits). First deploy, then test on my phone.
+- [x] **6c** Dashboards, together, step by step (I create the accounts and type the secrets; Claude explains each screen): Atlas (new database user, network access), Render (server), Netlify (website), Cloudinary (upload preset limits). First deploy, then test on my phone.
   - Render settings: `MONGO_URI` (new database user), `JWT_SECRET` (new), `DB_NAME` (the new online database), `CLIENT_URL` (the Netlify address), `TRUST_PROXY` = **3** (found 2026-12-13 from the logs: visitor → Cloudflare → Render's internal proxy → server; 1 showed `10.x` addresses, 2 showed Cloudflare's `104.23.x`, 3 shows the real visitor; a faked `X-Forwarded-For` is ignored). If Render changes its setup, the logs will show `10.x` or `104.x` addresses again. **Never** `RATE_LIMITS=off` (test scripts only).
   - Netlify settings: `REACT_APP_API_URL` (the Render address)
+  - Cloudinary preset `tonic_unsigned`: incoming transformation `c_limit,w_1600,h_1600` (shrinks big photos, never crops), overwrite off, unguessable public IDs. Done 2026-12-13.
 - [ ] **6d** Installable app (PWA): placeholder icon, app info file (manifest), offline start (service worker). Test the install on my Samsung.
 
 **Hosting decisions (grilling session, 2026-12-12):**
@@ -429,9 +430,10 @@ Done when:
 - Search box on My Recipes / My Ingredients if the lists get long
 - Real phone app with React Native (Expo), using the same server, so it stays in sync with the website. **Next big step after Feature 6.** Store the diary in the phone's own storage (e.g. SQLite); the offline rules from Feature 5 stay the same. Plan it with a grilling session (web version kept? Android first? same repo?).
 - Daily goals (e.g. 180 g protein) with a progress bar
-- Weight chart from the diary's daily weights
+- **Progress tab with graphs** (after React Native): body weight, calories and protein over days or weeks. The data is already saved by the diary, so the history will be there when the graphs are built.
 - Meal prep batches: weigh the whole cooked pot, then log just the portion you eat
 - Copy yesterday's meals into today
 - Charts of calories / protein over time
 - Free food databases (USDA, Open Food Facts), barcode scanning
 - Profile page
+- **Themes** (after React Native): a collection of our own light and dark colour themes in Settings, with a button to cycle through them. Easier to build into the React Native app from the start than to build twice.
