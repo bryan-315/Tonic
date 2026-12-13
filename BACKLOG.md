@@ -362,7 +362,7 @@ Done when:
 - [x] **6a** Get the code ready for hosting: the server reads its port, database name and website address from settings; the website reads the server's address from a setting; refresh rule for Netlify. Still works the same on my PC.
 - [x] **6b** Security: limits on login/signup attempts and on saves, safety headers (`helmet`), request size limit, per-user caps, photo size check in the website
 - [ ] **6c** Dashboards, together, step by step (I create the accounts and type the secrets; Claude explains each screen): Atlas (new database user, network access), Render (server), Netlify (website), Cloudinary (upload preset limits). First deploy, then test on my phone.
-  - Render settings: `MONGO_URI` (new database user), `JWT_SECRET` (new), `DB_NAME` (the new online database), `CLIENT_URL` (the Netlify address), `TRUST_PROXY` (check the right number by looking at visitor addresses in the logs). **Never** `RATE_LIMITS=off` (test scripts only).
+  - Render settings: `MONGO_URI` (new database user), `JWT_SECRET` (new), `DB_NAME` (the new online database), `CLIENT_URL` (the Netlify address), `TRUST_PROXY` = **3** (found 2026-12-13 from the logs: visitor → Cloudflare → Render's internal proxy → server; 1 showed `10.x` addresses, 2 showed Cloudflare's `104.23.x`, 3 shows the real visitor; a faked `X-Forwarded-For` is ignored). If Render changes its setup, the logs will show `10.x` or `104.x` addresses again. **Never** `RATE_LIMITS=off` (test scripts only).
   - Netlify settings: `REACT_APP_API_URL` (the Render address)
 - [ ] **6d** Installable app (PWA): placeholder icon, app info file (manifest), offline start (service worker). Test the install on my Samsung.
 
