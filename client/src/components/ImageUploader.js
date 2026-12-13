@@ -2,35 +2,62 @@ import { useCallback } from 'react';
 import { useDropzone } from 'react-dropzone';
 import toast from 'react-hot-toast';
 
+import { shrinkPhoto } from '../utils/shrinkPhoto';
+
 const CLOUD_NAME    = 'djijwros2';
 const UPLOAD_PRESET = 'tonic_unsigned';
 const UPLOAD_URL    = `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`;
 
-// Biggest photo allowed: 10 MB (Cloudinary's free plan limit per image).
-// This check is only for a FRIENDLY message: anyone could skip the website and upload straight
-// to Cloudinary, so the real protection is in Cloudinary's settings (BACKLOG.md, step 6c).
-const MAX_PHOTO_MB = 10;
-const MAX_PHOTO_BYTES = MAX_PHOTO_MB * 1024 * 1024;
+// Photos are shrunk in the browser before uploading (see utils/shrinkPhoto.js), so even huge
+// phone photos end up small. Two limits remain:
+// - MAX_PICK_MB: the biggest file you can pick at all. Opening a giant image takes a lot of
+//   memory and could freeze a phone's browser.
+// - MAX_UPLOAD_MB: Cloudinary's free plan refuses images over 10 MB. Only matters when a photo
+//   can't be shrunk (the browser can't open its format) and the original is sent as-is.
+// These checks are for FRIENDLY messages: anyone could skip the website and upload straight to
+// Cloudinary, so the real protection is in Cloudinary's settings (BACKLOG.md, step 6c).
+const MB = 1024 * 1024;
+const MAX_PICK_MB = 50;
+const MAX_UPLOAD_MB = 10;
 
 const ImageUploader = ({ imageUrl, onUpload }) => {
     const onDrop = useCallback(async files => {
-        const file = files[0];
+        const original = files[0];
         // Nothing accepted (e.g. the file was refused below): nothing to upload
-        if (!file) return;
-        const data = new FormData();
-        data.append('file', file);
-        data.append('upload_preset', UPLOAD_PRESET);
+        if (!original) return;
+
+        // One message that changes as it goes (same `id` = update it instead of adding another)
+        const toastId = toast.loading('Uploading photo…');
         try {
+            // 1. Shrink it. If the browser can't open this format, send the original if it's
+            //    small enough for Cloudinary.
+            let file;
+            try {
+                file = await shrinkPhoto(original);
+            } catch (err) {
+                console.warn('Could not shrink the photo, sending the original:', err);
+                if (original.size > MAX_UPLOAD_MB * MB) {
+                    toast.error(`This photo's format can't be shrunk, and it's over ${MAX_UPLOAD_MB} MB. Try a JPG or PNG.`, { id: toastId });
+                    return;
+                }
+                file = original;
+            }
+
+            // 2. Upload it to Cloudinary, which answers with the photo's web address
+            const data = new FormData();
+            data.append('file', file);
+            data.append('upload_preset', UPLOAD_PRESET);
             const res = await fetch(UPLOAD_URL, { method: 'POST', body: data });
             const json = await res.json();
             if (!res.ok) {
-                toast.error(json.error?.message || 'Failed to upload image');
+                toast.error(json.error?.message || 'Failed to upload image', { id: toastId });
                 return;
             }
+            toast.success('Photo uploaded', { id: toastId });
             onUpload(json.secure_url);
         } catch (err) {
             console.error('Upload error:', err);
-            toast.error(err.message || 'Network error uploading image');
+            toast.error(err.message || 'Network error uploading image', { id: toastId });
         }
     }, [onUpload]);
 
@@ -38,7 +65,7 @@ const ImageUploader = ({ imageUrl, onUpload }) => {
     const onDropRejected = useCallback(rejections => {
         const codes = rejections.flatMap(rejection => rejection.errors.map(error => error.code));
         if (codes.includes('file-too-large')) {
-            toast.error(`That photo is too big. Photos must be under ${MAX_PHOTO_MB} MB.`);
+            toast.error(`That photo is too big. Photos must be under ${MAX_PICK_MB} MB.`);
         } else if (codes.includes('file-invalid-type')) {
             toast.error('Please choose an image file (JPG, PNG, WebP…).');
         } else {
@@ -50,7 +77,7 @@ const ImageUploader = ({ imageUrl, onUpload }) => {
         onDrop,
         onDropRejected,
         accept: { 'image/*': [] },
-        maxSize: MAX_PHOTO_BYTES,
+        maxSize: MAX_PICK_MB * MB,
         multiple: false,
     });
 
