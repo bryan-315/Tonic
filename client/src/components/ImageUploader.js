@@ -3,6 +3,7 @@ import { useDropzone } from 'react-dropzone';
 import toast from 'react-hot-toast';
 
 import { shrinkPhoto } from '../utils/shrinkPhoto';
+import { isPhotoCutOff } from '../utils/checkPhoto';
 
 const CLOUD_NAME    = 'djijwros2';
 const UPLOAD_PRESET = 'tonic_unsigned';
@@ -29,6 +30,14 @@ const ImageUploader = ({ imageUrl, onUpload }) => {
         // One message that changes as it goes (same `id` = update it instead of adding another)
         const toastId = toast.loading('Uploading photo…');
         try {
+            // 0. Make sure the whole photo arrived. Right after a photo is edited, Android can
+            //    hand over only part of the file, which would upload as a mostly grey picture.
+            //    (See utils/checkPhoto.js.)
+            if (await isPhotoCutOff(original)) {
+                toast.error("This photo didn't fully load from your phone. Wait a minute and try again, or save a copy of it in your gallery first.", { id: toastId, duration: 8000 });
+                return;
+            }
+
             // 1. Shrink it. If the browser can't open this format, send the original if it's
             //    small enough for Cloudinary.
             let file;
