@@ -1,7 +1,9 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
+import toast from "react-hot-toast";
 import "./styles/global.css";
+import { register, applyUpdate } from "./serviceWorkerRegistration";
 
 // Context Imports
 import { AuthProvider } from './contexts/AuthContext';
@@ -26,3 +28,26 @@ root.render(
     </AuthProvider>
 
 );
+
+// Offline helper (service worker): lets the installed app open with no signal.
+// When a new version has been downloaded, show a message that stays until it's used.
+// (Same `id` every time, so it never shows twice.)
+register({
+    onUpdate: (registration) => {
+        toast(
+            () => (
+                <span>
+                    A new version of Tonic is ready.
+                    <button
+                        type="button"
+                        onClick={() => applyUpdate(registration)}
+                        style={{ marginLeft: "0.75rem", padding: "0.5rem 0.9rem", minHeight: "44px", cursor: "pointer" }}
+                    >
+                        Reload
+                    </button>
+                </span>
+            ),
+            { id: "app-update", duration: Infinity }
+        );
+    },
+});

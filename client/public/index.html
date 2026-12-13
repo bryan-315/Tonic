@@ -7,6 +7,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tonic</title>
+
+    <!-- Installable app (PWA). manifest.json is the app's "ID card": its name, icons, colours,
+         and that it opens full screen. JSON can't hold comments, so the notes are here:
+         - "standalone": opens like an app, without the browser's address bar
+         - background_color: the splash screen shown while the app starts (page background)
+         - theme_color: the phone's top bar (same dark grey as the navbar)
+         - the "maskable" icon has the T smaller, so Android can cut it into a circle or
+           rounded square without cutting off the letter
+         The icons are placeholders (white "T" on Tonic's teal); replace the files to change them. -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
+    <meta name="theme-color" content="#1A1A1A">
+    <meta name="description" content="Your ingredients, recipes and food diary, with macros.">
+    <link rel="icon" type="image/png" sizes="48x48" href="%PUBLIC_URL%/icons/favicon-48.png">
+    <!-- iPhones don't read the manifest's icons; they use this one for "Add to Home Screen" -->
+    <link rel="apple-touch-icon" href="%PUBLIC_URL%/icons/apple-touch-icon.png">
 </head>
 <body>
     <div id="root"></div>
