@@ -1,5 +1,23 @@
 "use strict";
 
+// Load the settings from server/.env into process.env FIRST, before anything reads them.
+// (db.js and auth.js load it too; loading it twice is harmless.)
+// Online there is no .env file: the host (Render) fills in process.env from its settings page.
+require("dotenv").config();
+
+// ---------- Settings (environment variables) ----------
+// The same code runs on my PC and online; only these settings change.
+// Each one has a default that matches my PC, so on my PC nothing needs to be set.
+//
+// PORT: which "door number" the server listens on. Render chooses it and passes it in.
+const PORT = process.env.PORT || 8000;
+// CLIENT_URL: the website address(es) allowed to talk to this server (see CORS below).
+// Several can be given, separated by commas: "https://a.netlify.app,http://localhost:3000"
+const CLIENT_URLS = (process.env.CLIENT_URL || "http://localhost:3000")
+    .split(",")
+    .map((url) => url.trim())
+    .filter(Boolean);
+
 // import the needed node_modules.
 const express = require("express");
 const morgan = require("morgan");
@@ -35,17 +53,19 @@ const {
 const App = express();
 
 // Middleware
-// CORS middleware to allow cross-origin requests
+// CORS ("Cross-Origin Resource Sharing"):
+// A browser only lets a website read answers from a server at ANOTHER address if that server
+// says "I allow requests from that website". Online, the website (Netlify) and this server
+// (Render) have different addresses, so this list must include the website's address.
+// It's a browser rule: it stops OTHER websites from using a visitor's login on our API.
+// (It doesn't stop scripts or apps; that's what requireAuth and the other checks are for.)
 App.use(cors({
-    origin: "http://localhost:3000"
-    // Credentials for cookies (to implement later) credentials: true
+    origin: CLIENT_URLS,
 }));
 
 //Log info to the console
 App.use(morgan("tiny"));
 App.use(express.json());
-// Any requests for static files will go into the public folder
-App.use(express.static("public"));
 
 
 
@@ -116,14 +136,17 @@ const startServer = async () => {
         process.exit(1);
     }
 
-    App.listen(8000, () => console.log(`Listening on port 8000`));
+    App.listen(PORT, () => console.log(`Listening on port ${PORT}`));
 };
 
 startServer();
 
-// Ctrl+C sends a "SIGINT" signal to the process.
-// Catch it to close the database connection politely before exiting.
-process.on("SIGINT", async () => {
+// Close the database connection politely before exiting.
+// - Ctrl+C (on my PC) sends a "SIGINT" signal
+// - Hosts like Render send "SIGTERM" when they stop the old server (e.g. during a new deploy)
+const shutDown = async () => {
     await closeDb();
     process.exit(0);
-});
+};
+process.on("SIGINT", shutDown);
+process.on("SIGTERM", shutDown);

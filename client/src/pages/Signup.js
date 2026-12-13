@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import { useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
+import { fetchTracked } from "../utils/connection";
 
 import styles from "../styles/Auth.module.css"
 
@@ -44,7 +45,9 @@ const Signup = () => {
         //setLoading is done after under the basic validation so that the button does not get stuck if it fails
         setLoading(true);
         try {
-            const res = await fetch('/user/signup', {
+            // fetchTracked instead of fetch: it adds the server's address (needed online), and
+            // throws a friendly OfflineError if the server can't be reached (see Login.js)
+            const res = await fetchTracked('/user/signup', {
                 method: 'POST',
                 // for cookies later credentials: 'include'
                 headers: { 'Content-Type': 'application/json' },

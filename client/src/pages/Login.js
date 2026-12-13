@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { fetchTracked } from "../utils/connection";
 
 import styles from "../styles/Auth.module.css";
 
@@ -40,7 +41,10 @@ const Login = () => {
         // the button would otherwise be stuck on "Logging in..." forever (same fix as Signup)
         setLoading(true);
         try {
-            const res = await fetch('/user/login', {
+            // fetchTracked instead of fetch: it adds the server's address (needed online, where
+            // the website and server are at different addresses), and if the server can't be
+            // reached it throws an OfflineError with a friendly message (shown by the catch below)
+            const res = await fetchTracked('/user/login', {
                 method: 'POST',
                 // for cookies later credentials: 'include'
                 headers: { 'Content-Type': 'application/json' },

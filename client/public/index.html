@@ -10,6 +10,8 @@
 </head>
 <body>
     <div id="root"></div>
-    <script src="/static/js/bundle.js"></script>
+    <!-- No <script> tag here on purpose: Create React App adds the right one(s) by itself.
+         (A hand-written bundle.js tag ran the app twice with `yarn start`, and pointed at a
+         file that doesn't exist in the built website.) -->
 </body>
 </html>

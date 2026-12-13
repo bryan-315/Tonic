@@ -359,7 +359,7 @@ Done when:
 - [ ] Once installed, the app opens with no connection (the diary works; recipes and ingredients show the saved copy)
 
 **Build steps (planned 2026-12-12):**
-- [ ] **6a** Get the code ready for hosting: the server reads its port, database name and website address from settings; the website reads the server's address from a setting; refresh rule for Netlify. Still works the same on my PC.
+- [x] **6a** Get the code ready for hosting: the server reads its port, database name and website address from settings; the website reads the server's address from a setting; refresh rule for Netlify. Still works the same on my PC.
 - [ ] **6b** Security: limits on login/signup attempts and on saves, safety headers (`helmet`), request size limit, per-user caps, photo size check in the website
 - [ ] **6c** Dashboards, together, step by step (I create the accounts and type the secrets; Claude explains each screen): Atlas (new database user, network access), Render (server), Netlify (website), Cloudinary (upload preset limits). First deploy, then test on my phone.
 - [ ] **6d** Installable app (PWA): placeholder icon, app info file (manifest), offline start (service worker). Test the install on my Samsung.

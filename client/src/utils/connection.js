@@ -41,9 +41,23 @@ export const setServerReachable = (value) => {
 // In a component: const online = useServerReachable();
 export const useServerReachable = () => useSyncExternalStore(subscribe, getServerReachable);
 
+// ---------- Where the server is ----------
+// REACT_APP_API_URL: the server's address, e.g. "https://tonic-api.onrender.com".
+// - On my PC it isn't set, so it's "" and requests stay "/api/...". `yarn start` then forwards
+//   them to localhost:8000 (the "proxy" line in client/package.json).
+// - Online, the website (Netlify) and the server (Render) live at different addresses, and there
+//   is no `yarn start` to forward anything, so Netlify's settings fill this in.
+// Create React App only lets the website see settings whose name starts with REACT_APP_,
+// and it copies their values INTO the built website. So never put a secret in one:
+// anyone can read the website's code. (A server address isn't a secret.)
+// The trailing "/" is removed so "https://x.com/" + "/api" doesn't become "https://x.com//api".
+const API_URL = (process.env.REACT_APP_API_URL || '').replace(/\/+$/, '');
+
 // ---------- fetch, but it notices when the server can't be reached ----------
 
 // Like fetch(), and it keeps serverReachable up to date.
+// `url` is a path on OUR server, like '/api/recipes'; the server's address is added here,
+// in this one place, so no page needs to know where the server lives.
 // - fetch() itself fails (no network, nothing listening)  -> unreachable, throws OfflineError
 // - a 5xx answer that isn't JSON                          -> unreachable, throws OfflineError
 //   (our server always answers in JSON. A non-JSON 5xx comes from something in between:
@@ -52,7 +66,7 @@ export const useServerReachable = () => useSyncExternalStore(subscribe, getServe
 export const fetchTracked = async (url, options) => {
     let res;
     try {
-        res = await fetch(url, options);
+        res = await fetch(API_URL + url, options);
     } catch {
         setServerReachable(false);
         throw new OfflineError();
