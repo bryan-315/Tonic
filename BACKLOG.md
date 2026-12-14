@@ -355,8 +355,8 @@ Done when:
 **Story 6.3:** As a user, I want to install Tonic on my Samsung like an app, and open it with no signal.
 
 Done when:
-- [ ] Chrome on Android offers "Install app"; Tonic gets a home-screen icon and opens full screen
-- [ ] Once installed, the app opens with no connection (the diary works; recipes and ingredients show the saved copy)
+- [x] Chrome on Android offers "Install app"; Tonic gets a home-screen icon and opens full screen
+- [x] Once installed, the app opens with no connection (the diary works; recipes and ingredients show the saved copy)
 
 **Build steps (planned 2026-12-12):**
 - [x] **6a** Get the code ready for hosting: the server reads its port, database name and website address from settings; the website reads the server's address from a setting; refresh rule for Netlify. Still works the same on my PC.
@@ -365,7 +365,8 @@ Done when:
   - Render settings: `MONGO_URI` (new database user), `JWT_SECRET` (new), `DB_NAME` (the new online database), `CLIENT_URL` (the Netlify address), `TRUST_PROXY` = **3** (found 2026-12-13 from the logs: visitor → Cloudflare → Render's internal proxy → server; 1 showed `10.x` addresses, 2 showed Cloudflare's `104.23.x`, 3 shows the real visitor; a faked `X-Forwarded-For` is ignored). If Render changes its setup, the logs will show `10.x` or `104.x` addresses again. **Never** `RATE_LIMITS=off` (test scripts only).
   - Netlify settings: `REACT_APP_API_URL` (the Render address)
   - Cloudinary preset `tonic_unsigned`: incoming transformation `c_limit,w_1600,h_1600` (shrinks big photos, never crops), overwrite off, unguessable public IDs. Done 2026-12-13.
-- [ ] **6d** Installable app (PWA): placeholder icon, app info file (manifest), offline start (service worker). Test the install on my Samsung.
+- [x] **6d** Installable app (PWA): placeholder icon, app info file (manifest), offline start (service worker). Test the install on my Samsung.
+  - Found while testing (2026-12-13): with Tonic open in Chrome AND as the installed app, the diary could hang on "Opening your diary..." for ~30 s after coming back online (Android pauses the background copy, sometimes mid-save, and the diary database waits for it). Fix: only the copy on screen backs up, and a message explains a slow open. Tip: use only the installed app.
 
 **Hosting decisions (grilling session, 2026-12-12):**
 
