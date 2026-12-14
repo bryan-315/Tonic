@@ -1,5 +1,5 @@
 /* The diary day page and its parts. Phone first.
-   The diary uses its own color (--diary-color, warm orange) so it looks different
+   The diary uses its own color (--diary-color, gold) so it looks different
    from the recipe book (blue). */
 
 .page {
@@ -82,7 +82,7 @@
     padding: 0.85rem 1rem;
     border: 1px solid var(--diary-color);
     border-radius: 10px;
-    background-color: rgba(244, 162, 97, 0.08);
+    background-color: color-mix(in srgb, var(--diary-color) 8%, transparent);
     text-align: center;
 }
 
@@ -242,7 +242,7 @@
     cursor: pointer;
 }
 .addBtn:hover {
-    background-color: rgba(244, 162, 97, 0.08);
+    background-color: color-mix(in srgb, var(--diary-color) 8%, transparent);
 }
 
 /* The three choices, side by side, plus a small ✕ */
@@ -258,13 +258,13 @@
     padding: 0.25rem;
     border: 1px solid var(--diary-color);
     border-radius: 8px;
-    background-color: rgba(244, 162, 97, 0.1);
+    background-color: color-mix(in srgb, var(--diary-color) 10%, transparent);
     color: var(--text-color);
     font-size: 0.9rem;
     cursor: pointer;
 }
 .addChoice:hover {
-    background-color: rgba(244, 162, 97, 0.2);
+    background-color: color-mix(in srgb, var(--diary-color) 20%, transparent);
 }
 
 .addCancel {
@@ -328,7 +328,7 @@
     padding: 0.6rem 0.75rem;
     border: 1px solid var(--diary-color);
     border-radius: 8px;
-    background-color: rgba(244, 162, 97, 0.08);
+    background-color: color-mix(in srgb, var(--diary-color) 8%, transparent);
 }
 
 .mealTotals {

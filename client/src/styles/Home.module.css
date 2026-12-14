@@ -95,6 +95,21 @@
     opacity: 0.8;
 }
 
+/* The Diary card: the diary's own color, like the Diary link in the side menu */
+.diaryCard {
+    border-color: var(--diary-color);
+    /* color-mix: the diary color, faded to 8% over a see-through background */
+    background-color: color-mix(in srgb, var(--diary-color) 8%, transparent);
+}
+.diaryCard:hover,
+.diaryCard:focus-visible {
+    border-color: var(--diary-color);
+    background-color: color-mix(in srgb, var(--diary-color) 16%, transparent);
+}
+.diaryName {
+    color: var(--diary-color);
+}
+
 /* Wider screens: buttons and cards side by side */
 @media (min-width: 600px) {
     .page {
@@ -107,9 +122,17 @@
     .sections {
         flex-direction: row;
     }
+    /* flex-wrap lets the cards go onto a second line, so the Diary card can
+       take the whole first line and the other two sit side by side under it */
+    .sections {
+        flex-wrap: wrap;
+    }
     .primaryBtn,
     .secondaryBtn,
     .sectionCard {
         flex: 1;
+    }
+    .diaryCard {
+        flex-basis: 100%;
     }
 }

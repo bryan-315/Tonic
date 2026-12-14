@@ -4,9 +4,11 @@
     --accent-color: #2B5F6D;
     --second-color: #4A6FB5;
     --third-color:  #7AA2F7;
-    /* The diary's own color: warm orange, so the diary looks different from the
-       recipe book (blue). Used for the Diary sidebar link and the day counter. */
-    --diary-color:  #F4A261;
+    /* The diary's own color: gold, so the diary looks different from the
+       recipe book (blue). Used for the Diary sidebar link and the day counter.
+       Change this one value to recolor the whole diary: the faded backgrounds are
+       mixed from it with color-mix(), so they follow along. */
+    --diary-color:  #b79304;
 }
 
 body {

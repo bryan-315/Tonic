@@ -1,5 +1,6 @@
 //import { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { useEffect } from 'react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { FaBars, FaTimes, FaHome, FaBookOpen, FaCog } from 'react-icons/fa';
 
 import styles from '../styles/Sidebar.module.css'; 
@@ -8,11 +9,28 @@ import { useAuth } from '../contexts/AuthContext';
 import { useSidebar } from '../contexts/SidebarContext';
 //import styles from './Sidebar.module.css'; // your future CSS module
 
+// Screens this wide or narrower count as phones (the menu closes itself on page change).
+// 767 so that a tablet held upright (768px) counts as a big screen.
+const PHONE_MAX_WIDTH = 767;
+
 const Sidebar = ({ children }) => {
     //const [isOpen, setIsOpen] = useState(false);
-    const { isOpen, toggle } = useSidebar();
+    const { isOpen, toggle, close } = useSidebar();
     const { user } = useAuth();
-    
+    // useLocation() gives the address of the page we're on (e.g. "/recipes").
+    // It changes every time you go to another page.
+    const { pathname } = useLocation();
+
+    // On phones, close the menu whenever the page changes: when open, it covers a big part
+    // of a narrow screen. This catches every way of changing page (a menu link, a card on
+    // the home page, the back button), not just clicks in the menu.
+    // On computers there's room for it, so it stays open.
+    useEffect(() => {
+        if (window.matchMedia(`(max-width: ${PHONE_MAX_WIDTH}px)`).matches) {
+            close();
+        }
+    }, [pathname, close]);
+
     return (
         <div className={`${styles.sidebar} ${isOpen ? styles.expanded : styles.collapsed}`}>
             <button

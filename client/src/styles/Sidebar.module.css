@@ -71,7 +71,7 @@
     font-weight: bold;
 }
 .diaryLinkActive {
-    background-color: rgba(244, 162, 97, 0.2);
+    background-color: color-mix(in srgb, var(--diary-color) 20%, transparent);
 }
 
 /* Text next to icon */

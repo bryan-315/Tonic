@@ -414,6 +414,7 @@ Done when:
 
 - [x] Rename `Error` component imports to `ErrorMessage` in every file (only drink pages used it; removed in 4e)
 - [x] Remove unused imports (e.g. `bcrypt` in `editDrink.js`) (drink files removed in 4e)
+- [x] On phones, the side menu closes itself when you go to another page; Diary card on the home page; the diary color is set in one place (`--diary-color` in `global.css`)
 - [ ] Check that every `useEffect` lists what it uses
 - [ ] Decide whether to keep blocking "tonic" in usernames
 

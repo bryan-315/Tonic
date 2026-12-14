@@ -34,6 +34,12 @@ const Home = () => {
             <h2 className={styles.title}>Welcome, {user.username}</h2>
             {/* Big tappable cards to the main sections */}
             <nav className={styles.sections} aria-label="Main sections">
+                {/* Diary first, full width and in its own color: it's what you open every day.
+                    "/diary" with no date opens today. */}
+                <Link to="/diary" className={`${styles.sectionCard} ${styles.diaryCard}`}>
+                    <span className={`${styles.sectionName} ${styles.diaryName}`}>Diary</span>
+                    <span className={styles.sectionText}>Today's meals, weight and notes</span>
+                </Link>
                 <Link to="/recipes" className={styles.sectionCard}>
                     <span className={styles.sectionName}>My Recipes</span>
                     <span className={styles.sectionText}>Build meals and see their totals</span>
