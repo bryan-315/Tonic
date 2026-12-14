@@ -14,6 +14,7 @@ import { OfflineError, useServerReachable } from '../utils/connection';
 //   - when the app opens (or you come back to it)
 //   - when you tap the backup note
 // Each backup also downloads changes made on other devices.
+// None of these run while Tonic is in the background (see syncNow).
 
 // Wait this long after the last change before backing up
 const AFTER_CHANGE_MS = 1500;
@@ -39,6 +40,13 @@ export const DiarySyncProvider = ({ children }) => {
     // and syncDiary never runs twice at once.
     const syncNow = useCallback(async () => {
         if (!loggedIn) return;
+        // Only the copy of Tonic you're LOOKING AT backs up. A copy in the background (another
+        // tab, or the installed app behind Chrome) can be paused by the phone at any moment.
+        // If that happens in the middle of a backup, the diary database stays busy, and the copy
+        // you're using is stuck on "Opening your diary..." until the phone lets the paused one
+        // finish (seen 2026-12-13: ~30 s). The background copy backs up as soon as you switch
+        // back to it (see "Coming back to the app" below), so nothing is missed.
+        if (document.visibilityState === 'hidden') return;
         setSyncing(true);
         try {
             const { refused } = await syncDiary(user._id, authFetch);

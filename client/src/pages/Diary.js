@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import { Link, useParams, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import toast from 'react-hot-toast';
@@ -30,6 +30,9 @@ import { ZERO_MACROS, addMacros } from '../utils/macros';
 
 import pageStyles from '../styles/Ingredients.module.css'; // page width, prompt
 import styles from '../styles/Diary.module.css';
+
+// How long "Opening your diary..." can take before we explain why (see slowOpen below)
+const SLOW_OPEN_MS = 5000;
 
 // The weight and the day's note sit in their own boxes at the top; everything else is a block
 const TOP_TYPES = ['weight', 'dayNote'];
@@ -76,6 +79,22 @@ const Diary = () => {
     // SAME function on every render (see useCallback in EditIngredient.js)
     const closeSheet = useCallback(() => setSheet(null), []);
 
+    // Opening the diary normally takes a split second. It can take much longer when Tonic is
+    // ALSO open in another tab or window: Android pauses the one in the background, and if it
+    // was paused in the middle of saving, the diary database stays busy until Android lets it
+    // finish (seen 2026-12-13: ~30 s). After a few seconds, say so instead of spinning silently.
+    // (Hooks go before the early returns below.)
+    const stillOpening = entries === undefined;
+    const [slowOpen, setSlowOpen] = useState(false);
+    useEffect(() => {
+        if (!stillOpening) {
+            setSlowOpen(false);
+            return;
+        }
+        const timer = setTimeout(() => setSlowOpen(true), SLOW_OPEN_MS);
+        return () => clearTimeout(timer);
+    }, [stillOpening]);
+
     if (!userId) {
         return (
             <p className={pageStyles.prompt}>
@@ -94,8 +113,17 @@ const Diary = () => {
         );
     }
 
-    if (entries === undefined) {
-        return <Loading message="Opening your diary..." />;
+    if (stillOpening) {
+        return (
+            <>
+                <Loading message="Opening your diary..." />
+                {slowOpen && (
+                    <p className={pageStyles.prompt} role="status">
+                        Still opening… If Tonic is open in another tab or window, close it.
+                    </p>
+                )}
+            </>
+        );
     }
 
     const weight = entries.find((entry) => entry.type === 'weight');
