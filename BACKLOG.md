@@ -364,7 +364,7 @@ Done when:
 - [x] **6c** Dashboards, together, step by step (I create the accounts and type the secrets; Claude explains each screen): Atlas (new database user, network access), Render (server), Netlify (website), Cloudinary (upload preset limits). First deploy, then test on my phone.
   - Render settings: `MONGO_URI` (new database user), `JWT_SECRET` (new), `DB_NAME` (the new online database), `CLIENT_URL` (the Netlify address), `TRUST_PROXY` = **3** (found 2026-12-13 from the logs: visitor → Cloudflare → Render's internal proxy → server; 1 showed `10.x` addresses, 2 showed Cloudflare's `104.23.x`, 3 shows the real visitor; a faked `X-Forwarded-For` is ignored). If Render changes its setup, the logs will show `10.x` or `104.x` addresses again. **Never** `RATE_LIMITS=off` (test scripts only).
   - Netlify settings: `REACT_APP_API_URL` (the Render address)
-  - Cloudinary preset `tonic_unsigned`: incoming transformation `c_limit,w_1600,h_1600` (shrinks big photos, never crops), overwrite off, unguessable public IDs. Done 2026-12-13.
+  - Cloudinary preset `tonic_unsigned`: incoming transformation `c_limit,w_1600,h_1600` (shrinks big photos, never crops), allowed formats `jpg, png, webp, gif, heic, heif, avif` (images only), overwrite off, unguessable public IDs. Done 2026-12-13.
 - [x] **6d** Installable app (PWA): placeholder icon, app info file (manifest), offline start (service worker). Test the install on my Samsung.
   - Found while testing (2026-12-13): with Tonic open in Chrome AND as the installed app, the diary could hang on "Opening your diary..." for ~30 s after coming back online (Android pauses the background copy, sometimes mid-save, and the diary database waits for it). Fix: only the copy on screen backs up, and a message explains a slow open. Tip: use only the installed app.
 
@@ -410,6 +410,16 @@ Done when:
 
 ---
 
+## Found while using Tonic (Dec 2026)
+
+Things noticed while using the live app every day, before starting React Native. Small ones get fixed in the web app right away; bigger ones wait for the phone app.
+
+- [ ] Search box on My Ingredients and My Recipes (2026-12-14)
+- [ ] Sort My Ingredients and My Recipes: A to Z, newest first, oldest first; the choice is remembered on the device (2026-12-14)
+- [ ] Favourite ingredients (★): pinned to the top of My Ingredients and of the "add food" lists (recipes and diary). Saved on the server, so every device sees them (2026-12-14)
+
+---
+
 ## Small fixes and cleanup
 
 - [x] Rename `Error` component imports to `ErrorMessage` in every file (only drink pages used it; removed in 4e)
@@ -429,7 +439,6 @@ Done when:
 - "Save as ingredient" button on a quick food in the diary
 - "Add to diary" button on a recipe's page (logs what was adjusted to today)
 - Home page becomes "Today" (the diary page) once the diary exists
-- Search box on My Recipes / My Ingredients if the lists get long
 - Real phone app with React Native (Expo), using the same server, so it stays in sync with the website. **Next big step after Feature 6.** Store the diary in the phone's own storage (e.g. SQLite); the offline rules from Feature 5 stay the same. Plan it with a grilling session (web version kept? Android first? same repo?).
 - Daily goals (e.g. 180 g protein) with a progress bar
 - **Progress tab with graphs** (after React Native): body weight, calories and protein over days or weeks. The data is already saved by the diary, so the history will be there when the graphs are built.

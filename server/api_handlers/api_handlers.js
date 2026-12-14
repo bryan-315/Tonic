@@ -6,6 +6,7 @@ const getIngredients = require("./getIngredients.js");
 const getOneIngredient = require("./getOneIngredient.js");
 const editIngredient = require("./editIngredient.js");
 const deleteIngredient = require("./deleteIngredient.js");
+const favoriteIngredient = require("./favoriteIngredient.js");
 // Recipes
 const createRecipe = require("./createRecipe.js");
 const getRecipes = require("./getRecipes.js");
@@ -24,6 +25,7 @@ module.exports = {
     getOneIngredient,
     editIngredient,
     deleteIngredient,
+    favoriteIngredient,
     createRecipe,
     getRecipes,
     getOneRecipe,

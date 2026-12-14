@@ -9,6 +9,8 @@
        Change this one value to recolor the whole diary: the faded backgrounds are
        mixed from it with color-mix(), so they follow along. */
     --diary-color:  #b79304;
+    /* Favourite stars (★) on ingredients */
+    --star-color:   #F2C94C;
 }
 
 body {

@@ -42,6 +42,7 @@ const {
     getOneIngredient,
     editIngredient,
     deleteIngredient,
+    favoriteIngredient,
     createRecipe,
     getRecipes,
     getOneRecipe,
@@ -111,6 +112,7 @@ App.get("/api/ingredients", requireAuth, getIngredients);        // my ingredien
 App.get("/api/ingredients/:id", requireAuth, getOneIngredient);
 App.patch("/api/ingredients/:id", requireAuth, editIngredient);
 App.delete("/api/ingredients/:id", requireAuth, deleteIngredient);
+App.patch("/api/ingredients/:id/favorite", requireAuth, favoriteIngredient); // pin / unpin (★)
 
 // Recipes: also private to each user. Responses include the ingredients the recipes use,
 // so the website can calculate totals.

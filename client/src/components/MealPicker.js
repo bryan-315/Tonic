@@ -7,6 +7,7 @@ import useCachedFetch from '../utils/useCachedFetch';
 import { OFFLINE_MESSAGE } from '../utils/connection';
 import { recipeTotals, perPortion, indexById, formatKcal } from '../utils/macros';
 import { servingText } from '../utils/ingredientText';
+import { favoritesFirst } from '../utils/sortList';
 import { recipeToMealForm, ingredientToMealForm } from '../utils/diaryMeals';
 
 import pickerStyles from '../styles/IngredientPicker.module.css';
@@ -121,7 +122,8 @@ const MealPicker = ({ onPick, onClose }) => {
             </ul>
         );
     } else {
-        const shown = data.ingredients.filter((ing) => matches(ing.name));
+        // Favourites (★) first, so the things you eat most are at the top
+        const shown = favoritesFirst(data.ingredients.filter((ing) => matches(ing.name)));
         content = data.ingredients.length === 0 ? (
             <p className={pickerStyles.message}>
                 You don't have any ingredients yet. <Link to="/ingredients/new">Add one</Link>
@@ -138,7 +140,10 @@ const MealPicker = ({ onPick, onClose }) => {
                             onClick={() => onPick(ingredientToMealForm(ing))}
                         >
                             <span className={pickerStyles.rowText}>
-                                <span className={pickerStyles.name}>{ing.name}</span>
+                                <span className={pickerStyles.name}>
+                                    {ing.favorite && <span className={pickerStyles.favMark} aria-label="Favourite">★</span>}
+                                    {ing.name}
+                                </span>
                                 <span className={pickerStyles.serving}>
                                     {servingText(ing.serving)} · {formatKcal(ing.calories)}
                                 </span>

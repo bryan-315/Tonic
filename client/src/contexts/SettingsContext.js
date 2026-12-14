@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
 
-// Display settings: what the diary counter shows, and lbs or kg.
+// Display settings: what the diary counter shows, lbs or kg, and how the lists are sorted.
 // Saved on this device only (localStorage), on purpose: it's how things LOOK,
 // not data worth backing up (decided in the diary grilling, 2026-11-23).
 
@@ -11,6 +11,10 @@ export const DEFAULT_SETTINGS = {
     showCarbs: false,
     showFat: false,
     weightUnit: 'lbs',
+    // How My Ingredients and My Recipes are sorted (see utils/sortList.js).
+    // Set from the dropdown on those pages, and remembered here.
+    ingredientSort: 'az',
+    recipeSort: 'az',
 };
 
 // Read the saved settings once, before the first render.

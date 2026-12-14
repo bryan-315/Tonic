@@ -154,6 +154,12 @@
     vertical-align: middle;
 }
 
+/* ★ before a favourite's name (favourites are listed first) */
+.favMark {
+    margin-right: 0.35rem;
+    color: var(--star-color);
+}
+
 .message {
     margin: 1.5rem 0;
     text-align: center;

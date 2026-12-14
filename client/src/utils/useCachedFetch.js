@@ -17,6 +17,7 @@ import { OfflineError, useServerReachable } from './connection';
 //   error:     a message if nothing could be shown ("" otherwise)
 //   fromCache: true while the data shown is the saved copy
 //   reload():  ask the server again
+//   updateData(change): change the data on screen and the saved copy (see below)
 //
 // A "custom hook" is just a function whose name starts with "use" and that uses other
 // hooks. It lets several pages share the same loading logic.
@@ -81,6 +82,22 @@ const useCachedFetch = (path) => {
 
     const reload = useCallback(() => setAttempt((n) => n + 1), []);
 
+    // Change the data on screen AND the copy saved on the phone, without asking the server
+    // again. Used after a small change the server already accepted (or is about to), like
+    // starring an ingredient:
+    //   updateData((data) => ({ ...data, ingredients: changedList }))
+    // It takes a function (like setState does) so it always starts from the latest data.
+    // The saved copy matters: other screens (e.g. the diary's food picker) read it too.
+    const latestData = useRef(state.data);
+    latestData.current = state.data;
+    const updateData = useCallback((change) => {
+        if (!latestData.current) return;
+        const next = change(latestData.current);
+        latestData.current = next; // so two quick changes in a row both count
+        setState((prev) => ({ ...prev, data: next }));
+        if (userId && path) writeCache(userId, path, next);
+    }, [userId, path]);
+
     // Back online while showing the saved copy: get the latest by itself.
     // useRef remembers the previous value between renders WITHOUT causing a re-render,
     // so we can react only to the change "offline -> online" (not to every render while online).
@@ -93,7 +110,7 @@ const useCachedFetch = (path) => {
     }, [online, fromCache, reload]);
 
     const { data, error } = state;
-    return { data, error, fromCache, reload };
+    return { data, error, fromCache, reload, updateData };
 };
 
 export default useCachedFetch;

@@ -3,6 +3,7 @@ import { useAuth } from '../contexts/AuthContext';
 
 import IngredientForm, { blankIngredientForm } from './IngredientForm';
 import { servingText } from '../utils/ingredientText';
+import { matchesSearch, favoritesFirst } from '../utils/sortList';
 
 import styles from '../styles/IngredientPicker.module.css';
 
@@ -66,9 +67,9 @@ const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCr
         setCreating(false);
     };
 
-    // Search ignores capitals and spaces around the text ("  OAT" finds "Oats")
-    const query = search.trim().toLowerCase();
-    const shown = ingredients.filter((ing) => ing.name.toLowerCase().includes(query));
+    // Search ignores capitals and spaces around the text ("  OAT" finds "Oats").
+    // Favourites (★) first, so the things you use most are at the top.
+    const shown = favoritesFirst(ingredients.filter((ing) => matchesSearch(ing.name, search)));
 
     const count = selected.length;
 
@@ -153,6 +154,7 @@ const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCr
                                         </span>
                                         <span className={styles.rowText}>
                                             <span className={styles.name}>
+                                                {ing.favorite && <span className={styles.favMark} aria-label="Favourite">★</span>}
                                                 {ing.name}
                                                 {usedIds.has(ing._id) && (
                                                     <span className={styles.tag}>in recipe</span>
