@@ -8,13 +8,15 @@ import { OFFLINE_MESSAGE } from '../utils/connection';
 import { recipeTotals, perPortion, indexById, formatKcal } from '../utils/macros';
 import { servingText } from '../utils/ingredientText';
 import { favoritesFirst } from '../utils/sortList';
-import { recipeToMealForm, ingredientToMealForm } from '../utils/diaryMeals';
+import { recipeToMealForm, ingredientToMealForm, foodsToMealForm } from '../utils/diaryMeals';
 
 import pickerStyles from '../styles/IngredientPicker.module.css';
 import styles from '../styles/Diary.module.css';
 
-// "What did you eat?": one panel with two tabs, Recipes | Ingredients, and a search box.
-// Tapping one calls onPick(form) with a ready-to-fill "log a meal" form (see diaryMeals.js).
+// "What did you eat?": one panel with two tabs, Recipes | Foods, and a search box.
+// Recipes: tapping one calls onPick(form) with a ready-to-fill "log a meal" form (see diaryMeals.js).
+// Foods: tap to tick one or several (✓), then "Next". One food -> the usual "how much" form;
+// several -> one meal with all of them (2026-12-17). Favourites (★) are listed first on both tabs.
 //
 // Props:
 //   onPick(form): something was tapped
@@ -22,6 +24,7 @@ import styles from '../styles/Diary.module.css';
 const MealPicker = ({ onPick, onClose }) => {
     const [tab, setTab] = useState('recipes');
     const [search, setSearch] = useState('');
+    const [ticked, setTicked] = useState([]); // food IDs ticked on the Foods tab, in tap order
 
     // The recipes and the ingredients, each from the copy saved on the phone first
     // (so this works offline), then the latest from the server. See utils/useCachedFetch.js.
@@ -40,6 +43,18 @@ const MealPicker = ({ onPick, onClose }) => {
         }
         : null;
 
+    // Tap a food once to tick it, again to untick it
+    const toggleFood = (id) => {
+        setTicked((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
+    };
+
+    // "Next": one food -> its own form (as before); several -> one meal form with all of them
+    const handleNext = () => {
+        const foods = ticked.map((id) => data.ingredients.find((ing) => ing._id === id)).filter(Boolean);
+        if (foods.length === 1) onPick(ingredientToMealForm(foods[0]));
+        else if (foods.length > 1) onPick(foodsToMealForm(foods));
+    };
+
     // Search ignores capitals and spaces around the text
     const query = search.trim().toLowerCase();
     const matches = (name) => name.toLowerCase().includes(query);
@@ -48,7 +63,7 @@ const MealPicker = ({ onPick, onClose }) => {
     const top = (
         <>
             <div className={styles.tabs} role="tablist">
-                {[['recipes', 'Recipes'], ['ingredients', 'Ingredients']].map(([key, label]) => (
+                {[['recipes', 'Recipes'], ['ingredients', 'Foods']].map(([key, label]) => (
                     <button
                         key={key}
                         type="button"
@@ -66,8 +81,8 @@ const MealPicker = ({ onPick, onClose }) => {
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
-                placeholder={tab === 'recipes' ? 'Search my recipes' : 'Search my ingredients'}
-                aria-label={tab === 'recipes' ? 'Search my recipes' : 'Search my ingredients'}
+                placeholder={tab === 'recipes' ? 'Search my recipes' : 'Search my foods'}
+                aria-label={tab === 'recipes' ? 'Search my recipes' : 'Search my foods'}
                 autoComplete="off"
             />
         </>
@@ -87,7 +102,8 @@ const MealPicker = ({ onPick, onClose }) => {
     } else if (!data) {
         content = <Loading message="Loading..." />;
     } else if (tab === 'recipes') {
-        const shown = data.recipes.filter((recipe) => matches(recipe.name));
+        // Favourites (★) first, so the recipes you make most are at the top
+        const shown = favoritesFirst(data.recipes.filter((recipe) => matches(recipe.name)));
         content = data.recipes.length === 0 ? (
             <p className={pickerStyles.message}>
                 You don't have any recipes yet. <Link to="/recipes/new">Make one</Link>
@@ -111,7 +127,10 @@ const MealPicker = ({ onPick, onClose }) => {
                                 onClick={() => onPick(recipeToMealForm(recipe, data.recipeIngredientsById))}
                             >
                                 <span className={pickerStyles.rowText}>
-                                    <span className={pickerStyles.name}>{recipe.name}</span>
+                                    <span className={pickerStyles.name}>
+                                        {recipe.favorite && <span className={pickerStyles.favMark} aria-label="Favourite">★</span>}
+                                        {recipe.name}
+                                    </span>
                                     <span className={pickerStyles.serving}>{hint}</span>
                                 </span>
                                 {recipe.imageUrl && <img src={recipe.imageUrl} alt="" className={pickerStyles.thumb} />}
@@ -126,38 +145,56 @@ const MealPicker = ({ onPick, onClose }) => {
         const shown = favoritesFirst(data.ingredients.filter((ing) => matches(ing.name)));
         content = data.ingredients.length === 0 ? (
             <p className={pickerStyles.message}>
-                You don't have any ingredients yet. <Link to="/ingredients/new">Add one</Link>
+                You don't have any foods yet. <Link to="/foods/new">Add one</Link>
             </p>
         ) : shown.length === 0 ? (
-            <p className={pickerStyles.message}>No ingredients match "{search.trim()}".</p>
+            <p className={pickerStyles.message}>No foods match "{search.trim()}".</p>
         ) : (
             <ul className={pickerStyles.list}>
-                {shown.map((ing) => (
-                    <li key={ing._id}>
-                        <button
-                            type="button"
-                            className={pickerStyles.row}
-                            onClick={() => onPick(ingredientToMealForm(ing))}
-                        >
-                            <span className={pickerStyles.rowText}>
-                                <span className={pickerStyles.name}>
-                                    {ing.favorite && <span className={pickerStyles.favMark} aria-label="Favourite">★</span>}
-                                    {ing.name}
+                {shown.map((ing) => {
+                    const isTicked = ticked.includes(ing._id);
+                    return (
+                        <li key={ing._id}>
+                            {/* aria-pressed says whether it's ticked (same as the recipe form's list) */}
+                            <button
+                                type="button"
+                                className={`${pickerStyles.row} ${isTicked ? pickerStyles.rowSelected : ''}`}
+                                onClick={() => toggleFood(ing._id)}
+                                aria-pressed={isTicked}
+                            >
+                                <span className={pickerStyles.check} aria-hidden="true">{isTicked ? '✓' : ''}</span>
+                                <span className={pickerStyles.rowText}>
+                                    <span className={pickerStyles.name}>
+                                        {ing.favorite && <span className={pickerStyles.favMark} aria-label="Favourite">★</span>}
+                                        {ing.name}
+                                    </span>
+                                    <span className={pickerStyles.serving}>
+                                        {servingText(ing.serving)} · {formatKcal(ing.calories)}
+                                    </span>
                                 </span>
-                                <span className={pickerStyles.serving}>
-                                    {servingText(ing.serving)} · {formatKcal(ing.calories)}
-                                </span>
-                            </span>
-                            {ing.imageUrl && <img src={ing.imageUrl} alt="" className={pickerStyles.thumb} />}
-                        </button>
-                    </li>
-                ))}
+                                {ing.imageUrl && <img src={ing.imageUrl} alt="" className={pickerStyles.thumb} />}
+                            </button>
+                        </li>
+                    );
+                })}
             </ul>
         );
     }
 
     return (
-        <DiarySheet title="Add a meal" onClose={onClose} top={top}>
+        <DiarySheet
+            title="Add a meal"
+            onClose={onClose}
+            top={top}
+            // The Next button, only on the Foods tab
+            footer={tab === 'ingredients' && data ? (
+                <button type="button" className={pickerStyles.addBtn} onClick={handleNext} disabled={ticked.length === 0}>
+                    {ticked.length === 0
+                        ? 'Tap foods to pick them'
+                        : ticked.length === 1 ? 'Next' : `Next (${ticked.length} foods)`}
+                </button>
+            ) : null}
+        >
             {content}
         </DiarySheet>
     );

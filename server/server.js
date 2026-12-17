@@ -48,6 +48,7 @@ const {
     getOneRecipe,
     editRecipe,
     deleteRecipe,
+    favoriteRecipe,
     pushDiary,
     getDiaryChanges,
 } = require("./api_handlers/api_handlers.js");
@@ -121,6 +122,7 @@ App.get("/api/recipes", requireAuth, getRecipes);                // my recipes
 App.get("/api/recipes/:id", requireAuth, getOneRecipe);
 App.patch("/api/recipes/:id", requireAuth, editRecipe);
 App.delete("/api/recipes/:id", requireAuth, deleteRecipe);
+App.patch("/api/recipes/:id/favorite", requireAuth, favoriteRecipe); // pin / unpin (★)
 
 // Diary backup. The diary lives on the phone first (it works offline); these routes
 // keep a backup copy here so it's safe, and other devices can download it.

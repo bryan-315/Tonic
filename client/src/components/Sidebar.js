@@ -81,12 +81,12 @@ const Sidebar = ({ children }) => {
                             </NavLink>
                         </li>
                         <li>
-                            <NavLink to="/ingredients"
+                            <NavLink to="/foods"
                             className={({ isActive }) =>
                                 `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                             }>
                                 <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
-                                    My Ingredients
+                                    My Foods
                                 </span>
                             </NavLink>
                         </li>

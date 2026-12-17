@@ -16,7 +16,7 @@ const Home = () => {
                 <section className={styles.hero}>
                     <h2 className={styles.title}>Know what's in what you cook.</h2>
                     <p className={styles.text}>
-                        Save your ingredients with their macros once. Build recipes from them and
+                        Save the foods you eat with their macros once. Build recipes from them and
                         Tonic adds up the calories, protein, carbs and fat for you, for the whole
                         pot or per portion.
                     </p>
@@ -44,8 +44,8 @@ const Home = () => {
                     <span className={styles.sectionName}>My Recipes</span>
                     <span className={styles.sectionText}>Build meals and see their totals</span>
                 </Link>
-                <Link to="/ingredients" className={styles.sectionCard}>
-                    <span className={styles.sectionName}>My Ingredients</span>
+                <Link to="/foods" className={styles.sectionCard}>
+                    <span className={styles.sectionName}>My Foods</span>
                     <span className={styles.sectionText}>The foods you use, with their macros</span>
                 </Link>
             </nav>

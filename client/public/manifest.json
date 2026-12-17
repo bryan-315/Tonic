@@ -1,7 +1,7 @@
 {
   "name": "Tonic",
   "short_name": "Tonic",
-  "description": "Your ingredients, recipes and food diary, with macros.",
+  "description": "Your foods, recipes and diary, with macros.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

@@ -36,7 +36,7 @@ const editIngredient = async (req, res) => {
             { collation: NAME_COLLATION }
         );
         if (duplicate) {
-            return res.status(409).json({ status: 409, message: `You already have an ingredient called "${duplicate.name}".` });
+            return res.status(409).json({ status: 409, message: `You already have a food called "${duplicate.name}".` });
         }
 
         // 4. Removing a unit a recipe still uses? Block it: the recipe's "1 scoop" line
@@ -71,7 +71,7 @@ const editIngredient = async (req, res) => {
 
         return res.status(200).json({
             status: 200,
-            message: "Ingredient updated",
+            message: "Food updated",
             ingredient: { ...found.ingredient, ...updated },
         });
     } catch (err) {

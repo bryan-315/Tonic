@@ -17,3 +17,25 @@ export const isNumberText = (text) => text.trim() !== '' && Number.isFinite(toNu
 // The macro functions treat NaN as "can't calculate this line" (see macros.js).
 // Used for the live totals on the recipe form and the recipe page.
 export const numberOrNaN = (text) => (isNumberText(text) ? toNumber(text) : NaN);
+
+// Checks the amount boxes of a recipe's lines (the recipe form, and a recipe logged in the diary).
+// Returns a message about the FIRST line that's wrong, or '' if they're all fine.
+//
+// 0 is allowed (decided 2026-12-17): it means "not this time", e.g. a yogurt snack recipe
+// with a rice cake AND a Biscoff, where you set whichever you didn't have to 0.
+// An EMPTY box is still refused (it's usually a mistake), but the message says 0 is an option.
+//
+//   lines:  the form's lines ({ amount: "30", ... })
+//   nameOf: (line) => the food's name, for the message
+//   zeroTip: what 0 does on this form, e.g. "If you didn't have it this time, put 0."
+export const lineAmountError = (lines, nameOf, zeroTip) => {
+    // >= 0 is false for NaN (blank or not a number) and for negative numbers
+    const index = lines.findIndex((line) => !(numberOrNaN(line.amount) >= 0));
+    if (index === -1) return '';
+    const line = lines[index];
+    const label = `Line ${index + 1} (${nameOf(line)})`;
+    if (line.amount.trim() === '') {
+        return `${label}: the amount is empty. ${zeroTip}`;
+    }
+    return `${label}: the amount must be a number of 0 or more, like 30 or 1.5.`;
+};

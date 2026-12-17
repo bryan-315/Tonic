@@ -19,7 +19,7 @@ const nice = (n) => n.toLocaleString("en-US");
 const ingredientCapError = async (userId) => {
     const count = await db.collection("ingredients").countDocuments({ ownerId: userId, deleted: { $ne: true } });
     return count >= MAX_INGREDIENTS
-        ? `You've reached the limit of ${nice(MAX_INGREDIENTS)} ingredients. Delete some to add new ones.`
+        ? `You've reached the limit of ${nice(MAX_INGREDIENTS)} foods. Delete some to add new ones.`
         : null;
 };
 

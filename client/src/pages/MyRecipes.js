@@ -6,9 +6,11 @@ import { useSettings } from '../contexts/SettingsContext';
 import Loading from '../components/Loading';
 import OnlineLink from '../components/OnlineLink';
 import ListTools from '../components/ListTools';
+import FavoriteStar from '../components/FavoriteStar';
 import useCachedFetch from '../utils/useCachedFetch';
 import { recipeTotals, perPortion, indexById, formatKcal, formatGrams } from '../utils/macros';
-import { matchesSearch, sortItems } from '../utils/sortList';
+import { matchesSearch, sortItems, favoritesFirst } from '../utils/sortList';
+import useFavoriteToggle from '../utils/useFavoriteToggle';
 
 // Page layout (heading, "+ New", cards, empty/error messages) is shared with My Ingredients
 import pageStyles from '../styles/Ingredients.module.css';
@@ -23,7 +25,8 @@ const cardMacros = (recipe, ingredientsById) => {
     return onePortion ? `${text} per ${recipe.portions.name}` : text;
 };
 
-// "My Recipes": the logged-in user's recipes, sorted the way chosen in the dropdown.
+// "My Recipes": the logged-in user's recipes. Favourites (★) are pinned to the top;
+// the rest follow the sort chosen in the dropdown.
 // Handles the four list states: loading, error, empty, results (plus "nothing matches the search").
 const MyRecipes = () => {
     // Hooks first, before any early return
@@ -32,9 +35,11 @@ const MyRecipes = () => {
     const [search, setSearch] = useState('');
     // Saved copy first (works offline), then the latest (see utils/useCachedFetch.js).
     // The server sends the recipes AND the ingredients they use, so the totals can be calculated here.
-    const { data, error } = useCachedFetch('/api/recipes');
+    const { data, error, updateData } = useCachedFetch('/api/recipes');
     const recipes = data ? data.recipes : null; // null = still loading
     const ingredientsById = data ? indexById(data.ingredients) : {};
+    // Tap ☆ / ★ (see utils/useFavoriteToggle.js)
+    const toggleFavorite = useFavoriteToggle({ apiPath: '/api/recipes', listKey: 'recipes', updateData });
 
     if (!user) {
         return (
@@ -44,9 +49,9 @@ const MyRecipes = () => {
         );
     }
 
-    // What's shown: only the ones matching the search, in the chosen order
+    // What's shown: only the ones matching the search, in the chosen order, favourites on top
     const shown = recipes
-        ? sortItems(recipes.filter((recipe) => matchesSearch(recipe.name, search)), settings.recipeSort)
+        ? favoritesFirst(sortItems(recipes.filter((recipe) => matchesSearch(recipe.name, search)), settings.recipeSort))
         : [];
 
     return (
@@ -72,7 +77,7 @@ const MyRecipes = () => {
             {!error && recipes && recipes.length === 0 && (
                 <p className={pageStyles.empty}>
                     No recipes yet.<br />
-                    Build one from your ingredients and the totals are worked out for you.
+                    Build one from your foods and the totals are worked out for you.
                 </p>
             )}
 
@@ -95,8 +100,12 @@ const MyRecipes = () => {
 
                     <ul className={pageStyles.list}>
                         {shown.map((recipe) => (
-                            <li key={recipe._id}>
-                                <Link to={`/recipes/${recipe._id}`}className={`${pageStyles.card} ${pageStyles.cardWithPhoto}`}>
+                            // position: relative (.starredItem) so the star can sit on top of the card
+                            <li key={recipe._id} className={pageStyles.starredItem}>
+                                <Link
+                                    to={`/recipes/${recipe._id}`}
+                                    className={`${pageStyles.card} ${pageStyles.cardWithPhoto} ${pageStyles.cardWithStar}`}
+                                >
                                     {recipe.imageUrl && (
                                         // alt="" because the recipe name right next to it already says what it is
                                         <img src={recipe.imageUrl} alt="" className={pageStyles.thumb} />
@@ -110,6 +119,8 @@ const MyRecipes = () => {
                                         </p>
                                     </div>
                                 </Link>
+                                {/* ☆ / ★, placed over the card's right side (see FavoriteStar.js) */}
+                                <FavoriteStar item={recipe} onToggle={toggleFavorite} />
                             </li>
                         ))}
                     </ul>

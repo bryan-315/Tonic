@@ -58,11 +58,12 @@ const validateRecipe = (body) => {
     const badLine = lines.findIndex((line) =>
         !line || typeof line !== "object" ||
         typeof line.ingredientId !== "string" || !ObjectId.isValid(line.ingredientId) ||
-        !isNumber(line.amount) || line.amount <= 0 ||
+        // 0 is allowed (2026-12-17): an optional ingredient that counts nothing
+        !isNumber(line.amount) || line.amount < 0 ||
         typeof line.unit !== "string" || !line.unit.trim() || line.unit.trim().length > MAX_UNIT_LENGTH
     );
     if (badLine !== -1) {
-        return { error: `Ingredient line ${badLine + 1} needs an amount above 0 and a unit.` };
+        return { error: `Ingredient line ${badLine + 1} needs an amount of 0 or more and a unit.` };
     }
     const cleanLines = lines.map((line) => ({
         ingredientId: new ObjectId(line.ingredientId),
@@ -151,7 +152,7 @@ const checkRecipeIngredients = async (cleanLines, userId) => {
         const line = cleanLines[i];
         const ingredient = byId.get(line.ingredientId.toString());
         if (!ingredient) {
-            return { error: `Ingredient line ${i + 1} uses an ingredient that wasn't found.` };
+            return { error: `Ingredient line ${i + 1} uses a food that wasn't found.` };
         }
         const hasUnit = ingredient.serving.some((row) => row.unit === line.unit);
         if (!hasUnit) {

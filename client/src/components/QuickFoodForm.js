@@ -56,7 +56,7 @@ const QuickFoodForm = ({ initialForm, submitLabel, onSubmit, onClose, onDelete }
         <DiarySheet title="Quick food" onClose={onClose} footer={footer}>
             <form id="quick-form" onSubmit={handleSubmit} noValidate className={styles.sheetForm}>
                 <p className={formStyles.hint}>
-                    For something you don't want to save as an ingredient. It's only kept in your diary.
+                    For something you don't want to save as a food. It's only kept in your diary.
                 </p>
                 <label className={formStyles.field}>
                     <span className={formStyles.label}>

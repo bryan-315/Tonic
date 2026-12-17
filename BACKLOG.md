@@ -414,9 +414,20 @@ Done when:
 
 Things noticed while using the live app every day, before starting React Native. Small ones get fixed in the web app right away; bigger ones wait for the phone app.
 
-- [ ] Search box on My Ingredients and My Recipes (2026-12-14)
-- [ ] Sort My Ingredients and My Recipes: A to Z, newest first, oldest first; the choice is remembered on the device (2026-12-14)
-- [ ] Favourite ingredients (★): pinned to the top of My Ingredients and of the "add food" lists (recipes and diary). Saved on the server, so every device sees them (2026-12-14)
+- [x] Search box on My Ingredients and My Recipes (2026-12-14)
+- [x] Sort My Ingredients and My Recipes: A to Z, newest first, oldest first; the choice is remembered on the device (2026-12-14)
+- [x] Favourite ingredients (★): pinned to the top of My Ingredients and of the "add food" lists (recipes and diary). Saved on the server, so every device sees them (2026-12-14)
+- [x] Favourite recipes (★) too: pinned to the top of My Recipes and of the diary's Recipes tab (2026-12-17)
+- [x] Rename "ingredients" to "foods": many are foods on their own (a pizza slice, a fruit, a snack), not parts of a recipe (2026-12-17)
+  - Decided: renamed **on screen only** ("My Foods", `/foods` addresses, old `/ingredients` ones forward). Code, database and server routes keep `ingredient` (see CLAUDE.md, Words). Inside a recipe its parts are still "ingredients".
+- [x] Diary: add several foods at once, for a one-off meal that isn't worth saving as a recipe, or a few menu items from a place I go to often (2026-12-17)
+  - Decided: tick several foods, set how much of each on one screen, optional name ("Lunch", "Taco place"), saved as **one block** in the day. Also on a logged recipe: ✕ to remove a line, "+ Add food" to add more. Short plan before building (the server needs a new kind of diary entry).
+- [x] Allow 0 as an amount: a yogurt snack recipe with a rice cake AND a Biscoff, where I set whichever I didn't have to 0 (2026-12-17)
+  - Decided: 0 allowed in recipe lines and when logging a recipe; lines at 0 are left out of the diary copy; an empty box is still refused, and its message suggests 0. A single food logged on its own still needs more than 0.
+- [x] Variable recipes: burgers with a different bun or fillings each time. Find a balance between quick and flexible (2026-12-17)
+  - Decided: the recipe is the usual version (a starting point); the diary keeps what was actually eaten. Few known options (2 buns): put both in the recipe, set the unused one to 0. Anything else: swap lines when logging (✕ / + Add food). A regular variant becomes its own recipe. No "choose one of" option groups (too complex).
+- [ ] Account page: see my details (username, email, joined), change password, change username. Found while switching between my live and testing accounts (2026-12-17)
+  - To decide: forgot-password by email (needs an email service), change email, delete account
 
 ---
 

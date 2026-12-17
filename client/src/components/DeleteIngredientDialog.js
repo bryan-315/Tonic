@@ -81,7 +81,7 @@ const DeleteIngredientDialog = ({ name, usedIn, onChoose, onCancel, busy }) => {
                     >
                         <span className={styles.choiceName}>Keep it in recipes</span>
                         <span className={styles.choiceText}>
-                            Hides {name} from your ingredients. Recipes still show it and count its macros.
+                            Hides {name} from your foods. Recipes still show it and count its macros.
                         </span>
                     </button>
 

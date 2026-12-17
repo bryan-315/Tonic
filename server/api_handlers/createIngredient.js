@@ -28,7 +28,7 @@ const createIngredient = async (req, res) => {
             { collation: NAME_COLLATION }
         );
         if (duplicate) {
-            return res.status(409).json({ status: 409, message: `You already have an ingredient called "${duplicate.name}".` });
+            return res.status(409).json({ status: 409, message: `You already have a food called "${duplicate.name}".` });
         }
 
         const newIngredient = {
@@ -42,7 +42,7 @@ const createIngredient = async (req, res) => {
         const result = await ingredients.insertOne(newIngredient);
         return res.status(201).json({
             status: 201,
-            message: "Ingredient created",
+            message: "Food created",
             ingredient: { ...newIngredient, _id: result.insertedId },
         });
     } catch (err) {

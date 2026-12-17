@@ -112,7 +112,7 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel 
         // Quick checks so the user doesn't wait for the server for obvious mistakes.
         // The server still checks everything; these are just faster messages.
         if (!form.name.trim()) {
-            setError('Please give the ingredient a name.');
+            setError('Please give the food a name.');
             return;
         }
         if (!form.calories.trim()) {

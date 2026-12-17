@@ -2,6 +2,8 @@
 import {
     recipeToMealForm,
     ingredientToMealForm,
+    foodsToMealForm,
+    foodToMealLine,
     entryToMealForm,
     mealFormToFields,
     mealFormMacros,
@@ -130,5 +132,68 @@ describe('text', () => {
         const m = { calories: 840.4, protein: 62.04, carbs: 10, fat: 5 };
         expect(macrosLine(m, { showProtein: false, showCarbs: false, showFat: false })).toBe('840 kcal');
         expect(macrosLine(m, { showProtein: true, showCarbs: false, showFat: true })).toBe('840 kcal · 62 g protein · 5 g fat');
+    });
+});
+
+describe('0 on a recipe line (2026-12-17)', () => {
+    const base = recipeToMealForm(burritos, byId);
+    const withTortillas = (amount) => ({
+        ...base,
+        portionsCount: '',
+        eaten: '1',
+        lines: base.lines.map((l, i) => (i === 1 ? { ...l, amount } : l)),
+    });
+
+    test('a line at 0 is left out of what is saved, and counts nothing', () => {
+        const { fields } = mealFormToFields(withTortillas('0'));
+        expect(fields.lines).toHaveLength(1);
+        expect(fields.lines[0].ingredientId).toBe('chicken1');
+        expect(fields.macros.calories).toBeCloseTo(990); // just the 600 g chicken
+    });
+
+    test('an empty line suggests 0', () => {
+        expect(mealFormToFields(withTortillas('')).error).toMatch(/Line 2 \(Tortilla\): the amount is empty\. .*put 0/);
+    });
+
+    test('every line at 0 is refused', () => {
+        const allZero = { ...base, lines: base.lines.map((l) => ({ ...l, amount: '0' })) };
+        expect(mealFormToFields(allZero).error).toMatch(/Every line is at 0/);
+    });
+
+    test('a single food still needs more than 0', () => {
+        const form = ingredientToMealForm(chicken);
+        const zero = { ...form, lines: form.lines.map((l) => ({ ...l, amount: '0' })) };
+        expect(mealFormToFields(zero).error).toMatch(/above 0/);
+    });
+});
+
+describe('a meal built from several foods (2026-12-17)', () => {
+    test('becomes one recipe block with no recipe behind it, named "Meal" if left empty', () => {
+        const form = foodsToMealForm([chicken, tortilla]);
+        // One serving of each to start: 100 g chicken (165) + 1 tortilla (150)
+        const { fields } = mealFormToFields(form);
+        expect(fields.type).toBe('recipe');
+        expect(fields.recipeId).toBe(null);
+        expect(fields.name).toBe('Meal');
+        expect(fields.lines).toHaveLength(2);
+        expect(fields.macros.calories).toBeCloseTo(315);
+        expect(mealAmountText(fields)).toBe('2 foods');
+    });
+
+    test('keeps the name typed, trimmed', () => {
+        const form = { ...foodsToMealForm([chicken, tortilla]), name: '  Taco place ' };
+        expect(mealFormToFields(form).fields.name).toBe('Taco place');
+    });
+
+    test('a meal with every line removed is refused', () => {
+        const form = { ...foodsToMealForm([chicken]), lines: [] };
+        expect(mealFormToFields(form).error).toMatch(/at least one food/);
+    });
+
+    test('foods added to a logged recipe count with it', () => {
+        const base = { ...recipeToMealForm(burritos, byId), portionsCount: '', eaten: '1' };
+        const withMore = { ...base, lines: [...base.lines, foodToMealLine(chicken)] };
+        // 1890 kcal recipe + 100 g chicken (165)
+        expect(mealFormToFields(withMore).fields.macros.calories).toBeCloseTo(2055);
     });
 });

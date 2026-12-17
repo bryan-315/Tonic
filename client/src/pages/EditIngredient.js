@@ -34,7 +34,7 @@ const EditIngredient = () => {
             try {
                 const res = await authFetch(`/api/ingredients/${id}`);
                 const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'Could not load this ingredient.');
+                if (!res.ok) throw new Error(data.message || 'Could not load this food.');
                 setIngredient(data.ingredient);
                 setUsedIn(data.usedIn);
                 setFormData(ingredientToForm(data.ingredient));
@@ -58,7 +58,7 @@ const EditIngredient = () => {
         if (!res.ok) throw new Error(data.message || 'Could not save your changes.');
 
         toast.success(`${data.ingredient.name} updated!`);
-        navigate('/ingredients');
+        navigate('/foods');
     };
 
     // Send the delete. `choice` is "remove" or "keep" when recipes use it, otherwise undefined.
@@ -77,10 +77,10 @@ const EditIngredient = () => {
                 setDeleting(false);
                 return;
             }
-            if (!res.ok) throw new Error(data.message || 'Could not delete this ingredient.');
+            if (!res.ok) throw new Error(data.message || 'Could not delete this food.');
 
             toast.success(data.message);
-            navigate('/ingredients');
+            navigate('/foods');
         } catch (err) {
             toast.error(err.message);
             setDeleting(false);
@@ -104,7 +104,7 @@ const EditIngredient = () => {
     if (!user) {
         return (
             <p className={styles.prompt}>
-                <Link to="/login">Log in</Link> to edit your ingredients.
+                <Link to="/login">Log in</Link> to edit your foods.
             </p>
         );
     }
@@ -113,13 +113,13 @@ const EditIngredient = () => {
         return (
             <div className={styles.page}>
                 <p className={styles.errorBox} role="alert">{error}</p>
-                <p className={styles.prompt}><Link to="/ingredients">Back to my ingredients</Link></p>
+                <p className={styles.prompt}><Link to="/foods">Back to my foods</Link></p>
             </div>
         );
     }
 
     if (!formData) {
-        return <Loading message="Loading ingredient..." />;
+        return <Loading message="Loading food..." />;
     }
 
     return (
@@ -139,7 +139,7 @@ const EditIngredient = () => {
                     onClick={handleDelete}
                     disabled={deleting}
                 >
-                    {deleting ? 'Deleting…' : 'Delete ingredient'}
+                    {deleting ? 'Deleting…' : 'Delete food'}
                 </button>
                 {/* Said up front, so the pop-up isn't a surprise */}
                 {usedIn.length > 0 && (

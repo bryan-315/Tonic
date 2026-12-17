@@ -87,6 +87,8 @@ const cleanIngredientCopy = (ing) => {
 const cleanLine = (line) => {
     if (!isPlainObject(line)) return null;
     if (!isSafeId(line.ingredientId)) return null;
+    // Above 0 here, even though RECIPES allow 0 (2026-12-17): the diary saves what was eaten,
+    // and the website leaves lines at 0 out before saving (see mealFormToFields in diaryMeals.js)
     if (!isNumber(line.amount) || line.amount <= 0) return null;
     if (typeof line.unit !== "string" || !line.unit || line.unit.length > MAX_UNIT_LENGTH) return null;
     let ingredient = null;
@@ -144,7 +146,9 @@ const cleanTypeFields = (e) => {
         }
 
         case "recipe": {
-            if (!isSafeId(e.recipeId)) return { error: "Bad recipeId." };
+            // recipeId: null = a meal built in the diary from several foods (2026-12-17),
+            // with no saved recipe behind it. Otherwise the recipe it was logged from.
+            if (e.recipeId !== null && !isSafeId(e.recipeId)) return { error: "Bad recipeId." };
             if (!isText(e.name, MAX_NAME_LENGTH)) return { error: "Bad name." };
             if (!Array.isArray(e.lines) || e.lines.length > MAX_LINES) return { error: "Bad lines." };
             const lines = e.lines.map(cleanLine);

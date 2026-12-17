@@ -7,7 +7,8 @@
 //
 // The three kinds of meal entries (see utils/diaryDb.js for the fields every entry has):
 //
-//   recipe:     { type: "recipe", recipeId, name,
+//   recipe:     { type: "recipe", recipeId, name,      // recipeId null = a meal built in the
+//                                                      // diary from several foods (2026-12-17)
 //                 lines: [{ ingredientId, amount: 200, unit: "g",
 //                           ingredient: { name, serving, calories, protein, carbs, fat } | null }],
 //                 portionsCount: 6 | null,   // as adjusted for today (null = no portions)
@@ -23,7 +24,7 @@
 // and mealFormToFields() turns it into numbers when you press Add.
 
 import { lineMacros, addMacros, perPortion, ZERO_MACROS, formatKcal, formatGrams } from './macros';
-import { toNumber, isNumberText, numberOrNaN } from './numberText';
+import { toNumber, isNumberText, numberOrNaN, lineAmountError } from './numberText';
 import { formatNumber } from './ingredientText';
 
 // Same limits as the rest of the app (decided in the diary grilling, 2026-11-23)
@@ -84,6 +85,8 @@ export const quickMacros = ({ calories, protein, carbs, fat }) => ({
 export const mealAmountText = (entry) => {
     if (entry.type === 'ingredient') return `${formatNumber(entry.amount)} ${entry.unit}`;
     if (entry.type !== 'recipe') return '';
+    // A meal built in the diary: "3 foods"
+    if (entry.recipeId === null) return `${entry.lines.length} ${entry.lines.length === 1 ? 'food' : 'foods'}`;
     const n = formatNumber(entry.eaten);
     if (!entry.portionsCount) return `${n} × whole recipe`;
     if (entry.portionName === 'portion') return `${n} ${entry.eaten === 1 ? 'portion' : 'portions'}`;
@@ -127,6 +130,16 @@ export const recipeToMealForm = (recipe, ingredientsById) => ({
     eaten: '1',
 });
 
+// A food from the list -> one line of a meal form, starting with one serving in its first unit
+// (e.g. "1 slice"). Used for single foods, meals built from several foods, and "+ Add food".
+export const foodToMealLine = (ing) => ({
+    key: newKey(),
+    ingredientId: ing._id,
+    amount: String(ing.serving[0].amount),
+    unit: ing.serving[0].unit,
+    ingredient: copyIngredient(ing),
+});
+
 // An ingredient picked from the list -> the "log an ingredient" form, starting with its first unit
 export const ingredientToMealForm = (ing) => ({
     kind: 'ingredient',
@@ -134,13 +147,20 @@ export const ingredientToMealForm = (ing) => ({
     name: ing.name,
     ingredient: copyIngredient(ing),
     // A single "line", so the form can reuse the recipe-line look (name, kcal, amount, unit)
-    lines: [{
-        key: newKey(),
-        ingredientId: ing._id,
-        amount: String(ing.serving[0].amount),
-        unit: ing.serving[0].unit,
-        ingredient: copyIngredient(ing),
-    }],
+    lines: [foodToMealLine(ing)],
+});
+
+// Several foods ticked in the diary -> one meal form (2026-12-17).
+// It's a recipe meal with no saved recipe behind it (recipeId: null): one block in the day,
+// with an optional name, and no portions ("I ate" stays 1: you set each amount directly).
+export const foodsToMealForm = (foods) => ({
+    kind: 'recipe',
+    recipeId: null,
+    name: '',
+    lines: foods.map(foodToMealLine),
+    portionsCount: '',
+    portionName: 'portion',
+    eaten: '1',
 });
 
 // A saved meal entry -> the same forms, for editing it (uses only the entry's own copy)
@@ -197,24 +217,39 @@ export const mealFormMacros = (form) => {
 
 // The form -> the fields to save, or { error } with a message naming what's wrong
 export const mealFormToFields = (form) => {
-    // Every amount must be a number above 0. findIndex says WHICH line is wrong.
-    const badIndex = form.lines.findIndex((line) => !(numberOrNaN(line.amount) > 0));
-    if (badIndex !== -1) {
-        const line = form.lines[badIndex];
-        const name = line.ingredient ? line.ingredient.name : 'deleted ingredient';
-        return {
-            error: form.kind === 'ingredient'
-                ? 'The amount must be a number above 0, like 118 or 1.5.'
-                : `Line ${badIndex + 1} (${name}): the amount must be a number above 0, like 30 or 1.5.`,
-        };
+    // Every line removed with ✕
+    if (form.lines.length === 0) {
+        return { error: 'Add at least one food.' };
     }
+    // A meal built in the diary: its name box is optional ("Meal" if left empty)
+    const name = form.recipeId === null ? form.name.trim() || 'Meal' : form.name;
+    if (name.length > MAX_QUICK_NAME_LENGTH) {
+        return { error: `The name can be at most ${MAX_QUICK_NAME_LENGTH} characters.` };
+    }
+    // A single food: the amount must be above 0 (logging 0 of it would log nothing)
+    if (form.kind === 'ingredient' && !(numberOrNaN(form.lines[0].amount) > 0)) {
+        return { error: 'The amount must be a number above 0, like 118 or 1.5.' };
+    }
+    // A recipe: every line must be 0 or more. 0 = "didn't have it this time" (2026-12-17).
+    const amountError = lineAmountError(
+        form.lines,
+        (line) => (line.ingredient ? line.ingredient.name : 'deleted ingredient'),
+        "If you didn't have it this time, put 0 and it's left out."
+    );
+    if (amountError) return { error: amountError };
 
-    const lines = form.lines.map((line) => ({
-        ingredientId: line.ingredientId,
-        amount: toNumber(line.amount),
-        unit: line.unit,
-        ingredient: line.ingredient,
-    }));
+    const lines = form.lines
+        .map((line) => ({
+            ingredientId: line.ingredientId,
+            amount: toNumber(line.amount),
+            unit: line.unit,
+            ingredient: line.ingredient,
+        }))
+        // Lines at 0 weren't eaten, so they're left out of the diary's copy
+        .filter((line) => line.amount > 0);
+    if (lines.length === 0) {
+        return { error: 'Every line is at 0. Put an amount on what you ate.' };
+    }
 
     if (form.kind === 'ingredient') {
         const [line] = lines;
@@ -245,7 +280,7 @@ export const mealFormToFields = (form) => {
         fields: {
             type: 'recipe',
             recipeId: form.recipeId,
-            name: form.name,
+            name,
             lines,
             portionsCount,
             portionName: form.portionName,

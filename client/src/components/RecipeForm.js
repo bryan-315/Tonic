@@ -7,7 +7,7 @@ import ImageUploader from './ImageUploader';
 import IngredientPicker from './IngredientPicker';
 import MacroTotals from './MacroTotals';
 import RecipeLines from './RecipeLines';
-import { toNumber, isNumberText, numberOrNaN } from '../utils/numberText';
+import { toNumber, isNumberText, numberOrNaN, lineAmountError } from '../utils/numberText';
 import { recipeTotals, perPortion, indexById } from '../utils/macros';
 
 // The general form look (inputs, boxes, buttons) is shared with the ingredient form.
@@ -121,7 +121,7 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save', recipeIngredi
             try {
                 const res = await authFetch('/api/ingredients');
                 const data = await res.json();
-                if (!res.ok) throw new Error(data.message || 'Could not load your ingredients.');
+                if (!res.ok) throw new Error(data.message || 'Could not load your foods.');
                 setIngredients(data.ingredients);
             } catch (err) {
                 setLoadError(err.message === 'Failed to fetch'
@@ -201,12 +201,15 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save', recipeIngredi
             setError('Add at least one ingredient.');
             return;
         }
-        // findIndex (not .some) so the message can say WHICH line is wrong
-        const badIndex = form.lines.findIndex((line) => !(numberOrNaN(line.amount) > 0));
-        if (badIndex !== -1) {
-            const ing = byId[form.lines[badIndex].ingredientId];
-            const name = ing ? ing.name : 'deleted ingredient';
-            setError(`Line ${badIndex + 1} (${name}): the amount must be a number above 0, like 30 or 1.5.`);
+        // Every amount must be 0 or more. 0 = an optional ingredient: it stays in the recipe
+        // but counts nothing (see lineAmountError in numberText.js).
+        const amountError = lineAmountError(
+            form.lines,
+            (line) => (byId[line.ingredientId] ? byId[line.ingredientId].name : 'deleted ingredient'),
+            "If it's optional, put 0: it stays in the recipe but counts nothing."
+        );
+        if (amountError) {
+            setError(amountError);
             return;
         }
         if (form.portionsCount.trim() && !portionsOk) {
@@ -229,7 +232,7 @@ const RecipeForm = ({ initialData, onSubmit, submitLabel = 'Save', recipeIngredi
         return <p className={formStyles.error} role="alert">{loadError}</p>;
     }
     if (!ingredients) {
-        return <Loading message="Loading your ingredients..." />;
+        return <Loading message="Loading your foods..." />;
     }
 
     // IDs already in the recipe, for the picker's "in recipe" tag.

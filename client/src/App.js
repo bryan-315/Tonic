@@ -1,5 +1,5 @@
 // Imports for React and other libraries
-import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 
 // Page imports
@@ -8,7 +8,7 @@ import About from './pages/About';
 // Users
 import Login from './pages/Login';
 import Signup from './pages/Signup';
-// Ingredients
+// Foods (called "ingredients" in the code, see CLAUDE.md)
 import MyIngredients from './pages/MyIngredients';
 import CreateIngredient from './pages/CreateIngredient';
 import EditIngredient from './pages/EditIngredient';
@@ -31,6 +31,15 @@ import OfflineBar from './components/OfflineBar';
 //Style imports
 import layout from "./styles/Layout.module.css";
 
+
+// "Ingredients" were renamed "Foods" on screen (2026-12-17), so their addresses moved
+// from /ingredients... to /foods... An old address (a bookmark, a page left open in the
+// installed app) forwards to the new one: /ingredients/123/edit -> /foods/123/edit.
+// replace: the old address is swapped out of the history, so Back doesn't bounce you to it.
+const RenamedToFoods = () => {
+    const { pathname } = useLocation();
+    return <Navigate to={pathname.replace(/^\/ingredients/, '/foods')} replace />;
+};
 
 const App = () => {
     return (
@@ -55,10 +64,12 @@ const App = () => {
                         <Route path='/diary' element={<Diary />} />
                         <Route path='/diary/:date' element={<Diary />} />
                         <Route path='/settings' element={<Settings />} />
-                        {/* Ingredients */}
-                        <Route path='/ingredients' element={<MyIngredients />} />
-                        <Route path='/ingredients/new' element={<CreateIngredient />} />
-                        <Route path='/ingredients/:id/edit' element={<EditIngredient />} />
+                        {/* Foods ("ingredients" in the code) */}
+                        <Route path='/foods' element={<MyIngredients />} />
+                        <Route path='/foods/new' element={<CreateIngredient />} />
+                        <Route path='/foods/:id/edit' element={<EditIngredient />} />
+                        {/* The old addresses: /ingredients and anything under it ("/*") */}
+                        <Route path='/ingredients/*' element={<RenamedToFoods />} />
                         {/* Recipes */}
                         <Route path='/recipes' element={<MyRecipes />} />
                         <Route path='/recipes/new' element={<CreateRecipe />} />

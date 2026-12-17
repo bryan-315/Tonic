@@ -18,6 +18,10 @@ The owner is relearning web development after a year away, so clarity matters mo
 - Database name: `tonic`
 - Package manager: **yarn** (v1). Node 20.
 
+## Words
+
+- **Food** on screen = `ingredient` in the code, the database and the server routes (`/api/ingredients`). Renamed on screen only (2026-12-17): server routes and saved data are a promise to the apps using them, screen words can change any time. Website addresses are `/foods...`; old `/ingredients...` addresses forward there. Inside a recipe, its parts are still called "ingredients" on screen.
+
 ## Running the app
 
 Two terminals, both started from the `Tonic` folder:

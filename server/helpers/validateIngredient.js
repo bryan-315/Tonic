@@ -39,14 +39,14 @@ const cleanOptionalMacro = (value, label) => {
 const validateIngredient = (body) => {
     // body could be anything (or nothing), so check it's an object first
     if (!body || typeof body !== "object") {
-        return { error: "Missing ingredient data." };
+        return { error: "Missing food data." };
     }
     const { name, serving, calories, protein, carbs, fat, imageUrl } = body;
 
     // --- name: required text ---
     // Type check BEFORE .trim(), otherwise a number or undefined would crash
     if (typeof name !== "string" || !name.trim()) {
-        return { error: "Please give the ingredient a name." };
+        return { error: "Please give the food a name." };
     }
     const cleanName = name.trim();
     if (cleanName.length > MAX_NAME_LENGTH) {
@@ -58,7 +58,7 @@ const validateIngredient = (body) => {
         return { error: "Add at least one serving size, e.g. 100 g." };
     }
     if (serving.length > MAX_UNITS) {
-        return { error: `An ingredient can have at most ${MAX_UNITS} units.` };
+        return { error: `A food can have at most ${MAX_UNITS} units.` };
     }
     // .some() in a normal if: stops at the first bad row (never `return` inside .forEach)
     const badRow = serving.some((row) =>
@@ -77,7 +77,7 @@ const validateIngredient = (body) => {
     // No repeated units: "1 scoop = 30 g = 40 g" makes no sense
     const units = cleanServing.map((row) => row.unit);
     if (new Set(units).size !== units.length) {
-        return { error: "Each unit can only be used once per ingredient." };
+        return { error: "Each unit can only be used once per food." };
     }
 
     // --- calories: the only required macro ---

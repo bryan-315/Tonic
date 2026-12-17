@@ -19,28 +19,28 @@ const CreateIngredient = () => {
             body: JSON.stringify(payload),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.message || 'Could not save the ingredient.');
+        if (!res.ok) throw new Error(data.message || 'Could not save the food.');
 
         toast.success(`${data.ingredient.name} saved!`);
-        navigate('/ingredients');
+        navigate('/foods');
     };
 
     if (!user) {
         return (
             <p className={styles.prompt}>
-                <Link to="/login">Log in</Link> to add ingredients.
+                <Link to="/login">Log in</Link> to add foods.
             </p>
         );
     }
 
     return (
         <div className={styles.page}>
-            <h2 className={styles.heading}>New ingredient</h2>
+            <h2 className={styles.heading}>New food</h2>
             <br />
             <IngredientForm
                 initialData={blankIngredientForm}
                 onSubmit={handleCreate}
-                submitLabel="Save ingredient"
+                submitLabel="Save food"
             />
         </div>
     );

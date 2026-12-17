@@ -112,7 +112,7 @@
     border-color: var(--third-color);
 }
 
-/* Ingredient cards with a ☆ button over their right side (My Ingredients).
+/* Cards with a ☆ button over their right side (My Foods, My Recipes; see FavoriteStar.js).
    The button sits on top of the card (position: absolute) but isn't inside the link. */
 .starredItem {
     position: relative;

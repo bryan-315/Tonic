@@ -9,7 +9,7 @@ import styles from '../styles/IngredientPicker.module.css';
 
 // Full-screen "pick ingredients" panel, shown on top of the recipe form.
 // It's NOT a separate page (same URL), so nothing typed in the form is lost while it's open.
-// "+ New ingredient" opens the normal ingredient form as one more layer on top, for the same reason.
+// "+ New food" opens the normal ingredient form as one more layer on top, for the same reason.
 //
 // Props:
 //   ingredients:                 all of the user's ingredients (A to Z)
@@ -17,7 +17,13 @@ import styles from '../styles/IngredientPicker.module.css';
 //   onAdd(ids):                  called with the picked IDs, in the order they were tapped
 //   onClose():                   close without adding anything
 //   onIngredientCreated(ing):    a new ingredient was saved; the recipe form adds it to its list
-const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCreated }) => {
+//   title:                       optional, "Add ingredients" by default (the diary says "Add foods")
+//   usedLabel:                   optional, the tag on foods already used ("in recipe" / "in meal")
+//   itemWord:                    optional, for the Add button: "Add 2 ingredients" / "Add 2 foods"
+const IngredientPicker = ({
+    ingredients, usedIds, onAdd, onClose, onIngredientCreated,
+    title = 'Add ingredients', usedLabel = 'in recipe', itemWord = 'ingredient',
+}) => {
     const { authFetch } = useAuth();
     const [search, setSearch] = useState('');
     const [selected, setSelected] = useState([]); // picked IDs, in tap order
@@ -58,7 +64,7 @@ const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCr
             body: JSON.stringify(payload),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.message || 'Could not save the ingredient.');
+        if (!res.ok) throw new Error(data.message || 'Could not save the food.');
 
         const created = data.ingredient;
         onIngredientCreated(created);               // the recipe form adds it to the list
@@ -76,18 +82,18 @@ const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCr
     // Layer 2: the new-ingredient form, covering the picker
     if (creating) {
         return (
-            <div className={styles.overlay} role="dialog" aria-modal="true" aria-label="New ingredient">
+            <div className={styles.overlay} role="dialog" aria-modal="true" aria-label="New food">
                 <div className={styles.top}>
                     <div className={styles.titleRow}>
                         <button
                             type="button"
                             className={styles.closeBtn}
                             onClick={() => setCreating(false)}
-                            aria-label="Back to the ingredient list"
+                            aria-label="Back to the list"
                         >
                             ✕
                         </button>
-                        <h3 className={styles.title}>New ingredient</h3>
+                        <h3 className={styles.title}>New food</h3>
                     </div>
                 </div>
                 <div className={styles.listArea}>
@@ -105,21 +111,21 @@ const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCr
     // Layer 1: the ingredient list
     return (
         // role="dialog" + aria-modal tell screen readers this panel sits on top of the page
-        <div className={styles.overlay} role="dialog" aria-modal="true" aria-label="Add ingredients">
+        <div className={styles.overlay} role="dialog" aria-modal="true" aria-label={title}>
             <div className={styles.top}>
                 <div className={styles.titleRow}>
                     <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">
                         ✕
                     </button>
-                    <h3 className={styles.title}>Add ingredients</h3>
+                    <h3 className={styles.title}>{title}</h3>
                 </div>
                 <input
                     className={styles.search}
                     type="search"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
-                    placeholder="Search my ingredients"
-                    aria-label="Search my ingredients"
+                    placeholder="Search my foods"
+                    aria-label="Search my foods"
                     autoComplete="off"
                 />
             </div>
@@ -127,12 +133,12 @@ const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCr
             <div className={styles.listArea}>
                 {/* No ingredients at all */}
                 {ingredients.length === 0 && (
-                    <p className={styles.message}>You don't have any ingredients yet.</p>
+                    <p className={styles.message}>You don't have any foods yet.</p>
                 )}
 
                 {/* Ingredients exist, but none match the search */}
                 {ingredients.length > 0 && shown.length === 0 && (
-                    <p className={styles.message}>No ingredients match "{search.trim()}".</p>
+                    <p className={styles.message}>No foods match "{search.trim()}".</p>
                 )}
 
                 {shown.length > 0 && (
@@ -157,7 +163,7 @@ const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCr
                                                 {ing.favorite && <span className={styles.favMark} aria-label="Favourite">★</span>}
                                                 {ing.name}
                                                 {usedIds.has(ing._id) && (
-                                                    <span className={styles.tag}>in recipe</span>
+                                                    <span className={styles.tag}>{usedLabel}</span>
                                                 )}
                                             </span>
                                             <span className={styles.serving}>{servingText(ing.serving)}</span>
@@ -176,7 +182,7 @@ const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCr
 
                 <p className={styles.missing}>Missing something?</p>
                 <button type="button" className={styles.newBtn} onClick={() => setCreating(true)}>
-                    + New ingredient
+                    + New food
                 </button>
             </div>
 
@@ -187,7 +193,7 @@ const IngredientPicker = ({ ingredients, usedIds, onAdd, onClose, onIngredientCr
                     onClick={() => onAdd(selected)}
                     disabled={count === 0}
                 >
-                    {count === 0 ? 'Tap ingredients to pick them' : `Add ${count} ingredient${count === 1 ? '' : 's'}`}
+                    {count === 0 ? `Tap ${itemWord}s to pick them` : `Add ${count} ${itemWord}${count === 1 ? '' : 's'}`}
                 </button>
             </div>
         </div>
