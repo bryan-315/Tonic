@@ -426,8 +426,11 @@ Things noticed while using the live app every day, before starting React Native.
   - Decided: 0 allowed in recipe lines and when logging a recipe; lines at 0 are left out of the diary copy; an empty box is still refused, and its message suggests 0. A single food logged on its own still needs more than 0.
 - [x] Variable recipes: burgers with a different bun or fillings each time. Find a balance between quick and flexible (2026-12-17)
   - Decided: the recipe is the usual version (a starting point); the diary keeps what was actually eaten. Few known options (2 buns): put both in the recipe, set the unused one to 0. Anything else: swap lines when logging (✕ / + Add food). A regular variant becomes its own recipe. No "choose one of" option groups (too complex).
-- [ ] Account page: see my details (username, email, joined), change password, change username. Found while switching between my live and testing accounts (2026-12-17)
-  - To decide: forgot-password by email (needs an email service), change email, delete account
+- [ ] Account page: see my details (username, email, joined), change username, email and password. Found while switching between my live and testing accounts (2026-12-17)
+  - Decided: three separate forms. Email and password changes ask for the current password. A password change logs out other devices ("login version"). Usernames ignore capitals when checking if taken. No email confirmation yet (no email service), so the success message names the new email clearly.
+- [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
+  - Ready for it: every email change goes through `changeEmail.js` (later: save as `pendingEmail`, send a link), users have `emailVerified`, and the password rules live in `helpers/accountRules.js`
+- [ ] Delete my account (needed before React Native: app stores require it)
 
 ---
 

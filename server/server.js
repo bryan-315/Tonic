@@ -30,6 +30,7 @@ const {
     generalLimiter,
     loginLimiter,
     signupLimiter,
+    accountLimiter,
     readJsonBody,
     errorHandler,
 } = require("./security");
@@ -59,6 +60,9 @@ const {
     createUser,
     logIn,
     getMe,
+    changeUsername,
+    changeEmail,
+    changePassword,
 } = require("./user_handlers/user_handlers.js");
 
 const App = express();
@@ -138,6 +142,12 @@ App.post("/user/login", loginLimiter, logIn);
 // Protected routes: requireAuth runs first and checks the login token.
 // Only if it's valid does the handler run, with req.userId set from the token.
 App.get("/api/me", requireAuth, getMe);
+
+// Account page: change my username, email or password (only my own account: req.userId).
+// Email and password ask for the current password, so they also get the account limiter.
+App.patch("/api/me/username", requireAuth, changeUsername);
+App.patch("/api/me/email", requireAuth, accountLimiter, changeEmail);
+App.patch("/api/me/password", requireAuth, accountLimiter, changePassword);
 
 // Catch all endpoint
 App.use((req, res) => {

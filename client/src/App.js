@@ -20,6 +20,7 @@ import RecipePage from './pages/RecipePage';
 // Diary and settings
 import Diary from './pages/Diary';
 import Settings from './pages/Settings';
+import Account from './pages/Account';
 import NotFound from './pages/NotFound';
 
 // Component imports
@@ -64,6 +65,7 @@ const App = () => {
                         <Route path='/diary' element={<Diary />} />
                         <Route path='/diary/:date' element={<Diary />} />
                         <Route path='/settings' element={<Settings />} />
+                        <Route path='/account' element={<Account />} />
                         {/* Foods ("ingredients" in the code) */}
                         <Route path='/foods' element={<MyIngredients />} />
                         <Route path='/foods/new' element={<CreateIngredient />} />

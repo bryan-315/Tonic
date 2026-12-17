@@ -1,5 +1,6 @@
 // Shared database connection, opened once when the server starts (see db.js)
 const { db } = require("../db");
+const { publicUser } = require("../helpers/accountRules");
 
 // GET /api/me  -> "who am I?"
 // Protected by requireAuth, so req.userId comes from the verified login token.
@@ -14,9 +15,8 @@ const getMe = async (req, res) => {
             return res.status(401).json({ status: 401, message: "Please log in again." });
         }
 
-        // Passwords never leave the server
-        const { password: _, ...userWithoutPassword } = user;
-        return res.status(200).json({ status: 200, user: userWithoutPassword });
+        // Passwords never leave the server (publicUser removes them)
+        return res.status(200).json({ status: 200, user: publicUser(user) });
     } catch (err) {
         console.error("getMe error:", err);
         return res.status(500).json({ status: 500, message: "Internal server error" });

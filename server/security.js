@@ -89,6 +89,19 @@ const signupLimiter = makeLimiter({
     message: tooMany("Too many new accounts from here. Please try again in an hour."),
 });
 
+// Account changes that check the current password (email, password): 10 WRONG passwords per
+// 15 minutes per visitor. Without it, someone holding a logged-in phone could guess the
+// password over and over.
+// Only wrong passwords count: the handler marks them with res.locals.wrongPassword. Other
+// refusals ("the new passwords don't match") are typos, not guessing, so they don't use up tries.
+const accountLimiter = makeLimiter({
+    windowMs: 15 * MINUTE,
+    limit: 10,
+    skipSuccessfulRequests: true,
+    requestWasSuccessful: (req, res) => !res.locals.wrongPassword,
+    message: tooMany("Too many tries. Please wait 15 minutes and try again."),
+});
+
 // ---------- Request size limits ----------
 // express.json() reads the request's body. `limit` refuses bodies bigger than that, so nobody
 // can choke the server with a giant request.
@@ -124,6 +137,7 @@ module.exports = {
     generalLimiter,
     loginLimiter,
     signupLimiter,
+    accountLimiter,
     readJsonBody,
     errorHandler,
 };

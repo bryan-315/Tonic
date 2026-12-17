@@ -95,6 +95,14 @@ export const AuthProvider = ({ children }) => {
         setToken(null);
     }, [diaryOwner]);
 
+    // After a change on the Account page: the server sends back the updated user, and after a
+    // password change, a new login token too (the old one stops working, see server/auth.js).
+    // Same person, so the diary on the device stays.
+    const updateAccount = useCallback((newUser, newToken) => {
+        setUser(newUser);
+        if (newToken) setToken(newToken);
+    }, []);
+
     // A login that ran out (the server said 401). NOT the same as logging out:
     // the diary stays on the device and keeps working, and backs up after the next login.
     const expireLogin = useCallback(() => {
@@ -158,8 +166,9 @@ export const AuthProvider = ({ children }) => {
     const diaryUserId = user ? user._id : diaryOwner;
 
     return (
-        // Pages log in and out with login() and logout(); setUser stays private to this file
-        <AuthContext.Provider value={{ user, token, login, logout, authFetch, diaryUserId }}>
+        // Pages log in and out with login() and logout(), and the Account page uses
+        // updateAccount(); setUser stays private to this file
+        <AuthContext.Provider value={{ user, token, login, logout, updateAccount, authFetch, diaryUserId }}>
             {children}
         </AuthContext.Provider>
     );

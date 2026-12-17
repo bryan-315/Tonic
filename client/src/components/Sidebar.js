@@ -1,7 +1,7 @@
 //import { useState } from 'react';
 import { useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { FaBars, FaTimes, FaHome, FaBookOpen, FaCog } from 'react-icons/fa';
+import { FaBars, FaTimes, FaHome, FaBookOpen, FaCog, FaUser } from 'react-icons/fa';
 
 import styles from '../styles/Sidebar.module.css'; 
 
@@ -87,6 +87,18 @@ const Sidebar = ({ children }) => {
                             }>
                                 <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
                                     My Foods
+                                </span>
+                            </NavLink>
+                        </li>
+                        {/* My username, email and password */}
+                        <li>
+                            <NavLink to="/account"
+                            className={({ isActive }) =>
+                                `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                            }>
+                                <FaUser />
+                                <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
+                                    Account
                                 </span>
                             </NavLink>
                         </li>

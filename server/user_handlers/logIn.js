@@ -2,6 +2,7 @@
 const { db } = require('../db');
 const bcrypt = require('bcrypt');
 const { createToken } = require('../auth');
+const { publicUser } = require('../helpers/accountRules');
 
 const logIn = async (req, res) => {
     try {
@@ -30,9 +31,9 @@ const logIn = async (req, res) => {
             return res.status(400).json(wrongLogin);
         }
         // Remove password from user object before sending response
-        const { password: _, ...userWithoutPassword } = user;
+        const userWithoutPassword = publicUser(user);
         // Give the user their login token ("membership card"); the website sends it back on future requests
-        const token = createToken(user._id);
+        const token = createToken(user._id, user.tokenVersion);
         // Send response (same shape as signup: { user, token })
         res.status(200).json({ status: 200, user: userWithoutPassword, token, message: 'Login successful' });
     } catch (err) {
