@@ -1,0 +1,27 @@
+// Settings for Cloudflare, which hosts the website (moved from Netlify on 2026-12-18).
+// "wrangler" is Cloudflare's tool that uploads the website. Cloudflare runs it after every push
+// to the production branch: first `yarn build` (makes the `build` folder), then `npx wrangler deploy`,
+// which reads THIS file.
+//
+// .jsonc = JSON that allows comments (normal JSON doesn't).
+{
+  // The project's name on Cloudflare. It's also the website's address:
+  // tonic-supercharged.<your-account>.workers.dev
+  "name": "tonic-supercharged",
+
+  // Which version of Cloudflare's behaviour to use. Cloudflare never changes how an existing
+  // project behaves on its own; it only changes if we move this date forward ourselves.
+  "compatibility_date": "2026-12-18",
+
+  // The website is only "static assets": ready-made files (HTML, JavaScript, CSS, icons)
+  // in the folder `yarn build` makes. No server code runs on Cloudflare (that's Render's job).
+  "assets": {
+    "directory": "./build",
+
+    // Tonic is ONE page (index.html) and React Router picks what to show from the address.
+    // Without this, refreshing /diary/2026-12-18 would look for a file at that path, find none,
+    // and show "not found". This says: when no file matches, send index.html.
+    // (Same job as public/_redirects did on Netlify.)
+    "not_found_handling": "single-page-application"
+  }
+}

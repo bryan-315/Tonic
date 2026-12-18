@@ -435,6 +435,7 @@ Things noticed while using the live app every day, before starting React Native.
   - Photos are deleted from Cloudinary too, and so are old photos when a food or recipe is deleted or its photo changed. Only Tonic's own photos, and only if no other food or recipe uses the address. If Cloudinary fails, the deletion still happens and the server logs the leftover photo.
   - Setup (owner): `CLOUDINARY_URL` in `server/.env` and in Render's settings. Until then, photos are skipped and the server log says so.
 - [ ] Photos uploaded and then cancelled (the form was never saved) stay on Cloudinary: the server never hears about them. Small; maybe a cleanup of photos nothing uses
+- [ ] Move the website from Netlify to Cloudflare Pages (2026-12-18): Netlify's free plan now shows a "Powered by Netlify" badge that can't be turned off. Cloudflare Pages: free, no badge, unlimited traffic, and widely used (good to learn). The server stays on Render
 - [ ] Theme system + light and dark mode (web) (2026-12-17)
   - Every hard-coded colour becomes a variable named for its job (`--border-color`, `--error-bg`), not its look (`--grey`)
   - A theme = one list of values for those names. Settings: Light / Dark / Match my phone
