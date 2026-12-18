@@ -21,7 +21,8 @@
     // Tonic is ONE page (index.html) and React Router picks what to show from the address.
     // Without this, refreshing /diary/2026-12-18 would look for a file at that path, find none,
     // and show "not found". This says: when no file matches, send index.html.
-    // (Same job as public/_redirects did on Netlify.)
+    // (Netlify used a public/_redirects file for this. Cloudflare refuses that file's
+    // "/* /index.html 200" rule as an endless loop, so it was removed; this line replaces it.)
     "not_found_handling": "single-page-application"
   }
 }

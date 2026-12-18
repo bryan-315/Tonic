@@ -31,7 +31,8 @@ clientsClaim();
 precacheAndRoute(self.__WB_MANIFEST);
 
 // Opening ANY page (e.g. /diary/2026-12-13) gets the saved index.html; React Router then
-// shows the right page. It's the offline version of Netlify's `_redirects` rule.
+// shows the right page. It's the offline version of the "single-page-application" setting in
+// wrangler.jsonc (Cloudflare, which hosts the website).
 // Server addresses are left out: they must always really go to the server.
 registerRoute(
     new NavigationRoute(createHandlerBoundToURL(process.env.PUBLIC_URL + '/index.html'), {

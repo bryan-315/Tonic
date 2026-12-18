@@ -1,7 +1,0 @@
-# Netlify rule (lines starting with # are comments).
-# The website is ONE page (index.html); React Router picks what to show from the address.
-# Without this rule, refreshing /diary/2026-12-12 would make Netlify look for a file at that
-# path, find none, and show "Page not found". This says: for ANY address, send index.html
-# (200 = a normal answer, not a redirect), and let React Router handle the rest.
-# Real files (JavaScript, CSS, images) still come first; this only applies when no file matches.
-/*    /index.html    200
