@@ -2,6 +2,7 @@
 const { db } = require("../db");
 const findOwnIngredient = require("../helpers/findOwnIngredient");
 const { recipesUsingIngredient, summarizeUsage } = require("../helpers/recipesUsingIngredient");
+const { deletePhotoIfUnused } = require("../helpers/photos");
 
 // What the website can ask for when the ingredient is used in recipes
 const CHOICES = ["remove", "keep"];
@@ -35,7 +36,10 @@ const deleteIngredient = async (req, res) => {
         const recipes = await recipesUsingIngredient(ingredient._id, req.userId);
         if (recipes.length === 0) {
             await ingredients.deleteOne({ _id: ingredient._id });
-            return res.status(200).json({ status: 200, message: `${ingredient.name} deleted.` });
+            res.status(200).json({ status: 200, message: `${ingredient.name} deleted.` });
+            // Its photo isn't needed anymore. The answer doesn't wait for Cloudinary, and deletePhotoIfUnused never throws (see helpers/photos.js)
+            deletePhotoIfUnused(ingredient.imageUrl);
+            return;
         }
 
         // 4. Used in recipes, but no choice made: refuse, and say which recipes.
@@ -59,15 +63,18 @@ const deleteIngredient = async (req, res) => {
                 { $pull: { lines: { ingredientId: ingredient._id } }, $set: { updatedAt: new Date() } }
             );
             await ingredients.deleteOne({ _id: ingredient._id });
-            return res.status(200).json({
+            res.status(200).json({
                 status: 200,
                 message: `${ingredient.name} deleted and removed from ${recipes.length} recipe${recipes.length === 1 ? "" : "s"}.`,
             });
+            deletePhotoIfUnused(ingredient.imageUrl); // same as step 3
+            return;
         }
 
         // 5b. "Keep it in recipes": a soft delete. The document stays so the recipes still
         //     have its macros, but `deleted: true` hides it everywhere else
         //     (the ingredient list, the picker, get-one/edit/delete, the duplicate-name check).
+        //     Its photo stays too: the food still exists (deleting the account removes it).
         await ingredients.updateOne(
             { _id: ingredient._id },
             { $set: { deleted: true, deletedAt: new Date() } }

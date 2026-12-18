@@ -3,6 +3,7 @@ const { db } = require("../db");
 const { validateIngredient, NAME_COLLATION } = require("../helpers/validateIngredient");
 const findOwnIngredient = require("../helpers/findOwnIngredient");
 const { recipesUsingIngredient } = require("../helpers/recipesUsingIngredient");
+const { deletePhotoIfUnused } = require("../helpers/photos");
 
 // PATCH /api/ingredients/:id  (protected by requireAuth, so req.userId is the logged-in user)
 // The edit form always sends the WHOLE ingredient, so it goes through the exact same
@@ -69,11 +70,17 @@ const editIngredient = async (req, res) => {
         const updated = { ...value, updatedAt: new Date() };
         await ingredients.updateOne({ _id: found.ingredient._id }, { $set: updated });
 
-        return res.status(200).json({
+        res.status(200).json({
             status: 200,
             message: "Food updated",
             ingredient: { ...found.ingredient, ...updated },
         });
+
+        // 6. Photo changed or removed? The old one isn't needed anymore.
+        //    The answer doesn't wait for Cloudinary, and deletePhotoIfUnused never throws (see helpers/photos.js)
+        if (found.ingredient.imageUrl && found.ingredient.imageUrl !== updated.imageUrl) {
+            deletePhotoIfUnused(found.ingredient.imageUrl);
+        }
     } catch (err) {
         console.error("editIngredient error:", err);
         return res.status(500).json({ status: 500, message: "Internal server error" });

@@ -67,10 +67,19 @@ const requireAuth = async (req, res, next) => {
         const userId = new ObjectId(payload.userId);
 
         // Is the card still current? Look up only the login version (projection = "just this field").
-        // This also catches accounts that were deleted while still logged in somewhere.
         const user = await db.collection("users").findOne({ _id: userId }, { projection: { tokenVersion: 1 } });
+
+        // The card is real (our signature, not expired) but the account is gone: it was deleted,
+        // maybe on another device. A different answer from "log in again", with a code the website
+        // checks: there's nothing to log back into, so the device also removes the diary it kept
+        // (see authFetch in the client's AuthContext.js). A fake card never gets here: verify() above
+        // refuses it, so this answer only tells a real (former) owner what they already know.
+        if (!user) {
+            return res.status(401).json({ status: 401, code: "accountDeleted", message: "This account was deleted." });
+        }
+
         // ?? 0: cards and accounts from before login versions existed count as version 0
-        if (!user || (payload.v ?? 0) !== (user.tokenVersion ?? 0)) {
+        if ((payload.v ?? 0) !== (user.tokenVersion ?? 0)) {
             return res.status(401).json({ status: 401, message: "Please log in again." });
         }
 

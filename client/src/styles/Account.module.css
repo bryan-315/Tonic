@@ -27,3 +27,62 @@
         padding: 0 1.5rem;
     }
 }
+
+/* ---------- Delete my account ---------- */
+/* Space and a line above it, so it's clearly apart from the other forms */
+.dangerForm {
+    margin-top: 2.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #333;
+}
+/* Red frame and title: this one is different from the others */
+.dangerGroup {
+    border-color: #E06C75;
+}
+.dangerLegend {
+    color: #E06C75;
+}
+
+/* "I understand..." row: the whole row is tappable */
+.checkRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    margin-bottom: 1rem;
+    cursor: pointer;
+}
+.checkbox {
+    flex-shrink: 0; /* stays a square when the text wraps on a narrow phone */
+    width: 1.35rem;
+    height: 1.35rem;
+    accent-color: #E06C75; /* colors the tick box itself */
+    cursor: pointer;
+}
+
+/* Filled red, full width on phones. Greyed out until the three steps are done */
+.deleteBtn {
+    width: 100%;
+    min-height: 48px;
+    margin-bottom: 0.5rem;
+    border: none;
+    border-radius: 6px;
+    background-color: #C0505A;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.deleteBtn:hover:not(:disabled) {
+    background-color: #E06C75;
+}
+.deleteBtn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (min-width: 600px) {
+    .deleteBtn {
+        width: auto;
+        padding: 0 1.5rem;
+    }
+}

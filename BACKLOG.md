@@ -426,11 +426,21 @@ Things noticed while using the live app every day, before starting React Native.
   - Decided: 0 allowed in recipe lines and when logging a recipe; lines at 0 are left out of the diary copy; an empty box is still refused, and its message suggests 0. A single food logged on its own still needs more than 0.
 - [x] Variable recipes: burgers with a different bun or fillings each time. Find a balance between quick and flexible (2026-12-17)
   - Decided: the recipe is the usual version (a starting point); the diary keeps what was actually eaten. Few known options (2 buns): put both in the recipe, set the unused one to 0. Anything else: swap lines when logging (✕ / + Add food). A regular variant becomes its own recipe. No "choose one of" option groups (too complex).
-- [ ] Account page: see my details (username, email, joined), change username, email and password. Found while switching between my live and testing accounts (2026-12-17)
+- [x] Account page: see my details (username, email, joined), change username, email and password. Found while switching between my live and testing accounts (2026-12-17)
   - Decided: three separate forms. Email and password changes ask for the current password. A password change logs out other devices ("login version"). Usernames ignore capitals when checking if taken. No email confirmation yet (no email service), so the success message names the new email clearly.
 - [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
   - Ready for it: every email change goes through `changeEmail.js` (later: save as `pendingEmail`, send a link), users have `emailVerified`, and the password rules live in `helpers/accountRules.js`
 - [ ] Delete my account (needed before React Native: app stores require it)
+  - Decided (2026-12-18): red section at the bottom of the Account page. Needs the current password, an "I understand" tick box and typing DELETE (the server checks the password and the word). Deleted right away and for good, no waiting period. Other devices get a special "account deleted" answer and remove the diary they kept. Everything an account owns is listed in one place (`server/helpers/userData.js`), so "Download my data" can reuse it later.
+  - Photos are deleted from Cloudinary too, and so are old photos when a food or recipe is deleted or its photo changed. Only Tonic's own photos, and only if no other food or recipe uses the address. If Cloudinary fails, the deletion still happens and the server logs the leftover photo.
+  - Setup (owner): `CLOUDINARY_URL` in `server/.env` and in Render's settings. Until then, photos are skipped and the server log says so.
+- [ ] Photos uploaded and then cancelled (the form was never saved) stay on Cloudinary: the server never hears about them. Small; maybe a cleanup of photos nothing uses
+- [ ] Theme system + light and dark mode (web) (2026-12-17)
+  - Every hard-coded colour becomes a variable named for its job (`--border-color`, `--error-bg`), not its look (`--grey`)
+  - A theme = one list of values for those names. Settings: Light / Dark / Match my phone
+  - Web gets light and dark only. More themes come in the React Native app
+  - Seeds for React Native: keep the theme lists in a plain JavaScript file (`themes.js`) that the website copies into its CSS variables, so the phone app can read the same file
+- [ ] Progress tab with graphs (web): body weight, calories and protein over days or weeks. Moved before React Native (2026-12-17): the web app will be used for a while. Keep the math (averages, trends) in plain JavaScript files apart from the drawing, so the phone app can reuse it
 
 ---
 
@@ -455,10 +465,10 @@ Things noticed while using the live app every day, before starting React Native.
 - Home page becomes "Today" (the diary page) once the diary exists
 - Real phone app with React Native (Expo), using the same server, so it stays in sync with the website. **Next big step after Feature 6.** Store the diary in the phone's own storage (e.g. SQLite); the offline rules from Feature 5 stay the same. Plan it with a grilling session (web version kept? Android first? same repo?).
 - Daily goals (e.g. 180 g protein) with a progress bar
-- **Progress tab with graphs** (after React Native): body weight, calories and protein over days or weeks. The data is already saved by the diary, so the history will be there when the graphs are built.
 - Meal prep batches: weigh the whole cooked pot, then log just the portion you eat
 - Copy yesterday's meals into today
 - Charts of calories / protein over time
 - Free food databases (USDA, Open Food Facts), barcode scanning
 - Profile page
-- **Themes** (after React Native): a collection of our own light and dark colour themes in Settings, with a button to cycle through them. Easier to build into the React Native app from the start than to build twice.
+- "Download my data": a file with my foods, recipes and diary. Reuses the list in `server/helpers/userData.js` (the same one "Delete my account" uses)
+- **More themes** (React Native app only): a collection of our own colour themes in Settings, with a button to cycle through them. Built on the theme system from the web app (same `themes.js`).

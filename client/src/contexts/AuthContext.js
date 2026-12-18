@@ -113,6 +113,8 @@ export const AuthProvider = ({ children }) => {
     // fetch(), but for routes that need a login.
     // It adds the token to the request, and if the server answers 401
     // (token missing, fake or expired) it ends the login with a message (expireLogin: the diary stays).
+    // One exception: if the account was deleted (maybe on another device), there's nothing to log
+    // back into, so it logs out fully and removes the diary from this device too (decided 2026-12-18).
     // If the server can't be reached at all, it throws an OfflineError with a friendly
     // message, and the whole app learns it's offline (see utils/connection.js).
     // Use it like fetch: const res = await authFetch('/api/me');
@@ -127,12 +129,20 @@ export const AuthProvider = ({ children }) => {
         });
 
         if (res.status === 401) {
-            expireLogin();
-            // `id` stops the same toast from showing twice if several requests fail at once
-            toast.error('Your login expired. Please log in again.', { id: 'login-expired' });
+            // Read the answer's code. clone(): an answer can only be read once, and the page
+            // that called authFetch may still want to read it. .catch: not every 401 is JSON.
+            const data = await res.clone().json().catch(() => ({}));
+            if (data.code === 'accountDeleted') {
+                await logout(); // forgets the login AND removes the diary from this device
+                toast.error('This account was deleted, so it was removed from this device.', { id: 'account-deleted' });
+            } else {
+                expireLogin();
+                // `id` stops the same toast from showing twice if several requests fail at once
+                toast.error('Your login expired. Please log in again.', { id: 'login-expired' });
+            }
         }
         return res;
-    }, [token, expireLogin]);
+    }, [token, expireLogin, logout]);
 
     // When the app first loads, check the saved login is still valid.
     useEffect(() => {

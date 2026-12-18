@@ -73,6 +73,8 @@ The client proxies `/api` and `/user` requests to port 8000.
 - IDs from the URL or request body are strings and need `new ObjectId(id)`. IDs read out of the database are already `ObjectId`s.
 - Routes that need a login use the `requireAuth` middleware (`server/auth.js`) and get the user from `req.userId`. Never trust a user ID from `req.body` or the URL for permissions.
 - Owned things (ingredients, recipes, diary) store `ownerId`; edit/delete must check `ownerId` equals `req.userId` (answer `403` if not).
+- A new collection that belongs to a user goes in the list in `server/helpers/userData.js`, so "Delete my account" removes it too.
+- Photos are deleted with `deletePhotoIfUnused` (`server/helpers/photos.js`), called after the database change.
 
 **Login (client)**
 - Requests that need a login use `authFetch` from `useAuth()` instead of `fetch`. It adds the token and handles expired logins.

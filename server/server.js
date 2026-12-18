@@ -63,6 +63,7 @@ const {
     changeUsername,
     changeEmail,
     changePassword,
+    deleteAccount,
 } = require("./user_handlers/user_handlers.js");
 
 const App = express();
@@ -148,6 +149,8 @@ App.get("/api/me", requireAuth, getMe);
 App.patch("/api/me/username", requireAuth, changeUsername);
 App.patch("/api/me/email", requireAuth, accountLimiter, changeEmail);
 App.patch("/api/me/password", requireAuth, accountLimiter, changePassword);
+// Delete my account and everything in it (needs the current password and the word DELETE)
+App.delete("/api/me", requireAuth, accountLimiter, deleteAccount);
 
 // Catch all endpoint
 App.use((req, res) => {

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
 import { useAuth } from '../contexts/AuthContext';
@@ -80,6 +80,8 @@ const Account = () => {
                 startValues={() => ({ currentPassword: '', newPassword: '', confirmPassword: '' })}
                 successText={() => 'Password changed. Other devices are logged out.'}
             />
+
+            <DeleteAccount />
         </div>
     );
 };
@@ -154,6 +156,115 @@ const AccountForm = ({ legend, hint, path, fields, startValues, successText }) =
 
                 <button type="submit" className={`${formStyles.submitBtn} ${styles.saveBtn}`} disabled={saving}>
                     {saving ? 'Saving...' : 'Save'}
+                </button>
+            </fieldset>
+        </form>
+    );
+};
+
+// The word to type to confirm. Capitals are ignored, like on the server (deleteAccount.js).
+const CONFIRM_WORD = 'DELETE';
+
+// Delete my account: at the very bottom, in red, apart from the other forms.
+// It can't be undone, so it takes three things before the button works (decided 2026-12-18):
+//   1. the current password (someone holding your unlocked phone can't do it)
+//   2. a tick box that says what gets deleted (so you read it)
+//   3. typing DELETE (so it can't be done by accident)
+// The server checks 1 and 3 again: the page can be skipped, the server can't.
+const DeleteAccount = () => {
+    const { authFetch, logout } = useAuth();
+    const navigate = useNavigate();
+    const [password, setPassword] = useState('');
+    const [understood, setUnderstood] = useState(false);
+    const [confirmText, setConfirmText] = useState('');
+    const [error, setError] = useState('');
+    const [deleting, setDeleting] = useState(false);
+
+    // The button stays greyed out until all three are done
+    const ready = password !== '' && understood && confirmText.trim().toUpperCase() === CONFIRM_WORD;
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        if (!ready) return;
+        setError('');
+        setDeleting(true);
+        try {
+            const res = await authFetch('/api/me', {
+                method: 'DELETE',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ currentPassword: password, confirmText }),
+            });
+            const data = await res.json();
+            if (!res.ok) {
+                setError(data.message || 'Something went wrong. Please try again.');
+                setDeleting(false);
+                return;
+            }
+            // The account is gone from the server. Now forget it on this device too.
+            // Go to the home page FIRST: logging out empties this page (it needs a user),
+            // and a page that's already gone shouldn't be the one moving you elsewhere.
+            navigate('/');
+            // logout() forgets the login and removes the diary from this device.
+            // (No "not backed up yet" warning like the Log out button: the diary is being deleted anyway.)
+            await logout();
+            toast.success('Your account was deleted.');
+        } catch (err) {
+            // Offline: authFetch throws an error with a friendly message (see utils/connection.js)
+            setError(err.message || 'Something went wrong. Please try again.');
+            setDeleting(false);
+        }
+    };
+
+    return (
+        <form onSubmit={handleSubmit} noValidate className={styles.dangerForm}>
+            <fieldset className={`${formStyles.group} ${styles.dangerGroup}`}>
+                <legend className={`${formStyles.legend} ${styles.dangerLegend}`}>Delete my account</legend>
+                <p className={formStyles.hint}>
+                    Deletes your account, foods, recipes, diary and photos from Tonic, right away and
+                    for good. It can't be undone. Your other devices are logged out too.
+                </p>
+
+                <label className={formStyles.field}>
+                    <span className={formStyles.label}>Current password</span>
+                    <input
+                        className={formStyles.input}
+                        type="password"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        autoComplete="current-password"
+                    />
+                </label>
+
+                {/* The whole row is the label, so tapping anywhere on it ticks the box */}
+                <label className={styles.checkRow}>
+                    <input
+                        type="checkbox"
+                        className={styles.checkbox}
+                        checked={understood}
+                        onChange={(e) => setUnderstood(e.target.checked)}
+                    />
+                    I understand everything is deleted for good
+                </label>
+
+                <label className={formStyles.field}>
+                    <span className={formStyles.label}>Type {CONFIRM_WORD} to confirm</span>
+                    <input
+                        className={formStyles.input}
+                        type="text"
+                        value={confirmText}
+                        onChange={(e) => setConfirmText(e.target.value)}
+                        // Phone keyboards: capital letters, no autocorrect turning it into "Delete"
+                        autoCapitalize="characters"
+                        autoCorrect="off"
+                        autoComplete="off"
+                        spellCheck={false}
+                    />
+                </label>
+
+                {error && <p className={formStyles.error} role="alert">{error}</p>}
+
+                <button type="submit" className={styles.deleteBtn} disabled={!ready || deleting}>
+                    {deleting ? 'Deleting...' : 'Delete my account forever'}
                 </button>
             </fieldset>
         </form>

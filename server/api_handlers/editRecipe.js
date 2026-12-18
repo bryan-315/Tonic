@@ -2,6 +2,7 @@
 const { db } = require("../db");
 const { validateRecipe, checkRecipeIngredients, NAME_COLLATION } = require("../helpers/validateRecipe");
 const findOwn = require("../helpers/findOwn");
+const { deletePhotoIfUnused } = require("../helpers/photos");
 
 // PATCH /api/recipes/:id  (protected by requireAuth, so req.userId is the logged-in user)
 // The edit form always sends the WHOLE recipe, so it goes through the same checks as create.
@@ -40,12 +41,18 @@ const editRecipe = async (req, res) => {
         const updated = { ...value, updatedAt: new Date() };
         await recipes.updateOne({ _id: found.doc._id }, { $set: updated });
 
-        return res.status(200).json({
+        res.status(200).json({
             status: 200,
             message: "Recipe updated",
             recipe: { ...found.doc, ...updated },
             ingredients: check.ingredients,
         });
+
+        // 6. Photo changed or removed? The old one isn't needed anymore.
+        //    The answer doesn't wait for Cloudinary, and deletePhotoIfUnused never throws (see helpers/photos.js)
+        if (found.doc.imageUrl && found.doc.imageUrl !== updated.imageUrl) {
+            deletePhotoIfUnused(found.doc.imageUrl);
+        }
     } catch (err) {
         console.error("editRecipe error:", err);
         return res.status(500).json({ status: 500, message: "Internal server error" });
