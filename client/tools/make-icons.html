@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<!--
+    Tonic's icon maker.
+
+    WHAT IT IS: a small page that draws Tonic's app icon (a lowercase "t", underlined,
+    in the title's font) in every size the app needs, and saves them as PNG files.
+
+    HOW TO USE IT:
+      1. Change the colours in ICON_COLORS below (if you want different ones)
+      2. Open this file in Chrome (double-click it in the file explorer)
+      3. Click "Download all 5 icons" (Chrome may ask once to allow several downloads)
+      4. Move the 5 files from your Downloads folder into client/public/icons/
+         (replace the old ones), then commit and push
+
+    It's not part of the website: it lives in client/tools/, outside client/public/,
+    so it's never published. It needs an internet connection to load the font.
+-->
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Tonic icon maker</title>
+    <!-- The same font as the Tonic title (see public/index.html) -->
+    <link href="https://fonts.googleapis.com/css2?family=Chivo+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* This page's own look. It's a tool, not part of the app, so it isn't themed. */
+        body {
+            margin: 0;
+            padding: 2rem;
+            background: #242425;
+            color: #cdecf5;
+            font-family: 'Chivo Mono', monospace;
+        }
+        .icons {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        figure { margin: 0; }
+        figcaption { margin-top: 0.4rem; font-size: 0.8rem; color: #8FA3AA; }
+        /* Show each icon at most 200px wide on screen; the saved file keeps its real size */
+        canvas { display: block; max-width: 200px; height: auto; border: 1px solid #3a3a3c; }
+        /* The "circle" preview: how some Android phones cut the maskable icon */
+        .circle canvas { border-radius: 50%; }
+        button {
+            min-height: 48px;
+            padding: 0 1.25rem;
+            border: none;
+            border-radius: 6px;
+            background: #7AA2F7;
+            color: #242425;
+            font: inherit;
+            font-weight: bold;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h1>Tonic icon maker</h1>
+    <p>Change the colours at the top of the &lt;script&gt; in this file, reload, then download.</p>
+    <button id="download">Download all 5 icons</button>
+    <div class="icons" id="icons"></div>
+
+    <script>
+        // ============================================================
+        // CHANGE THESE to change the icon. Any colour code works.
+        // Today: Tonic Dark's blue "t", the diary's gold underline,
+        // on Tonic Dark's top bar colour (see src/themes.js).
+        // ============================================================
+        const ICON_COLORS = {
+            letter: '#7AA2F7',      // the "t"
+            line: '#b79304',        // the underline
+            background: '#1C1C1C',  // the square behind them
+        };
+
+        // The files the app uses (the names must stay the same: index.html and
+        // manifest.json point at them).
+        //   size:    width and height in pixels
+        //   letter:  how tall the "t" is, as a share of the icon. The maskable icon has a
+        //            smaller "t": Android cuts that one into a circle or another shape, and
+        //            only the middle 80% is sure to stay visible.
+        const FILES = [
+            { name: 'icon-512.png', size: 512, letter: 0.62, note: 'installed app (big)' },
+            { name: 'icon-maskable-512.png', size: 512, letter: 0.45, note: 'Android (cut to a shape)', circle: true },
+            { name: 'icon-192.png', size: 192, letter: 0.62, note: 'installed app (small)' },
+            { name: 'apple-touch-icon.png', size: 180, letter: 0.62, note: 'iPhone home screen' },
+            { name: 'favicon-48.png', size: 48, letter: 0.62, note: 'browser tab' },
+        ];
+
+        // Draws one icon on a canvas (a blank drawing area) and returns it.
+        // The icons are plain full squares: phones round the corners themselves.
+        const drawIcon = ({ size, letter }) => {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+
+            // 1. The background
+            ctx.fillStyle = ICON_COLORS.background;
+            ctx.fillRect(0, 0, size, size);
+
+            // 2. Measure the "t" in Tonic's font, bold like the title
+            const fontSize = size * letter;
+            ctx.font = `700 ${fontSize}px "Chivo Mono"`;
+            ctx.textAlign = 'center';
+            const measure = ctx.measureText('t');
+            const letterHeight = measure.actualBoundingBoxAscent; // from the bottom of the t to its top
+            const lineGap = fontSize * 0.10;     // space between the t and the line
+            const lineThickness = fontSize * 0.075;
+            const lineWidth = measure.width * 1.05;
+
+            // 3. Centre the t + line together, top to bottom.
+            //    `baseline` is where the bottom of the t sits.
+            const totalHeight = letterHeight + lineGap + lineThickness;
+            const baseline = (size - totalHeight) / 2 + letterHeight;
+
+            // 4. Draw the t, then the line under it
+            ctx.fillStyle = ICON_COLORS.letter;
+            ctx.fillText('t', size / 2, baseline);
+            ctx.fillStyle = ICON_COLORS.line;
+            ctx.fillRect((size - lineWidth) / 2, baseline + lineGap, lineWidth, lineThickness);
+
+            return canvas;
+        };
+
+        // Saves one canvas as a PNG file, through a hidden download link
+        const saveCanvas = (canvas, fileName) => {
+            const link = document.createElement('a');
+            link.download = fileName;
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        };
+
+        const start = async () => {
+            // Wait for the font to arrive, or the icons would be drawn in a backup font.
+            // load() gives back the fonts it found; an empty list means Chivo Mono didn't
+            // load (no internet?). Then stop, instead of quietly making wrong icons.
+            const fonts = await document.fonts.load('700 100px "Chivo Mono"');
+            if (fonts.length === 0) {
+                document.getElementById('download').disabled = true;
+                document.getElementById('icons').textContent =
+                    "Couldn't load the Chivo Mono font. Check the internet connection, then reload.";
+                return;
+            }
+
+            const holder = document.getElementById('icons');
+            const drawn = FILES.map((file) => {
+                const canvas = drawIcon(file);
+                // Show it on the page with its file name under it
+                const figure = document.createElement('figure');
+                if (file.circle) figure.className = 'circle';
+                const caption = document.createElement('figcaption');
+                caption.textContent = `${file.name} (${file.size}px): ${file.note}`;
+                figure.append(canvas, caption);
+                holder.append(figure);
+                return { canvas, name: file.name };
+            });
+
+            document.getElementById('download').addEventListener('click', () => {
+                drawn.forEach(({ canvas, name }) => saveCanvas(canvas, name));
+            });
+
+            // For Claude (or anyone) to grab the images without clicking: the PNGs as text
+            window.iconData = () => drawn.map(({ canvas, name }) => ({
+                name,
+                base64: canvas.toDataURL('image/png').split(',')[1],
+            }));
+        };
+
+        start();
+    </script>
+</body>
+</html>

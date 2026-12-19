@@ -447,6 +447,8 @@ Things noticed while using the live app every day, before starting React Native.
   - Ready but not used yet: colours per macro (protein, carbs, fat). Macro text is plain text today, so colouring it means small changes where macros are shown
 - [ ] Home page greeting and today's Diary card (2026-12-19)
   - Decided: "Good morning" 5am–11am, "Good evening" 5pm–10pm, "Hello" the rest of the time (`utils/greeting.js`, tested). The Diary card shows today's date and the calories so far ("Fri, Dec 19 · 1240 kcal"), read from the diary on the phone, so it's instant and works offline
+- [ ] New app icon (2026-12-19): lowercase "t" in the title's font (Chivo Mono, bold), underlined. Tonic Dark's blue t, the diary's gold underline, on the dark top-bar colour (a teal-on-cream version looked too much like Tumblr's)
+  - Made by `client/tools/make-icons.html`: colours at the top, "Download all 5 icons", replace `client/public/icons/`. The splash screen stays dark
 - [ ] Home page circle design (logged in): two halves that complete each other, like a yin-yang or two tomoe commas. Recipes top-left (fades in downward), Foods bottom-right (fades in upward), a closed book in the middle for the Diary showing today's date and calories. Animation every visit (~0.7s), off when the phone asks for "reduce motion"
   - **Waiting for the owner's drawing in Figma**, exported as an SVG file, so the shape is exact (a mockup was tried from a phone sketch on 2026-12-19)
   - New colour jobs `--home-recipes` / `--home-foods` in `colors.css`, pointing at the theme's recipe and food colours

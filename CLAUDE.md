@@ -9,6 +9,7 @@ The owner is relearning web development after a year away, so clarity matters mo
 ## Stack and structure
 
 - `client/`: React 19 (Create React App), React Router 7, CSS Modules, react-hot-toast, Cloudinary for image uploads
+  - `tools/make-icons.html`: draws the app icons (open it in Chrome, download, replace `public/icons/`). Not part of the website
 - `server/`: Express 5, MongoDB (Atlas), bcrypt
   - `server.js`: routes
   - `api_handlers/`: one file per ingredient/recipe endpoint
