@@ -22,11 +22,39 @@
 // account deletion (or a food that can't be deleted) would be a big one.
 
 require("dotenv").config(); // CLOUDINARY_URL must be loaded before the package reads it
-const cloudinary = require("cloudinary").v2;
 const { db } = require("../db");
+
+// ---------- Loading Cloudinary's package, safely ----------
+// The package reads CLOUDINARY_URL the moment it loads, and if the value doesn't start with
+// "cloudinary://" it THROWS, which stopped the whole server from starting (found 2026-12-18:
+// e.g. a value pasted as "CLOUDINARY_URL=cloudinary://..." or with a space in front).
+// Deleting photos is optional, so a bad setting must only switch THAT off, never Tonic itself.
+// So: check the setting first, and load the package inside try/catch.
+// (The messages never print the value: it contains the secret.)
+let settingProblem = null; // why photo deleting is off, for the log (null = no problem)
+
+const rawUrl = process.env.CLOUDINARY_URL;
+if (rawUrl && !rawUrl.startsWith("cloudinary://")) {
+    settingProblem = "CLOUDINARY_URL looks wrong: it must start with cloudinary:// " +
+        "(nothing in front, no space, no quotes). Photos won't be deleted until it's fixed.";
+    // Remove it for this run only, so the package loads WITHOUT it instead of crashing.
+    // (This changes nothing in .env or on Render.)
+    delete process.env.CLOUDINARY_URL;
+}
+
+let cloudinary = null;
+try {
+    cloudinary = require("cloudinary").v2;
+} catch (err) {
+    settingProblem = `Cloudinary couldn't be loaded (${err.message}). Photos won't be deleted.`;
+}
+
+// Say it once when the server starts, so it shows up in Render's logs right away
+if (settingProblem) console.error(settingProblem);
 
 // Is deleting set up? (CLOUDINARY_URL gives the package a cloud name, key and secret)
 const isSetUp = () => {
+    if (!cloudinary || settingProblem) return false;
     const { cloud_name, api_key, api_secret } = cloudinary.config();
     return Boolean(cloud_name && api_key && api_secret);
 };
@@ -64,7 +92,8 @@ const deletePhotoIfUnused = async (url) => {
     if (!url) return; // no photo: nothing to do
     try {
         if (!isSetUp()) {
-            console.warn("Photo not deleted (CLOUDINARY_URL isn't set):", url);
+            const why = settingProblem ? "CLOUDINARY_URL is wrong, see the message at start-up" : "CLOUDINARY_URL isn't set";
+            console.warn(`Photo not deleted (${why}):`, url);
             return;
         }
         const photoId = photoIdFromUrl(url, cloudinary.config().cloud_name);
