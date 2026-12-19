@@ -12,7 +12,7 @@ require("dotenv").config();
 // PORT: which "door number" the server listens on. Render chooses it and passes it in.
 const PORT = process.env.PORT || 8000;
 // CLIENT_URL: the website address(es) allowed to talk to this server (see CORS below).
-// Several can be given, separated by commas: "https://a.netlify.app,http://localhost:3000"
+// Several can be given, separated by commas: "https://tonic-supercharged.bryancruz420420.workers.dev,http://localhost:3000"
 const CLIENT_URLS = (process.env.CLIENT_URL || "http://localhost:3000")
     .split(",")
     .map((url) => url.trim())
@@ -84,7 +84,7 @@ App.use(safetyHeaders);
 
 // 3. CORS ("Cross-Origin Resource Sharing"):
 // A browser only lets a website read answers from a server at ANOTHER address if that server
-// says "I allow requests from that website". Online, the website (Netlify) and this server
+// says "I allow requests from that website". Online, the website (Cloudflare) and this server
 // (Render) have different addresses, so this list must include the website's address.
 // It's a browser rule: it stops OTHER websites from using a visitor's login on our API.
 // (It doesn't stop scripts or apps; that's what requireAuth and the other checks are for.)

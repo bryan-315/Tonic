@@ -42,11 +42,11 @@ export const setServerReachable = (value) => {
 export const useServerReachable = () => useSyncExternalStore(subscribe, getServerReachable);
 
 // ---------- Where the server is ----------
-// REACT_APP_API_URL: the server's address, e.g. "https://tonic-api.onrender.com".
+// REACT_APP_API_URL: the server's address, e.g. "https://tonic-api-bhll.onrender.com".
 // - On my PC it isn't set, so it's "" and requests stay "/api/...". `yarn start` then forwards
 //   them to localhost:8000 (the "proxy" line in client/package.json).
-// - Online, the website (Netlify) and the server (Render) live at different addresses, and there
-//   is no `yarn start` to forward anything, so Netlify's settings fill this in.
+// - Online, the website (Cloudflare) and the server (Render) live at different addresses, and there
+//   is no `yarn start` to forward anything, so it's set in Cloudflare's build settings ("Build variables").
 // Create React App only lets the website see settings whose name starts with REACT_APP_,
 // and it copies their values INTO the built website. So never put a secret in one:
 // anyone can read the website's code. (A server address isn't a secret.)

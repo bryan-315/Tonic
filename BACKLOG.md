@@ -371,12 +371,12 @@ Done when:
 **Hosting decisions (grilling session, 2026-12-12):**
 
 *Where things live*
-- **Website:** Netlify (free). It only hosts the finished website files and copies them around the world (a CDN), so it loads fast and never sleeps. Chosen over Vercel because its free plan also allows a commercial app one day.
+- **Website:** ~~Netlify~~ **Cloudflare since 2026-12-18** (Netlify's free plan added a badge, see "Found while using Tonic"). Originally Netlify (free). It only hosts the finished website files and copies them around the world (a CDN), so it loads fast and never sleeps. Chosen over Vercel because its free plan also allows a commercial app one day.
 - **Server (API):** Render, free plan. It falls asleep after ~15 min without visits and takes ~30–60 s to wake up. The diary and the saved recipe/ingredient lists still work instantly while it wakes; only logging in and creating/editing foods wait. If that gets annoying: a free "keep-awake" service or a paid plan (no code changes).
 - Website and server are **separate** (not one server doing both), so the website still opens instantly while the free server sleeps or if it crashes.
 - The Render server goes in the **same region as the Atlas database** (they talk the most).
 - **Database:** the same Atlas account, two databases. The current `tonic` database becomes the **testing** one (my PC, test scripts). The online app gets a **new, empty** database. I sign up fresh there; nothing is copied.
-- **Addresses:** the free ones from Netlify and Render for now. Buy a domain (~$10–20/year) closer to the app store; no code changes needed.
+- **Addresses:** the free ones from Cloudflare (was Netlify) and Render for now. Buy a domain (~$10–20/year) closer to the app store; no code changes needed.
 - **Auto-deploy** from `tonic-supercharged1`. A push means "ready to go live" (we only commit working steps, and Claude asks before pushing). If a build fails, the old version stays online.
 
 *Security* (a public website gets bot visits within days; they scan every site, nobody targets Tonic personally)
@@ -430,12 +430,15 @@ Things noticed while using the live app every day, before starting React Native.
   - Decided: three separate forms. Email and password changes ask for the current password. A password change logs out other devices ("login version"). Usernames ignore capitals when checking if taken. No email confirmation yet (no email service), so the success message names the new email clearly.
 - [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
   - Ready for it: every email change goes through `changeEmail.js` (later: save as `pendingEmail`, send a link), users have `emailVerified`, and the password rules live in `helpers/accountRules.js`
-- [ ] Delete my account (needed before React Native: app stores require it)
+- [x] Delete my account (needed before React Native: app stores require it) (2026-12-18)
   - Decided (2026-12-18): red section at the bottom of the Account page. Needs the current password, an "I understand" tick box and typing DELETE (the server checks the password and the word). Deleted right away and for good, no waiting period. Other devices get a special "account deleted" answer and remove the diary they kept. Everything an account owns is listed in one place (`server/helpers/userData.js`), so "Download my data" can reuse it later.
   - Photos are deleted from Cloudinary too, and so are old photos when a food or recipe is deleted or its photo changed. Only Tonic's own photos, and only if no other food or recipe uses the address. If Cloudinary fails, the deletion still happens and the server logs the leftover photo.
   - Setup (owner): `CLOUDINARY_URL` in `server/.env` and in Render's settings. Until then, photos are skipped and the server log says so.
 - [ ] Photos uploaded and then cancelled (the form was never saved) stay on Cloudinary: the server never hears about them. Small; maybe a cleanup of photos nothing uses
-- [ ] Move the website from Netlify to Cloudflare Pages (2026-12-18): Netlify's free plan now shows a "Powered by Netlify" badge that can't be turned off. Cloudflare Pages: free, no badge, unlimited traffic, and widely used (good to learn). The server stays on Render
+- [x] Move the website from Netlify to Cloudflare (2026-12-18): Netlify's free plan now shows a "Powered by Netlify" badge that can't be turned off. Cloudflare: free, no badge, and widely used (good to learn). The server stays on Render
+  - Done as a **Worker with static assets** (Cloudflare's current way), not Pages (now called "legacy"). Settings in `client/wrangler.jsonc`; address `https://tonic-supercharged.bryancruz420420.workers.dev`
+  - Learned on the way: Cloudflare's build machine has Yarn 4, so `client/package.json` pins Yarn 1 (`packageManager`). Netlify's `_redirects` file was removed (Cloudflare refuses its rule as an endless loop); `"single-page-application"` in `wrangler.jsonc` does the same job. A first build only starts from a push (empty commit), not from the dashboard
+  - Netlify **disabled** (not deleted yet). After about a week: delete it, and remove its address from `CLIENT_URL` on Render
 - [ ] Theme system + light and dark mode (web) (2026-12-17)
   - Every hard-coded colour becomes a variable named for its job (`--border-color`, `--error-bg`), not its look (`--grey`)
   - A theme = one list of values for those names. Settings: Light / Dark / Match my phone

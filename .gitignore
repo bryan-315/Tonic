@@ -2,7 +2,7 @@
 server/node_modules/
 client/node_modules/
 
-# The finished website made by `yarn build` (Netlify builds its own copy)
+# The finished website made by `yarn build` (Cloudflare builds its own copy)
 client/build/
 
 # Ignore .env file in the server directory

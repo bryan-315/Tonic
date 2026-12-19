@@ -1,7 +1,7 @@
 // Switches on the service worker (src/service-worker.js) and watches for new versions.
 //
 // How updates work:
-// 1. You push a new version. Netlify publishes it.
+// 1. You push a new version. Cloudflare publishes it.
 // 2. Next time Tonic is opened (or comes back to the screen), the browser checks for a new
 //    service worker, finds one, and downloads the new files in the background.
 // 3. The new version then WAITS: switching files under a page that's already open could break
@@ -14,7 +14,7 @@
  * @param {{ onUpdate: (registration: ServiceWorkerRegistration) => void }} options
  */
 export function register({ onUpdate }) {
-    // Only in the built website (yarn build / Netlify). With `yarn start`, a saved copy of the
+    // Only in the built website (yarn build / Cloudflare). With `yarn start`, a saved copy of the
     // files would hide the changes you're making while coding.
     if (process.env.NODE_ENV !== 'production') return;
     // Very old browsers don't have service workers: Tonic still works, just not offline-first.

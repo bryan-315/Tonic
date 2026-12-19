@@ -33,6 +33,12 @@ cd client && yarn start   # website on http://localhost:3000
 
 The client proxies `/api` and `/user` requests to port 8000.
 
+## Online
+
+- Website: Cloudflare (a Worker with static assets, settings in `client/wrangler.jsonc`): https://tonic-supercharged.bryancruz420420.workers.dev
+- Server: Render. Its settings (`CLIENT_URL`, `MONGO_URI`, `CLOUDINARY_URL`...) are in Render's dashboard, never in code
+- Both publish automatically on every push to `tonic-supercharged1`. No test accounts on the live site
+
 ## Branches
 
 - **`main`**: the owner's hands-on learning branch. The owner writes the code. Claude explains, gives hints and reviews diffs, but does not edit app code on `main` unless asked.

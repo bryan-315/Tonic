@@ -12,7 +12,7 @@
 // offline system (the diary's browser database and the saved lists, see utils/diaryDb.js),
 // and a second copy here could show old or someone else's data.
 //
-// It only runs in the BUILT website (yarn build / Netlify), not with `yarn start`.
+// It only runs in the BUILT website (yarn build / Cloudflare), not with `yarn start`.
 // Create React App finds this file by its name and fills in the list of files (see below).
 
 import { clientsClaim } from 'workbox-core';
