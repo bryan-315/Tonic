@@ -445,6 +445,11 @@ Things noticed while using the live app every day, before starting React Native.
   - The phone's top bar, the browser's own controls and the pop-up messages follow the theme. The splash screen stays dark (fixed when the app is installed)
   - `themes.test.js` checks every theme has all main colours and readable text (contrast 4.5+)
   - Ready but not used yet: colours per macro (protein, carbs, fat). Macro text is plain text today, so colouring it means small changes where macros are shown
+- [ ] Home page greeting and today's Diary card (2026-12-19)
+  - Decided: "Good morning" 5am–11am, "Good evening" 5pm–10pm, "Hello" the rest of the time (`utils/greeting.js`, tested). The Diary card shows today's date and the calories so far ("Fri, Dec 19 · 1240 kcal"), read from the diary on the phone, so it's instant and works offline
+- [ ] Home page circle design (logged in): two halves that complete each other, like a yin-yang or two tomoe commas. Recipes top-left (fades in downward), Foods bottom-right (fades in upward), a closed book in the middle for the Diary showing today's date and calories. Animation every visit (~0.7s), off when the phone asks for "reduce motion"
+  - **Waiting for the owner's drawing in Figma**, exported as an SVG file, so the shape is exact (a mockup was tried from a phone sketch on 2026-12-19)
+  - New colour jobs `--home-recipes` / `--home-foods` in `colors.css`, pointing at the theme's recipe and food colours
 - [ ] Progress tab with graphs (web): body weight, calories and protein over days or weeks. Moved before React Native (2026-12-17): the web app will be used for a while. Keep the math (averages, trends) in plain JavaScript files apart from the drawing, so the phone app can reuse it
 - [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
   - **Postponed (2026-12-18) until the owner says Tonic is ready for other people.** Do it before sharing Tonic with anyone or publishing to the app stores. It's no harder later, even after React Native
