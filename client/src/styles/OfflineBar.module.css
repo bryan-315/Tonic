@@ -8,9 +8,9 @@
     justify-content: space-between;
     gap: 0.75rem;
     padding: 0.5rem 0.75rem;
-    background-color: #3E3A2A;
-    border-bottom: 1px solid #E5C07B;
-    color: #E5C07B;
+    background-color: var(--warning-bar-bg);
+    border-bottom: 1px solid var(--warning);
+    color: var(--warning);
     font-size: 0.9rem;
 }
 
@@ -18,14 +18,14 @@
     flex: 0 0 auto;
     min-height: 40px;
     padding: 0 0.75rem;
-    border: 1px solid #E5C07B;
+    border: 1px solid var(--warning);
     border-radius: 6px;
     background: transparent;
-    color: #E5C07B;
+    color: var(--warning);
     font-family: inherit;
     font-size: 0.85rem;
     cursor: pointer;
 }
 .retryBtn:hover {
-    background-color: rgba(229, 192, 123, 0.15);
+    background-color: var(--warning-faded);
 }

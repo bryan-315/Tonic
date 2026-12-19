@@ -8,12 +8,12 @@
     z-index: 200;
     display: flex;
     flex-direction: column;
-    background-color: var(--bg-color);
+    background-color: var(--page-bg);
 }
 
 .top {
     padding: 0.75rem 1rem;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid var(--line);
 }
 
 .titleRow {
@@ -40,12 +40,12 @@
     border: none;
     border-radius: 6px;
     background: transparent;
-    color: var(--text-color);
+    color: var(--text);
     font-size: 1.2rem;
     cursor: pointer;
 }
 .closeBtn:hover {
-    background-color: #2A2A2A;
+    background-color: var(--hover-bg);
 }
 
 /* 16px font stops iPhones from zooming in when you tap the box */
@@ -53,15 +53,15 @@
     width: 100%;
     min-height: 44px;
     padding: 0.5rem 0.75rem;
-    border: 1px solid #444;
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background-color: #2A2A2A;
-    color: var(--text-color);
+    background-color: var(--input-bg);
+    color: var(--text);
     font-size: 16px;
     box-sizing: border-box;
 }
 .search:focus {
-    outline: 2px solid var(--third-color);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 1px;
 }
 
@@ -90,21 +90,21 @@
     width: 100%;
     min-height: 56px;
     padding: 0.5rem 0.75rem;
-    border: 1px solid #3a3a3a;
+    border: 1px solid var(--card-border);
     border-radius: 8px;
-    background-color: #1C1C1C;
-    color: var(--text-color);
+    background-color: var(--card-bg);
+    color: var(--text);
     text-align: left;
     font-size: 1rem;
     cursor: pointer;
 }
 .row:hover {
-    border-color: #555;
+    border-color: var(--border-strong);
 }
 
 .rowSelected {
-    border-color: var(--third-color);
-    background-color: rgba(122, 162, 247, 0.12);
+    border-color: var(--highlight);
+    background-color: var(--highlight-faded);
 }
 
 /* The round ✓ circle */
@@ -114,14 +114,14 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid #555;
+    border: 2px solid var(--border-strong);
     border-radius: 50%;
     font-size: 0.9rem;
-    color: var(--bg-color);
+    color: var(--on-highlight);
 }
 .rowSelected .check {
-    border-color: var(--third-color);
-    background-color: var(--third-color);
+    border-color: var(--highlight);
+    background-color: var(--highlight);
 }
 
 .rowText {
@@ -146,7 +146,7 @@
     display: inline-block;
     margin-left: 0.5rem;
     padding: 0.05rem 0.4rem;
-    border: 1px solid #555;
+    border: 1px solid var(--border-strong);
     border-radius: 999px;
     font-size: 0.7rem;
     font-weight: normal;
@@ -157,7 +157,7 @@
 /* ★ before a favourite's name (favourites are listed first) */
 .favMark {
     margin-right: 0.35rem;
-    color: var(--star-color);
+    color: var(--star);
 }
 
 .message {
@@ -187,21 +187,21 @@
     width: 100%;
     min-height: 48px;
     margin-bottom: 0.5rem;
-    border: 1px dashed var(--third-color);
+    border: 1px dashed var(--highlight);
     border-radius: 6px;
     background: transparent;
-    color: var(--third-color);
+    color: var(--highlight);
     font-size: 1rem;
     cursor: pointer;
 }
 .newBtn:hover {
-    background-color: #2A2A2A;
+    background-color: var(--hover-bg);
 }
 
 /* The Add button sits at the bottom, where a thumb reaches easily */
 .bottom {
     padding: 0.75rem 1rem;
-    border-top: 1px solid #333;
+    border-top: 1px solid var(--line);
 }
 
 .addBtn {
@@ -209,18 +209,18 @@
     min-height: 48px;
     border: none;
     border-radius: 6px;
-    background-color: var(--second-color);
-    color: #fff;
+    background-color: var(--button-main-bg);
+    color: var(--button-main-text);
     font-size: 1rem;
     cursor: pointer;
 }
 .addBtn:hover:not(:disabled) {
-    background-color: var(--third-color);
-    color: var(--bg-color);
+    background-color: var(--button-main-hover-bg);
+    color: var(--button-main-hover-text);
 }
 .addBtn:disabled {
-    background-color: #333;
-    color: rgba(205, 236, 245, 0.6);
+    background-color: var(--button-disabled-bg);
+    color: var(--text-faded);
     cursor: default;
 }
 

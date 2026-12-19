@@ -1,5 +1,6 @@
 import { useSettings } from '../contexts/SettingsContext';
 import { WEIGHT_UNITS } from '../utils/weight';
+import { THEMES } from '../themes';
 
 import pageStyles from '../styles/Ingredients.module.css'; // page width, heading
 import formStyles from '../styles/IngredientForm.module.css'; // boxes, hints
@@ -12,7 +13,15 @@ const MACRO_SWITCHES = [
     ['showFat', 'Fat'],
 ];
 
-// Settings: how the diary looks. Changes apply right away; there's no Save button.
+// The theme buttons, built from themes.js: a theme added there shows up here by itself.
+// Each gets a few colour dots as a preview.
+const THEME_CHOICES = Object.entries(THEMES).map(([key, theme]) => ({
+    key,
+    name: theme.name,
+    dots: [theme.colors.background, theme.colors.accent, theme.colors.diary],
+}));
+
+// Settings: how the app and the diary look. Changes apply right away; there's no Save button.
 // They're saved on this device only (see SettingsContext.js).
 const Settings = () => {
     const { settings, updateSettings } = useSettings();
@@ -21,6 +30,32 @@ const Settings = () => {
         <div className={pageStyles.page}>
             <h2 className={pageStyles.heading}>Settings</h2>
             <p className={formStyles.hint}>Saved on this device. Changes apply right away.</p>
+
+            <fieldset className={formStyles.group}>
+                <legend className={formStyles.legend}>Theme</legend>
+                {/* One big button per theme; the chosen one is highlighted.
+                    aria-pressed tells screen readers which one is on. */}
+                <div className={styles.themeList}>
+                    {THEME_CHOICES.map((choice) => (
+                        <button
+                            key={choice.key}
+                            type="button"
+                            className={`${styles.themeChoice} ${settings.theme === choice.key ? styles.themeChoiceOn : ''}`}
+                            onClick={() => updateSettings({ theme: choice.key })}
+                            aria-pressed={settings.theme === choice.key}
+                        >
+                            {/* Colour preview dots. These are the theme's own colours, so they
+                                come from themes.js rather than colors.css. */}
+                            <span className={styles.dots} aria-hidden="true">
+                                {choice.dots.map((color, i) => (
+                                    <span key={i} className={styles.dot} style={{ backgroundColor: color }} />
+                                ))}
+                            </span>
+                            {choice.name}
+                        </button>
+                    ))}
+                </div>
+            </fieldset>
 
             <fieldset className={formStyles.group}>
                 <legend className={formStyles.legend}>Diary counter</legend>

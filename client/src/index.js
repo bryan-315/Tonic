@@ -2,6 +2,7 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import toast from "react-hot-toast";
+import "./styles/colors.css"; // every colour job; loaded first so all styles can use them
 import "./styles/global.css";
 import { register, applyUpdate } from "./serviceWorkerRegistration";
 
@@ -10,6 +11,12 @@ import { AuthProvider } from './contexts/AuthContext';
 import { SidebarProvider } from './contexts/SidebarContext';
 import { SettingsProvider } from './contexts/SettingsContext';
 import { DiarySyncProvider } from './contexts/DiarySyncContext';
+import { getSavedSettings } from './contexts/SettingsContext';
+import { applyTheme } from './utils/applyTheme';
+
+// Put the saved colour theme on the page BEFORE the app draws for the first time,
+// so a light-theme user doesn't see a flash of dark first.
+applyTheme(getSavedSettings().theme);
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

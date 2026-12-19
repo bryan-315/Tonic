@@ -19,7 +19,7 @@
 .skipped {
     margin: 0.5rem 0 0;
     font-size: 0.85rem;
-    color: #E5C07B;
+    color: var(--warning);
 }
 
 /* --- Portions --- */

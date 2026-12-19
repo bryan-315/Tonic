@@ -32,29 +32,29 @@
     width: 100%;
     min-height: 44px; /* comfortable finger-sized tap target */
     padding: 0.5rem 0.75rem;
-    border: 1px solid #444;
+    border: 1px solid var(--border);
     border-radius: 6px;
-    background-color: #2A2A2A;
-    color: var(--text-color);
+    background-color: var(--input-bg);
+    color: var(--text);
     font-size: 16px;
     box-sizing: border-box;
 }
 .input::placeholder {
-    color: rgba(205, 236, 245, 0.4);
+    color: var(--placeholder);
 }
 .input:focus {
-    outline: 2px solid var(--third-color);
+    outline: 2px solid var(--focus-ring);
     outline-offset: 1px;
-    background-color: #333;
+    background-color: var(--input-focus-bg);
 }
 
 /* Boxes around "Serving" and "Per serving" */
 .group {
-    border: 1px solid #444;
+    border: 1px solid var(--border);
     border-radius: 8px;
     padding: 0.75rem 1rem 0.5rem;
     margin: 0 0 1.25rem;
-    background-color: #1C1C1C;
+    background-color: var(--card-bg);
 }
 
 .legend {
@@ -99,27 +99,27 @@
     border: none;
     border-radius: 6px;
     background: transparent;
-    color: #E06C75;
+    color: var(--error);
     font-size: 1.1rem;
     cursor: pointer;
 }
 .removeBtn:hover {
-    background-color: #2A2A2A;
+    background-color: var(--hover-bg);
 }
 
 .addBtn {
     min-height: 44px;
     margin: 0.25rem 0 0.75rem;
     padding: 0 1rem;
-    border: 1px dashed var(--third-color);
+    border: 1px dashed var(--highlight);
     border-radius: 6px;
     background: transparent;
-    color: var(--third-color);
+    color: var(--highlight);
     font-size: 0.95rem;
     cursor: pointer;
 }
 .addBtn:hover {
-    background-color: #2A2A2A;
+    background-color: var(--hover-bg);
 }
 
 /* Calories / protein / carbs / fat: 2 columns even on phones, the numbers are short */
@@ -141,8 +141,8 @@
     margin: 0 0 1rem;
     padding: 0.75rem;
     border-radius: 6px;
-    background-color: rgba(224, 108, 117, 0.15);
-    color: #F2A7AE;
+    background-color: var(--error-faded);
+    color: var(--error-box-text);
 }
 
 /* Save + Cancel: full width and stacked on phones (easy to hit with a thumb) */
@@ -162,12 +162,12 @@
 
 .submitBtn {
     border: none;
-    background-color: var(--second-color);
-    color: #fff;
+    background-color: var(--button-main-bg);
+    color: var(--button-main-text);
 }
 .submitBtn:hover {
-    background-color: var(--third-color);
-    color: var(--bg-color);
+    background-color: var(--button-main-hover-bg);
+    color: var(--button-main-hover-text);
 }
 .submitBtn:disabled {
     opacity: 0.6;
@@ -175,9 +175,9 @@
 }
 
 .cancelBtn {
-    border: 1px solid #444;
+    border: 1px solid var(--border);
     background: transparent;
-    color: var(--text-color);
+    color: var(--text);
 }
 
 /* Wider screens: put the buttons side by side */

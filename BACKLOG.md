@@ -428,8 +428,6 @@ Things noticed while using the live app every day, before starting React Native.
   - Decided: the recipe is the usual version (a starting point); the diary keeps what was actually eaten. Few known options (2 buns): put both in the recipe, set the unused one to 0. Anything else: swap lines when logging (✕ / + Add food). A regular variant becomes its own recipe. No "choose one of" option groups (too complex).
 - [x] Account page: see my details (username, email, joined), change username, email and password. Found while switching between my live and testing accounts (2026-12-17)
   - Decided: three separate forms. Email and password changes ask for the current password. A password change logs out other devices ("login version"). Usernames ignore capitals when checking if taken. No email confirmation yet (no email service), so the success message names the new email clearly.
-- [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
-  - Ready for it: every email change goes through `changeEmail.js` (later: save as `pendingEmail`, send a link), users have `emailVerified`, and the password rules live in `helpers/accountRules.js`
 - [x] Delete my account (needed before React Native: app stores require it) (2026-12-18)
   - Decided (2026-12-18): red section at the bottom of the Account page. Needs the current password, an "I understand" tick box and typing DELETE (the server checks the password and the word). Deleted right away and for good, no waiting period. Other devices get a special "account deleted" answer and remove the diary they kept. Everything an account owns is listed in one place (`server/helpers/userData.js`), so "Download my data" can reuse it later.
   - Photos are deleted from Cloudinary too, and so are old photos when a food or recipe is deleted or its photo changed. Only Tonic's own photos, and only if no other food or recipe uses the address. If Cloudinary fails, the deletion still happens and the server logs the leftover photo.
@@ -439,12 +437,20 @@ Things noticed while using the live app every day, before starting React Native.
   - Done as a **Worker with static assets** (Cloudflare's current way), not Pages (now called "legacy"). Settings in `client/wrangler.jsonc`; address `https://tonic-supercharged.bryancruz420420.workers.dev`
   - Learned on the way: Cloudflare's build machine has Yarn 4, so `client/package.json` pins Yarn 1 (`packageManager`). Netlify's `_redirects` file was removed (Cloudflare refuses its rule as an endless loop); `"single-page-application"` in `wrangler.jsonc` does the same job. A first build only starts from a push (empty commit), not from the dashboard
   - Netlify **disabled** (not deleted yet). After about a week: delete it, and remove its address from `CLIENT_URL` on Render
-- [ ] Theme system + light and dark mode (web) (2026-12-17)
-  - Every hard-coded colour becomes a variable named for its job (`--border-color`, `--error-bg`), not its look (`--grey`)
-  - A theme = one list of values for those names. Settings: Light / Dark / Match my phone
-  - Web gets light and dark only. More themes come in the React Native app
-  - Seeds for React Native: keep the theme lists in a plain JavaScript file (`themes.js`) that the website copies into its CSS variables, so the phone app can read the same file
+- [x] Theme system + light and dark mode (web) (2026-12-17, done 2026-12-19)
+  - Decided (2026-12-19, after looking at how Monkeytype and Discord do it): **two layers**
+    - `client/src/themes.js`: a theme is **9 main colours** (background, surface, text, subtext, accent, diary, error, warning, success) plus optional extras (food, recipe, protein, carbs, fat) that copy another colour when left out. Plain JavaScript, so the phone app can read the same file
+    - `client/src/styles/colors.css`: the one list of colour **jobs** (`--card-bg`, `--button-main-bg`...), worked out from the theme colours (greys = a bit of text colour mixed into the background). Style files only use job names, never colour codes
+  - Two themes for now: **Tonic Dark** (default; light blue accent instead of the gloomy teal) and **Tonic Light** (off-white, teal accent, deeper gold). Settings: Tonic Dark / Tonic Light, saved on this device ("Match my phone" was built, then dropped: the owner doesn't need it). New colour themes (Monkeytype-style colour combinations) go in `themes.js` and appear on both the website and the phone app
+  - The phone's top bar, the browser's own controls and the pop-up messages follow the theme. The splash screen stays dark (fixed when the app is installed)
+  - `themes.test.js` checks every theme has all main colours and readable text (contrast 4.5+)
+  - Ready but not used yet: colours per macro (protein, carbs, fat). Macro text is plain text today, so colouring it means small changes where macros are shown
 - [ ] Progress tab with graphs (web): body weight, calories and protein over days or weeks. Moved before React Native (2026-12-17): the web app will be used for a while. Keep the math (averages, trends) in plain JavaScript files apart from the drawing, so the phone app can reuse it
+- [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
+  - **Postponed (2026-12-18) until the owner says Tonic is ready for other people.** Do it before sharing Tonic with anyone or publishing to the app stores. It's no harder later, even after React Native
+  - Plan so far: Resend (free: 100 emails a day). Its testing mode needs no domain but only sends to the Resend account's own email. Buy the domain at the same time, verify it in Resend, change the "from" address; no code changes
+  - Before starting: change the owner's account email from the fake one to a real one; mark existing accounts as confirmed
+  - Ready for it: every email change goes through `changeEmail.js` (later: save as `pendingEmail`, send a link), users have `emailVerified`, and the password rules live in `helpers/accountRules.js`
 
 ---
 
@@ -475,4 +481,4 @@ Things noticed while using the live app every day, before starting React Native.
 - Free food databases (USDA, Open Food Facts), barcode scanning
 - Profile page
 - "Download my data": a file with my foods, recipes and diary. Reuses the list in `server/helpers/userData.js` (the same one "Delete my account" uses)
-- **More themes** (React Native app only): a collection of our own colour themes in Settings, with a button to cycle through them. Built on the theme system from the web app (same `themes.js`).
+- **More themes**: a collection of our own colour themes (like Monkeytype's), on both the website and the phone app. Each is 9 colours in `themes.js`; Settings lists them by itself. Effects beyond colours (gradients, animations, app icon) would be phone-app ideas for later.

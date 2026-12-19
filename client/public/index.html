@@ -12,12 +12,14 @@
          and that it opens full screen. JSON can't hold comments, so the notes are here:
          - "standalone": opens like an app, without the browser's address bar
          - background_color: the splash screen shown while the app starts (page background)
-         - theme_color: the phone's top bar (same dark grey as the navbar)
+         - theme_color: the phone's top bar (Tonic Dark's top bar colour). Once the app starts,
+           utils/applyTheme.js changes the theme-color tag below to match the chosen theme.
+           The splash screen and this starting colour stay dark: they are fixed at install
          - the "maskable" icon has the T smaller, so Android can cut it into a circle or
            rounded square without cutting off the letter
          The icons are placeholders (white "T" on Tonic's teal); replace the files to change them. -->
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json">
-    <meta name="theme-color" content="#1A1A1A">
+    <meta name="theme-color" content="#1C1C1C">
     <meta name="description" content="Your foods, recipes and diary, with macros.">
     <link rel="icon" type="image/png" sizes="48x48" href="%PUBLIC_URL%/icons/favicon-48.png">
     <!-- iPhones don't read the manifest's icons; they use this one for "Add to Home Screen" -->

@@ -95,7 +95,7 @@ const ImageUploader = ({ imageUrl, onUpload }) => {
         <legend>Image (optional)</legend>
         <div
             {...getRootProps()}
-            style={{ border: '2px dashed #aaa', padding: '1rem', textAlign: 'center' }}
+            style={{ border: '2px dashed var(--upload-border)', padding: '1rem', textAlign: 'center' }}
         >
             <input {...getInputProps()} />
             {isDragActive

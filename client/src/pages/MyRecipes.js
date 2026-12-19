@@ -111,7 +111,7 @@ const MyRecipes = () => {
                                         <img src={recipe.imageUrl} alt="" className={pageStyles.thumb} />
                                     )}
                                     <div className={pageStyles.cardText}>
-                                        <p className={pageStyles.name}>{recipe.name}</p>
+                                        <p className={`${pageStyles.name} ${pageStyles.recipeName}`}>{recipe.name}</p>
                                         <p className={pageStyles.macros}>{cardMacros(recipe, ingredientsById)}</p>
                                         <p className={pageStyles.serving}>
                                             {recipe.lines.length} ingredient{recipe.lines.length === 1 ? '' : 's'}

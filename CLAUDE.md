@@ -87,6 +87,7 @@ The client proxies `/api` and `/user` requests to port 8000.
 - Log in and out with `login(user, token)` / `logout()` from `useAuth()`, not `setUser`.
 
 **Client**
+- Colours: never write a colour code (`#2A2A2A`, `rgba(...)`) in a style file. Use a job name from `client/src/styles/colors.css` (`var(--card-bg)`); add a new job there if nothing fits. Themes (the few base colours) live in `client/src/themes.js`.
 - Phone first: style for a narrow phone screen first, then add `@media (min-width: ...)` rules for bigger screens. Buttons and inputs must be easy to tap.
 - Every list page handles four states: loading, error, empty (friendly message), and results.
 - Guard against a logged-out `user` (`null`) before using `user._id`.

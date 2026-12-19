@@ -48,7 +48,18 @@ const App = () => {
             <Sidebar />
             <Toaster 
             position='top-center'
-            toastOptions={{ duration: 4000 }}
+            toastOptions={{
+                duration: 4000,
+                // Theme colours (from colors.css), so pop-ups match Light and Dark
+                style: {
+                    background: 'var(--toast-bg)',
+                    color: 'var(--text)',
+                    border: '1px solid var(--toast-border)',
+                },
+                // The little ✓ / ✕ circle: coloured fill, with the tick in the pop-up's colour
+                success: { iconTheme: { primary: 'var(--success)', secondary: 'var(--toast-bg)' } },
+                error: { iconTheme: { primary: 'var(--error)', secondary: 'var(--toast-bg)' } },
+            }}
             />
             <div className={layout.container}>
                 {/* "Offline: showing saved data." (only shows while the server can't be reached) */}

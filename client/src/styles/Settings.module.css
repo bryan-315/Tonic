@@ -11,7 +11,7 @@
 .checkbox {
     width: 1.35rem;
     height: 1.35rem;
-    accent-color: var(--diary-color); /* colors the tick box itself */
+    accent-color: var(--diary); /* colors the tick box itself */
     cursor: pointer;
 }
 
@@ -19,7 +19,7 @@
 .segmented {
     display: flex;
     margin-bottom: 0.75rem;
-    border: 1px solid #444;
+    border: 1px solid var(--border);
     border-radius: 8px;
     overflow: hidden; /* keeps the inner buttons inside the rounded corners */
 }
@@ -29,15 +29,63 @@
     min-height: 48px;
     border: none;
     background: transparent;
-    color: var(--text-color);
+    color: var(--text);
     font-size: 1rem;
     cursor: pointer;
 }
 .segment + .segment {
-    border-left: 1px solid #444;
+    border-left: 1px solid var(--border);
 }
 .segmentOn {
-    background-color: var(--diary-color);
-    color: #1C1C1C;
+    background-color: var(--diary);
+    color: var(--on-diary);
     font-weight: bold;
 }
+
+/* Theme: one big button per theme, stacked */
+.themeList {
+    display: grid;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.themeChoice {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    min-height: 56px;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font-size: 1rem;
+    text-align: left;
+    cursor: pointer;
+}
+.themeChoice:hover {
+    background-color: var(--hover-bg);
+}
+.themeChoiceOn,
+.themeChoiceOn:hover {
+    border: 2px solid var(--highlight);
+    background-color: var(--highlight-faded);
+    font-weight: bold;
+}
+
+/* The colour preview: small round dots, slightly overlapping */
+.dots {
+    display: flex;
+    flex-shrink: 0;
+}
+.dot {
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    border: 1px solid var(--border-strong); /* so a dot the same colour as the page still shows */
+}
+.dot + .dot {
+    margin-left: -0.35rem;
+}
+

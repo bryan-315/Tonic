@@ -33,14 +33,14 @@
 .dangerForm {
     margin-top: 2.5rem;
     padding-top: 1.5rem;
-    border-top: 1px solid #333;
+    border-top: 1px solid var(--line);
 }
 /* Red frame and title: this one is different from the others */
 .dangerGroup {
-    border-color: #E06C75;
+    border-color: var(--error);
 }
 .dangerLegend {
-    color: #E06C75;
+    color: var(--error);
 }
 
 /* "I understand..." row: the whole row is tappable */
@@ -56,7 +56,7 @@
     flex-shrink: 0; /* stays a square when the text wraps on a narrow phone */
     width: 1.35rem;
     height: 1.35rem;
-    accent-color: #E06C75; /* colors the tick box itself */
+    accent-color: var(--error); /* colors the tick box itself */
     cursor: pointer;
 }
 
@@ -67,13 +67,13 @@
     margin-bottom: 0.5rem;
     border: none;
     border-radius: 6px;
-    background-color: #C0505A;
-    color: #fff;
+    background-color: var(--button-danger-bg);
+    color: var(--button-danger-text);
     font-size: 1rem;
     cursor: pointer;
 }
 .deleteBtn:hover:not(:disabled) {
-    background-color: #E06C75;
+    background-color: var(--button-danger-hover-bg);
 }
 .deleteBtn:disabled {
     opacity: 0.45;

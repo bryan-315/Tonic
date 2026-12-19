@@ -10,7 +10,7 @@
    Two rows because one row is too cramped on a phone. */
 .line {
     padding: 0.5rem 0;
-    border-bottom: 1px solid #333;
+    border-bottom: 1px solid var(--line);
 }
 .line:last-child {
     border-bottom: none;
@@ -21,7 +21,7 @@
    A coloured bar on the left, and the padding moves the content off the bar. */
 .changed {
     padding-left: 0.6rem;
-    border-left: 3px solid var(--third-color);
+    border-left: 3px solid var(--highlight);
 }
 
 .lineTop {

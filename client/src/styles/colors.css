@@ -1,0 +1,111 @@
+/*
+  colors.css: the ONE list of every colour job in Tonic.
+
+  Two layers:
+  1. The theme (themes.js): a few colours, put on the page as
+     --theme-background, --theme-text, --theme-accent... by utils/applyTheme.js.
+  2. The jobs (this file): what each part of the app uses, worked out from
+     those few colours. Written once; every theme reuses it.
+
+  How to use it:
+  - Style files never write a colour code (#2A2A2A, rgba(...)). They use a
+    job name from this list instead, e.g.  background-color: var(--card-bg);
+  - To recolour something everywhere (all cards, all main buttons...),
+    change its line here.
+  - To give one thing its own colour, add a new name here (in the right
+    group, with a comment saying where it's used) and use it in that file.
+
+  Each name is the colour's JOB (what it's for), not its look. That way
+  "--card-bg" can be dark grey in the dark theme and white in the light one.
+
+  color-mix(in srgb, A 20%, B) = 20% of colour A blended into B.
+  Mixing in a bit of the TEXT colour works in both themes: on a dark page
+  it lightens, on a light page it darkens. That's how the greys are made.
+*/
+
+:root {
+    /* ── Page ───────────────────────────────────────────────────────── */
+    /* The fallback (#242425) only shows for a split second before the app
+       starts and puts the theme on. It's the one colour code allowed here. */
+    --page-bg:        var(--theme-background, #242425);  /* the page itself, full-screen pickers, dialog boxes */
+    --bar-bg:         var(--theme-surface);     /* top bar, footer, the login/signup box */
+    --line:           color-mix(in srgb, var(--theme-text) 12%, var(--theme-background));  /* thin dividing lines */
+    --backdrop:       rgba(0, 0, 0, 0.6);  /* darkens the page behind a dialog (black in every theme) */
+    --shadow:         rgba(0, 0, 0, 0.3);  /* footer shadow (black in every theme) */
+
+    /* ── Text ───────────────────────────────────────────────────────── */
+    --text:           var(--theme-text);     /* normal text everywhere */
+    --text-faded:     var(--theme-subtext);  /* hints, text on disabled buttons */
+    --placeholder:    color-mix(in srgb, var(--theme-subtext) 80%, transparent);  /* example text inside empty boxes */
+    --link:           var(--theme-accent);   /* plain links (<a>) */
+
+    /* ── Brand ──────────────────────────────────────────────────────── */
+    --brand:          var(--theme-accent);   /* the "tonic" title, Undo button */
+
+    /* ── Highlight (shows what's chosen, focused or clickable) ──────── */
+    --highlight:        var(--theme-accent);  /* dashed "+ Add" buttons, chosen rows, calories, recipe parts you changed */
+    --highlight-faded:  color-mix(in srgb, var(--highlight) 12%, transparent);  /* chosen row background */
+    --on-highlight:     var(--theme-background);  /* text or tick drawn ON an accent-coloured fill */
+    --focus-ring:       var(--highlight);     /* outline around the box you're typing in */
+
+    /* ── Names ──────────────────────────────────────────────────────── */
+    --food-name:      var(--theme-food);    /* food names in My Foods */
+    --recipe-name:    var(--theme-recipe);  /* recipe names in My Recipes */
+
+    /* ── Macros (ready, not used yet: macro text is plain text for now) ─ */
+    --protein:        var(--theme-protein);
+    --carbs:          var(--theme-carbs);
+    --fat:            var(--theme-fat);
+
+    /* ── Cards and boxes ────────────────────────────────────────────── */
+    --card-bg:        var(--theme-surface);  /* cards, list rows, form groups, diary day box, totals box */
+    --card-border:    color-mix(in srgb, var(--theme-text) 16%, var(--theme-surface));
+    --border:         color-mix(in srgb, var(--theme-text) 22%, var(--theme-background));  /* inputs, outlined buttons, tabs */
+    --border-strong:  color-mix(in srgb, var(--theme-text) 30%, var(--theme-background));  /* row border on hover, tags, empty tick boxes */
+    --hover-bg:       color-mix(in srgb, var(--theme-text) 6%, var(--theme-background));   /* plain buttons when hovered or focused */
+
+    /* ── Inputs (text boxes, dropdowns, search) ─────────────────────── */
+    --input-bg:       color-mix(in srgb, var(--theme-text) 6%, var(--theme-background));
+    --input-focus-bg: color-mix(in srgb, var(--theme-text) 10%, var(--theme-background));  /* while you're typing in it */
+    --upload-border:  var(--theme-subtext);  /* dashed border of the photo drop zone */
+
+    /* ── Buttons ────────────────────────────────────────────────────── */
+    /* Main buttons: Save, Create, Add, + New, Log in, Logout */
+    --button-main-bg:          var(--theme-accent);
+    --button-main-text:        var(--on-highlight);
+    --button-main-hover-bg:    color-mix(in srgb, var(--theme-accent) 80%, var(--theme-text));
+    --button-main-hover-text:  var(--on-highlight);
+    --button-disabled-bg:      color-mix(in srgb, var(--theme-text) 10%, var(--theme-background));
+    /* Danger buttons: "Delete my account forever" */
+    --button-danger-bg:        var(--theme-error);
+    --button-danger-text:      var(--theme-background);
+    --button-danger-hover-bg:  color-mix(in srgb, var(--theme-error) 80%, var(--theme-text));
+    /* Loading spinner */
+    --spinner:                 var(--theme-accent);
+
+    /* ── Side menu ──────────────────────────────────────────────────── */
+    --sidebar-bg:         color-mix(in srgb, var(--theme-accent) 18%, var(--theme-background));
+    --sidebar-active-bg:  color-mix(in srgb, var(--theme-text) 15%, transparent);  /* the page you're on */
+
+    /* ── Messages ───────────────────────────────────────────────────── */
+    --error:            var(--theme-error);  /* error text, delete buttons, red outlines */
+    --error-faded:      color-mix(in srgb, var(--error) 15%, transparent);  /* error box background, delete hover */
+    --error-box-text:   color-mix(in srgb, var(--theme-error) 60%, var(--theme-text));  /* text inside an error box */
+    --warning:          var(--theme-warning);  /* warnings, offline bar text */
+    --warning-faded:    color-mix(in srgb, var(--warning) 15%, transparent);  /* offline "Retry" hover */
+    --warning-bar-bg:   color-mix(in srgb, var(--theme-warning) 15%, var(--theme-background));  /* offline bar */
+    --success:          var(--theme-success);  /* "Saved" */
+
+    /* ── Diary (gold, so the diary looks different from the recipe book) */
+    --diary:             var(--theme-diary);
+    --diary-faded:       color-mix(in srgb, var(--diary) 8%, transparent);   /* soft gold backgrounds */
+    --diary-faded-more:  color-mix(in srgb, var(--diary) 20%, transparent);  /* same, when hovered or chosen */
+    --on-diary:          var(--theme-background);  /* text on a solid gold background (chosen tab, filled day) */
+
+    /* ── Favourites ─────────────────────────────────────────────────── */
+    --star:           var(--theme-warning);  /* favourite star ★ */
+
+    /* ── Pop-up messages (toasts) ───────────────────────────────────── */
+    --toast-bg:       var(--theme-surface);
+    --toast-border:   var(--card-border);
+}

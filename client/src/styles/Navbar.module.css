@@ -8,19 +8,19 @@
     gap: 0.75rem;
     min-height: 56px;
     padding: 0.5rem 0.75rem;
-    background-color: #1A1A1A; /* darker shade of the page background */
+    background-color: var(--bar-bg); /* darker shade of the page background */
 }
 
 .logo {
     font-size: 1.4rem;
-    color: var(--text-color);
+    color: var(--text);
 }
 
 /* Applies to the <h1> inside this bar only (the logo text) */
 .navbar h1 {
     margin: 0;
     letter-spacing: 0.2em;
-    color: var(--accent-color);
+    color: var(--brand);
     text-decoration: underline;
 }
 
@@ -38,14 +38,15 @@
     padding: 0 0.9rem;
     border: none;
     border-radius: 6px;
-    background-color: var(--accent-color);
-    color: var(--text-color);
+    background-color: var(--button-main-bg);
+    color: var(--button-main-text);
     font-size: 0.9rem;
     cursor: pointer;
     transition: background 0.2s;
 }
 .button:hover {
-    background-color: #3C7A85; /* slightly lighter */
+    background-color: var(--button-main-hover-bg);
+    color: var(--button-main-hover-text);
 }
 
 /* Wider screens: more room around everything */

@@ -4,14 +4,14 @@
     flex-direction: column;
     align-items: center;
     padding: 3rem 1rem;       /* space above and below form */
-    background-color: var(--bg-color); /* match page background */
+    background-color: var(--page-bg); /* match page background */
 }
 
 /* Form container */
 .authForm {
     width: 100%;
     max-width: 400px;
-    background-color: #1A1A1A; /* solid background */
+    background-color: var(--bar-bg); /* solid background */
     padding: 2rem;
     border-radius: 8px;
     box-sizing: border-box;
@@ -23,7 +23,7 @@
     font-size: 2rem;
     font-weight: bold;
     margin-bottom: 1.5rem;
-    color: var(--text-color);
+    color: var(--text);
 }
 
 /* Row wrapper for label + input */
@@ -38,7 +38,7 @@
     width: 30%;                 /* label takes 30% of row */
     text-align: right;
     margin-right: 0.5rem;
-    color: var(--text-color);
+    color: var(--text);
     font-size: 1rem;
 }
 
@@ -46,23 +46,23 @@
 .input {
     flex: 1;                    /* fill remaining width */
     padding: 0.5rem;
-    border: 1px solid #444;
+    border: 1px solid var(--border);
     border-radius: 4px;
-    background-color: #2A2A2A;
-    color: var(--text-color);
+    background-color: var(--input-bg);
+    color: var(--text);
     font-size: 1rem;
     box-sizing: border-box;
 }
 
 /* Placeholder lighter */
 .input::placeholder {
-    color: rgba(204, 194, 177, 0.6);
+    color: var(--placeholder);
 }
 
 /* Focus: background color shift */
 .input:focus {
     outline: none;
-    background-color: #3A3A3A;
+    background-color: var(--input-focus-bg);
 }
 
 /* Submit/Login button */
@@ -70,8 +70,8 @@
     display: block;
     margin: 1rem auto 0;
     padding: 0.75rem 1.5rem;
-    background-color: var(--accent-color);
-    color: var(--bg-color);
+    background-color: var(--button-main-bg);
+    color: var(--button-main-text);
     border: none;
     border-radius: 4px;
     font-size: 1rem;
@@ -81,7 +81,8 @@
 
 /* Hover: color change only */
 .submitBtn:hover {
-    background-color: var(--third-color);
+    background-color: var(--button-main-hover-bg);
+    color: var(--button-main-hover-text);
 }
 
 /* Disabled state */
@@ -93,7 +94,7 @@
 /* Error message below form */
 .errorMsg {
     margin-top: 1rem;
-    color: #E06C75;
+    color: var(--error);
     font-size: 0.9rem;
     text-align: center;
 }
@@ -102,11 +103,11 @@
 .altLink {
     text-align: center;
     margin-top: 1rem;
-    color: var(--accent-color);
+    color: var(--text-faded);
     font-size: 0.9rem;
 }
 .altLink a {
-    color: var(--accent-color);
+    color: var(--link);
     text-decoration: none;
 }
 .altLink a:hover {

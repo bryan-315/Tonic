@@ -1,5 +1,5 @@
 /* The diary day page and its parts. Phone first.
-   The diary uses its own color (--diary-color, gold) so it looks different
+   The diary uses its own color (--diary in colors.css, gold) so it looks different
    from the recipe book (blue). */
 
 .page {
@@ -26,13 +26,13 @@
     flex: 0 0 48px;
     height: 48px;
     border-radius: 50%;
-    color: var(--diary-color);
+    color: var(--diary);
     font-size: 2rem;
     line-height: 1;
 }
 .arrow:hover,
 .arrow:focus-visible {
-    background-color: #2A2A2A;
+    background-color: var(--hover-bg);
 }
 
 /* The day title is a button (it opens the calendar), so remove the button look */
@@ -44,14 +44,14 @@
     border: none;
     border-radius: 8px;
     background: transparent;
-    color: var(--text-color);
+    color: var(--text);
     font-family: inherit;
     text-align: center;
     cursor: pointer;
 }
 .dayTitleBox:hover,
 .dayTitleBox:focus-visible {
-    background-color: #2A2A2A;
+    background-color: var(--hover-bg);
 }
 
 .dayTitle {
@@ -71,7 +71,7 @@
     font-size: 0.9rem;
 }
 .backToToday a {
-    color: var(--diary-color);
+    color: var(--diary);
     text-decoration: underline;
 }
 
@@ -80,9 +80,9 @@
 .counter {
     margin: 1rem 0;
     padding: 0.85rem 1rem;
-    border: 1px solid var(--diary-color);
+    border: 1px solid var(--diary);
     border-radius: 10px;
-    background-color: color-mix(in srgb, var(--diary-color) 8%, transparent);
+    background-color: var(--diary-faded);
     text-align: center;
 }
 
@@ -90,7 +90,7 @@
     margin: 0;
     font-size: 1.8rem;
     font-weight: bold;
-    color: var(--diary-color);
+    color: var(--diary);
 }
 
 .counterMacros {
@@ -103,9 +103,9 @@
 .dayBox {
     margin-bottom: 0.75rem;
     padding: 0.75rem 1rem;
-    border: 1px solid #3a3a3a;
+    border: 1px solid var(--card-border);
     border-radius: 8px;
-    background-color: #1C1C1C;
+    background-color: var(--card-bg);
 }
 
 .dayBoxLabel {
@@ -132,7 +132,7 @@
 .saved {
     margin-left: auto;
     font-size: 0.8rem;
-    color: #98C379;
+    color: var(--success);
 }
 
 .noteLabelRow {
@@ -154,7 +154,7 @@
 .boxError {
     margin: 0.5rem 0 0;
     font-size: 0.85rem;
-    color: #F2A7AE;
+    color: var(--error-box-text);
 }
 
 /* ---------- The blocks (meals, quick foods, extra notes) ---------- */
@@ -183,17 +183,17 @@
     width: 100%;
     min-height: 56px;
     padding: 0.7rem 0.85rem;
-    border: 1px solid #3a3a3a;
+    border: 1px solid var(--card-border);
     border-radius: 8px;
-    background-color: #1C1C1C;
-    color: var(--text-color);
+    background-color: var(--card-bg);
+    color: var(--text);
     text-align: left;
     font-size: 1rem;
     cursor: pointer;
 }
 .block:hover,
 .block:focus-visible {
-    border-color: var(--diary-color);
+    border-color: var(--diary);
 }
 
 .blockIcon {
@@ -233,16 +233,16 @@
     width: 100%;
     min-height: 52px;
     margin-top: 1rem;
-    border: 1px dashed var(--diary-color);
+    border: 1px dashed var(--diary);
     border-radius: 8px;
     background: transparent;
-    color: var(--diary-color);
+    color: var(--diary);
     font-size: 1.05rem;
     font-weight: bold;
     cursor: pointer;
 }
 .addBtn:hover {
-    background-color: color-mix(in srgb, var(--diary-color) 8%, transparent);
+    background-color: var(--diary-faded);
 }
 
 /* The three choices, side by side, plus a small ✕ */
@@ -256,15 +256,15 @@
     flex: 1;
     min-height: 52px;
     padding: 0.25rem;
-    border: 1px solid var(--diary-color);
+    border: 1px solid var(--diary);
     border-radius: 8px;
-    background-color: color-mix(in srgb, var(--diary-color) 10%, transparent);
-    color: var(--text-color);
+    background-color: var(--diary-faded);
+    color: var(--text);
     font-size: 0.9rem;
     cursor: pointer;
 }
 .addChoice:hover {
-    background-color: color-mix(in srgb, var(--diary-color) 20%, transparent);
+    background-color: var(--diary-faded-more);
 }
 
 .addCancel {
@@ -272,7 +272,7 @@
     border: none;
     border-radius: 8px;
     background: transparent;
-    color: var(--text-color);
+    color: var(--text);
     font-size: 1.1rem;
     cursor: pointer;
 }
@@ -282,7 +282,7 @@
 .tabs {
     display: flex;
     margin-bottom: 0.75rem;
-    border: 1px solid #444;
+    border: 1px solid var(--border);
     border-radius: 8px;
     overflow: hidden;
 }
@@ -292,16 +292,16 @@
     min-height: 44px;
     border: none;
     background: transparent;
-    color: var(--text-color);
+    color: var(--text);
     font-size: 1rem;
     cursor: pointer;
 }
 .tab + .tab {
-    border-left: 1px solid #444;
+    border-left: 1px solid var(--border);
 }
 .tabOn {
-    background-color: var(--diary-color);
-    color: #1C1C1C;
+    background-color: var(--diary);
+    color: var(--on-diary);
     font-weight: bold;
 }
 
@@ -326,9 +326,9 @@
 /* "I ate" is the main question, so it gets a highlight */
 .eatenField {
     padding: 0.6rem 0.75rem;
-    border: 1px solid var(--diary-color);
+    border: 1px solid var(--diary);
     border-radius: 8px;
-    background-color: color-mix(in srgb, var(--diary-color) 8%, transparent);
+    background-color: var(--diary-faded);
 }
 
 .mealTotals {
@@ -339,8 +339,8 @@
     margin: 1rem 0 0;
     padding: 0.75rem;
     border-radius: 6px;
-    background-color: rgba(224, 108, 117, 0.15);
-    color: #F2A7AE;
+    background-color: var(--error-faded);
+    color: var(--error-box-text);
 }
 
 .noteFormInput {
@@ -357,15 +357,15 @@
     flex: 0 0 auto;
     min-height: 48px;
     padding: 0 1rem;
-    border: 1px solid #E06C75;
+    border: 1px solid var(--error);
     border-radius: 6px;
     background: transparent;
-    color: #E06C75;
+    color: var(--error);
     font-size: 1rem;
     cursor: pointer;
 }
 .sheetDeleteBtn:hover {
-    background-color: rgba(224, 108, 117, 0.15);
+    background-color: var(--error-faded);
 }
 
 /* ---------- "Burrito deleted · Undo" message ---------- */
@@ -379,10 +379,10 @@
 .undoBtn {
     min-height: 36px;
     padding: 0 0.75rem;
-    border: 1px solid #2B5F6D;
+    border: 1px solid var(--brand);
     border-radius: 6px;
     background: transparent;
-    color: #2B5F6D;
+    color: var(--brand);
     font-weight: bold;
     font-family: inherit;
     cursor: pointer;
@@ -433,26 +433,26 @@
     border: 2px solid transparent;
     border-radius: 50%;
     background: transparent;
-    color: var(--text-color);
+    color: var(--text);
     font-family: inherit;
     font-size: 0.95rem;
     cursor: pointer;
 }
 .dayCell:hover {
-    background-color: #2A2A2A;
+    background-color: var(--hover-bg);
 }
 
 /* Something logged that day */
 .dayFilled,
 .dayFilled:hover {
-    background-color: var(--diary-color);
-    color: #1C1C1C;
+    background-color: var(--diary);
+    color: var(--on-diary);
     font-weight: bold;
 }
 
 /* Today: an outline */
 .dayToday {
-    border-color: var(--text-color);
+    border-color: var(--text);
 }
 
 /* The day that is open right now */
@@ -485,7 +485,7 @@
 }
 /* The legend's "Today" circle needs its outline back (.keySwatch above makes it transparent) */
 .keySwatch.dayToday {
-    border-color: var(--text-color);
+    border-color: var(--text);
 }
 
 /* ---------- The backup note ("✓ Backed up") ---------- */
@@ -505,22 +505,22 @@
     border: none;
     border-radius: 999px;
     background: transparent;
-    color: var(--text-color);
+    color: var(--text);
     font-family: inherit;
     cursor: pointer;
 }
 .backupBtn:hover:not(:disabled) {
-    background-color: #2A2A2A;
+    background-color: var(--hover-bg);
 }
 .backupBtn:disabled {
     cursor: default;
 }
 
 .backupWarn {
-    color: #E5C07B;
+    color: var(--warning);
     opacity: 1;
 }
 .backupWarn a {
-    color: #E5C07B;
+    color: var(--warning);
     text-decoration: underline;
 }

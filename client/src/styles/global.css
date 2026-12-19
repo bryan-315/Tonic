@@ -1,27 +1,15 @@
-:root {
-    --bg-color:     #242425;  
-    --text-color:   #cdecf5;  
-    --accent-color: #2B5F6D;
-    --second-color: #4A6FB5;
-    --third-color:  #7AA2F7;
-    /* The diary's own color: gold, so the diary looks different from the
-       recipe book (blue). Used for the Diary sidebar link and the day counter.
-       Change this one value to recolor the whole diary: the faded backgrounds are
-       mixed from it with color-mix(), so they follow along. */
-    --diary-color:  #b79304;
-    /* Favourite stars (★) on ingredients */
-    --star-color:   #F2C94C;
-}
+/* Colours live in colors.css (one list of every colour job).
+   Never write a colour code here or in any other style file. */
 
 body {
     margin: 0;
-    background-color: var(--bg-color);
-    color: var(--text-color);
+    background-color: var(--page-bg);
+    color: var(--text);
     font-family: 'Chivo Mono', monospace;
     
 }
 a {
-    color: var(--accent-color);
+    color: var(--link);
     text-decoration: none;
 }
 

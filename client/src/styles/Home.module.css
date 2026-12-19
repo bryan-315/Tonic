@@ -44,20 +44,20 @@
 }
 
 .primaryBtn {
-    background-color: var(--second-color);
-    color: #fff;
+    background-color: var(--button-main-bg);
+    color: var(--button-main-text);
 }
 .primaryBtn:hover {
-    background-color: var(--third-color);
-    color: var(--bg-color);
+    background-color: var(--button-main-hover-bg);
+    color: var(--button-main-hover-text);
 }
 
 .secondaryBtn {
-    border: 1px solid #444;
-    color: var(--text-color);
+    border: 1px solid var(--border);
+    color: var(--text);
 }
 .secondaryBtn:hover {
-    border-color: var(--third-color);
+    border-color: var(--highlight);
 }
 
 /* --- Logged in --- */
@@ -74,20 +74,20 @@
     flex-direction: column;
     gap: 0.35rem;
     padding: 1.25rem 1rem;
-    border: 1px solid #3a3a3a;
+    border: 1px solid var(--card-border);
     border-radius: 8px;
-    background-color: #1C1C1C;
-    color: var(--text-color);
+    background-color: var(--card-bg);
+    color: var(--text);
 }
 .sectionCard:hover,
 .sectionCard:focus-visible {
-    border-color: var(--third-color);
+    border-color: var(--highlight);
 }
 
 .sectionName {
     font-size: 1.2rem;
     font-weight: bold;
-    color: var(--third-color);
+    color: var(--highlight);
 }
 
 .sectionText {
@@ -97,17 +97,17 @@
 
 /* The Diary card: the diary's own color, like the Diary link in the side menu */
 .diaryCard {
-    border-color: var(--diary-color);
+    border-color: var(--diary);
     /* color-mix: the diary color, faded to 8% over a see-through background */
-    background-color: color-mix(in srgb, var(--diary-color) 8%, transparent);
+    background-color: var(--diary-faded);
 }
 .diaryCard:hover,
 .diaryCard:focus-visible {
-    border-color: var(--diary-color);
-    background-color: color-mix(in srgb, var(--diary-color) 16%, transparent);
+    border-color: var(--diary);
+    background-color: var(--diary-faded-more);
 }
 .diaryName {
-    color: var(--diary-color);
+    color: var(--diary);
 }
 
 /* Wider screens: buttons and cards side by side */

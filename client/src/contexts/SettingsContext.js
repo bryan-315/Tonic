@@ -1,6 +1,9 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react';
+import { DEFAULT_THEME } from '../themes';
+import { applyTheme } from '../utils/applyTheme';
 
-// Display settings: what the diary counter shows, lbs or kg, and how the lists are sorted.
+// Display settings: the colour theme, what the diary counter shows, lbs or kg,
+// and how the lists are sorted.
 // Saved on this device only (localStorage), on purpose: it's how things LOOK,
 // not data worth backing up (decided in the diary grilling, 2026-11-23).
 
@@ -15,12 +18,15 @@ export const DEFAULT_SETTINGS = {
     // Set from the dropdown on those pages, and remembered here.
     ingredientSort: 'az',
     recipeSort: 'az',
+    // Colour theme: a key from themes.js ('dark', 'light'...)
+    theme: DEFAULT_THEME,
 };
 
 // Read the saved settings once, before the first render.
 // Missing keys fall back to the defaults, so adding a new setting later can't break old saves.
 // try/catch: localStorage can throw (blocked storage), and broken JSON shouldn't crash the app.
-const getSavedSettings = () => {
+// Exported so index.js can put the theme on the page before the app first draws.
+export const getSavedSettings = () => {
     try {
         const saved = JSON.parse(localStorage.getItem(SETTINGS_KEY));
         return { ...DEFAULT_SETTINGS, ...(saved && typeof saved === 'object' ? saved : {}) };
@@ -42,6 +48,11 @@ export const SettingsProvider = ({ children }) => {
             // Storage blocked: the settings still work until the page is closed
         }
     }, [settings]);
+
+    // Put the chosen theme on the page whenever it changes
+    useEffect(() => {
+        applyTheme(settings.theme);
+    }, [settings.theme]);
 
     // Change some settings: updateSettings({ weightUnit: 'kg' })
     const updateSettings = useCallback((changes) => {

@@ -4,12 +4,12 @@
        on top (100% + 2rem), the footer sticks out past the right edge of a phone screen,
        and the whole page becomes a bit wider than the phone. */
     box-sizing: border-box;
-    background-color: #1A1A1A;      /* match navbar background */
-    color: var(--text-color);
+    background-color: var(--bar-bg);      /* match navbar background */
+    color: var(--text);
     text-align: center;
     padding: 0.75rem 1rem;           /* vertical/horizontal padding */
     font-size: 0.9rem;
-    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.3);                 /* ensure it sits above other content */
+    box-shadow: 0 -2px 5px var(--shadow);                 /* ensure it sits above other content */
 }
 @media (min-width: 601px) {
     .footer {
@@ -30,12 +30,12 @@
     
     /* Link styling */
 .link {
-    color: var(--text-color);
+    color: var(--text);
     text-decoration: none;
     transition: color 0.2s;
 }
 .link:hover {
-    color: var(--accent-color);
+    color: var(--link);
     text-decoration: underline;
 }
 

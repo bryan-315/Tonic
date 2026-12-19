@@ -4,7 +4,7 @@
     top: 0;
     left: 0;
     height: 100vh;
-    background-color: var(--accent-color);
+    background-color: var(--sidebar-bg);
     overflow: hidden;
     transition: width 0.3s ease;
     z-index: 100;
@@ -25,10 +25,10 @@
     right: 0.1rem;
     width: 2.5rem;
     height: 2.5rem;
-    background-color: var(--accent-color);
+    background-color: var(--sidebar-bg);
     border: none;
     border-radius: 50%;
-    color: var(--text-color);
+    color: var(--text);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -56,22 +56,22 @@
     display: flex;
     align-items: center;
     padding: 0.5rem 1rem;
-    color: var(--text-color);
+    color: var(--text);
     text-decoration: none;
     transition: background 0.2s ease;
 }
 
 .navLinkActive {
-    background-color: rgba(255, 255, 255, 0.2);
+    background-color: var(--sidebar-active-bg);
 }
 
 /* The Diary link: its own color, so it stands apart from the recipe-book links */
 .diaryLink {
-    color: var(--diary-color);
+    color: var(--diary);
     font-weight: bold;
 }
 .diaryLinkActive {
-    background-color: color-mix(in srgb, var(--diary-color) 20%, transparent);
+    background-color: var(--diary-faded-more);
 }
 
 /* Text next to icon */
