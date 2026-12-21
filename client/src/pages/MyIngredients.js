@@ -100,7 +100,7 @@ const MyIngredients = () => {
                                     <div className={styles.cardText}>
                                         <p className={styles.name}>{ingredient.name}</p>
                                         <p className={styles.serving}>{servingText(ingredient.serving)}</p>
-                                        <p className={styles.macros}>{macrosText(ingredient)}</p>
+                                        <p className={styles.macros}>{macrosText(ingredient, settings.showFiber)}</p>
                                     </div>
                                 </Link>
                                 {/* ☆ / ★, placed over the card's right side (see FavoriteStar.js) */}

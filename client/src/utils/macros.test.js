@@ -9,6 +9,7 @@ import {
     lineMacros,
     recipeTotals,
     perPortion,
+    addMacros,
     indexById,
     formatKcal,
     formatGrams,
@@ -100,8 +101,13 @@ describe('recipeTotals', () => {
 
 describe('perPortion', () => {
     test('divides by the portion count', () => {
-        const totals = { calories: 1200, protein: 90, carbs: 60, fat: 30 };
-        expect(perPortion(totals, 6)).toEqual({ calories: 200, protein: 15, carbs: 10, fat: 5 });
+        const totals = { calories: 1200, protein: 90, carbs: 60, fiber: 12, fat: 30 };
+        expect(perPortion(totals, 6)).toEqual({ calories: 200, protein: 15, carbs: 10, fiber: 2, fat: 5 });
+    });
+
+    test('totals with no fiber key (made before fiber existed) give 0 fiber', () => {
+        const oldTotals = { calories: 1200, protein: 90, carbs: 60, fat: 30 };
+        expect(perPortion(oldTotals, 6).fiber).toBe(0);
     });
 
     test('no valid portion count = null', () => {
@@ -116,5 +122,41 @@ describe('display rounding', () => {
         expect(formatKcal(412.6)).toBe('413 kcal');
         expect(formatGrams(31.46)).toBe('31.5 g');
         expect(formatGrams(30)).toBe('30 g');
+    });
+});
+
+// Fiber (part of carbs) was added on 2026-12-20. Foods and diary entries saved before
+// that have no fiber at all, and must count as 0 fiber, never as NaN ("not a number").
+describe('fiber', () => {
+    const lentils = {
+        name: 'Lentils',
+        serving: [{ amount: 100, unit: 'g' }],
+        calories: 116, protein: 9, carbs: 20, fiber: 8, fat: 0.4,
+    };
+
+    test('scales like the other macros', () => {
+        expect(lineMacros(lentils, 50, 'g').fiber).toBe(4);
+    });
+
+    test('a food saved before fiber existed counts as 0 fiber', () => {
+        // oats (above) has no fiber key at all
+        expect(lineMacros(oats, 100, 'g').fiber).toBe(0);
+    });
+
+    test('a recipe mixing old and new foods adds up', () => {
+        const lines = [
+            { ingredientId: 'oats1', amount: 100, unit: 'g' },
+            { ingredientId: 'lentils1', amount: 100, unit: 'g' },
+        ];
+        const ids = indexById([oats, { ...lentils, _id: 'lentils1' }]);
+        expect(recipeTotals(lines, ids).totals.fiber).toBe(8);
+    });
+
+    test('adding an old diary entry (no fiber) to a day total gives a number, not NaN', () => {
+        const oldEntryMacros = { calories: 300, protein: 20, carbs: 30, fat: 10 };
+        const newEntryMacros = { calories: 200, protein: 10, carbs: 25, fiber: 5, fat: 5 };
+        const day = addMacros(addMacros(ZERO_MACROS, oldEntryMacros), newEntryMacros);
+        expect(day.fiber).toBe(5);
+        expect(day.calories).toBe(500);
     });
 });

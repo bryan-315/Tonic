@@ -10,10 +10,15 @@ export const servingText = (serving) =>
 
 // { calories: 120, protein: 24, carbs: null, fat: 2 } -> "120 kcal · 24 g protein · 2 g fat"
 // Blank (null) macros are skipped instead of showing "0 g", since blank means "not tracked".
-export const macrosText = (ingredient) => {
+// showFiber (the Settings switch): add the fiber, if the food has some saved.
+// Foods saved before fiber existed have no fiber key at all (undefined), so both are checked.
+export const macrosText = (ingredient, showFiber = false) => {
     const parts = [`${formatNumber(ingredient.calories)} kcal`];
     if (ingredient.protein !== null) parts.push(`${formatNumber(ingredient.protein)} g protein`);
     if (ingredient.carbs !== null) parts.push(`${formatNumber(ingredient.carbs)} g carbs`);
+    if (showFiber && ingredient.fiber !== null && ingredient.fiber !== undefined) {
+        parts.push(`${formatNumber(ingredient.fiber)} g fiber`);
+    }
     if (ingredient.fat !== null) parts.push(`${formatNumber(ingredient.fat)} g fat`);
     return parts.join(" · ");
 };

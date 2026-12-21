@@ -43,6 +43,7 @@ export const copyIngredient = (ing) => ({
     calories: ing.calories,
     protein: ing.protein ?? null,
     carbs: ing.carbs ?? null,
+    fiber: ing.fiber ?? null, // null for foods saved before fiber existed
     fat: ing.fat ?? null,
 });
 
@@ -51,6 +52,7 @@ export const scaleMacros = (m, factor) => ({
     calories: m.calories * factor,
     protein: m.protein * factor,
     carbs: m.carbs * factor,
+    fiber: (m.fiber ?? 0) * factor, // old diary entries have no fiber
     fat: m.fat * factor,
 });
 
@@ -72,10 +74,11 @@ export const recipeMealMacros = (lines, portionsCount, eaten) => {
 };
 
 // A quick food's macros: blank macros count as 0, like everywhere else
-export const quickMacros = ({ calories, protein, carbs, fat }) => ({
+export const quickMacros = ({ calories, protein, carbs, fiber, fat }) => ({
     calories,
     protein: protein ?? 0,
     carbs: carbs ?? 0,
+    fiber: fiber ?? 0,
     fat: fat ?? 0,
 });
 
@@ -98,6 +101,8 @@ export const macrosLine = (macros, settings) => {
     const parts = [formatKcal(macros.calories)];
     if (settings.showProtein) parts.push(`${formatGrams(macros.protein)} protein`);
     if (settings.showCarbs) parts.push(`${formatGrams(macros.carbs)} carbs`);
+    // ?? 0: meals logged before fiber existed have no fiber
+    if (settings.showFiber) parts.push(`${formatGrams(macros.fiber ?? 0)} fiber`);
     if (settings.showFat) parts.push(`${formatGrams(macros.fat)} fat`);
     return parts.join(' · ');
 };
@@ -292,7 +297,7 @@ export const mealFormToFields = (form) => {
 
 // ---------- Quick food form ----------
 
-export const blankQuickForm = { name: '', calories: '', protein: '', carbs: '', fat: '' };
+export const blankQuickForm = { name: '', calories: '', protein: '', carbs: '', fiber: '', fat: '' };
 
 // A saved quick food -> its form, for editing
 export const quickEntryToForm = (entry) => ({
@@ -300,11 +305,13 @@ export const quickEntryToForm = (entry) => ({
     calories: String(entry.calories),
     protein: entry.protein === null ? '' : String(entry.protein),
     carbs: entry.carbs === null ? '' : String(entry.carbs),
+    // Quick foods saved before fiber existed have no fiber at all (undefined): blank box
+    fiber: entry.fiber === null || entry.fiber === undefined ? '' : String(entry.fiber),
     fat: entry.fat === null ? '' : String(entry.fat),
 });
 
 // The quick food form -> fields to save, or { error }. Same rules as ingredients:
-// calories required, protein/carbs/fat optional (blank = null), all numbers 0 or more.
+// calories required, protein/carbs/fiber/fat optional (blank = null), all numbers 0 or more.
 export const quickFormToFields = (form) => {
     const name = form.name.trim();
     if (name.length > MAX_QUICK_NAME_LENGTH) {
@@ -313,8 +320,8 @@ export const quickFormToFields = (form) => {
     if (!form.calories.trim()) return { error: 'Calories are required.' };
 
     const values = {};
-    for (const [key, label] of [['calories', 'Calories'], ['protein', 'Protein'], ['carbs', 'Carbs'], ['fat', 'Fat']]) {
-        const text = form[key];
+    for (const [key, label] of [['calories', 'Calories'], ['protein', 'Protein'], ['carbs', 'Carbs'], ['fiber', 'Fiber'], ['fat', 'Fat']]) {
+        const text = form[key] ?? ''; // ?? '': in case a form was made before fiber existed
         if (key !== 'calories' && !text.trim()) {
             values[key] = null; // left blank
             continue;

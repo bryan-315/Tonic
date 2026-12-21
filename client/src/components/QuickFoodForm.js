@@ -1,6 +1,7 @@
 import { useState } from 'react';
 
 import DiarySheet from './DiarySheet';
+import { useSettings } from '../contexts/SettingsContext';
 import { quickFormToFields, MAX_QUICK_NAME_LENGTH } from '../utils/diaryMeals';
 
 import formStyles from '../styles/IngredientForm.module.css';
@@ -12,6 +13,7 @@ const MACRO_FIELDS = [
     ['calories', 'Calories', 'kcal'],
     ['protein', 'Protein', 'g · optional'],
     ['carbs', 'Carbs', 'g · optional'],
+    ['fiber', 'Fiber', 'g · optional'], // only shown when fiber is on in Settings
     ['fat', 'Fat', 'g · optional'],
 ];
 
@@ -23,6 +25,10 @@ const MACRO_FIELDS = [
 const QuickFoodForm = ({ initialForm, submitLabel, onSubmit, onClose, onDelete }) => {
     const [form, setForm] = useState(initialForm);
     const [error, setError] = useState('');
+    const { settings } = useSettings();
+
+    // The boxes to show: Fiber only for people who track it
+    const fields = MACRO_FIELDS.filter(([name]) => name !== 'fiber' || settings.showFiber);
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -73,7 +79,7 @@ const QuickFoodForm = ({ initialForm, submitLabel, onSubmit, onClose, onDelete }
                         autoComplete="off"
                     />
                 </label>
-                {MACRO_FIELDS.map(([name, label, unit]) => (
+                {fields.map(([name, label, unit]) => (
                     <label key={name} className={formStyles.field}>
                         <span className={formStyles.label}>
                             {label} <span className={formStyles.unit}>{unit}</span>

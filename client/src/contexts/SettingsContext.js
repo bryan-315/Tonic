@@ -13,6 +13,10 @@ export const DEFAULT_SETTINGS = {
     showProtein: false,
     showCarbs: false,
     showFat: false,
+    // Fiber (part of carbs, added 2026-12-20) is for people who want to track it.
+    // Off: no Fiber box in the forms and no fiber anywhere, so Tonic looks like before.
+    // On: Fiber boxes in the food and quick food forms, and fiber in every total.
+    showFiber: false,
     weightUnit: 'lbs',
     // How My Ingredients and My Recipes are sorted (see utils/sortList.js).
     // Set from the dropdown on those pages, and remembered here.

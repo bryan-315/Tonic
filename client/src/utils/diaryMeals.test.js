@@ -108,8 +108,24 @@ describe('quick food', () => {
         expect(fields.name).toBe('Pizza');
         expect(fields.protein).toBe(12);
         expect(fields.carbs).toBe(null);
-        expect(fields.macros).toEqual({ calories: 300, protein: 12, carbs: 0, fat: 0 });
+        expect(fields.macros).toEqual({ calories: 300, protein: 12, carbs: 0, fiber: 0, fat: 0 });
         expect(quickEntryToForm(fields).carbs).toBe('');
+    });
+
+    test('fiber is optional, like carbs (2026-12-20)', () => {
+        const { fields } = quickFormToFields({ name: 'Bar', calories: '200', protein: '', carbs: '25', fiber: '6', fat: '' });
+        expect(fields.fiber).toBe(6);
+        expect(fields.macros.fiber).toBe(6);
+        expect(quickEntryToForm(fields).fiber).toBe('6');
+    });
+
+    test('a quick food saved before fiber existed opens with a blank fiber box', () => {
+        const oldEntry = { name: 'Pizza', calories: 300, protein: 12, carbs: null, fat: null };
+        expect(quickEntryToForm(oldEntry).fiber).toBe('');
+        // and the form can still be saved, even if it has no fiber box at all
+        const { fields } = quickFormToFields({ name: 'Pizza', calories: '300', protein: '', carbs: '', fat: '' });
+        expect(fields.fiber).toBe(null);
+        expect(fields.macros.fiber).toBe(0);
     });
 
     test('rejects missing calories and bad numbers', () => {
@@ -195,5 +211,24 @@ describe('a meal built from several foods (2026-12-17)', () => {
         const withMore = { ...base, lines: [...base.lines, foodToMealLine(chicken)] };
         // 1890 kcal recipe + 100 g chicken (165)
         expect(mealFormToFields(withMore).fields.macros.calories).toBeCloseTo(2055);
+    });
+});
+
+describe('fiber in the text (2026-12-20)', () => {
+    const settings = { showProtein: false, showCarbs: true, showFiber: true, showFat: false };
+
+    test('shows fiber after carbs when it is switched on', () => {
+        const macros = { calories: 400, protein: 20, carbs: 50, fiber: 7, fat: 10 };
+        expect(macrosLine(macros, settings)).toBe('400 kcal · 50 g carbs · 7 g fiber');
+    });
+
+    test('a meal logged before fiber existed shows 0 g fiber, not NaN', () => {
+        const oldMacros = { calories: 400, protein: 20, carbs: 50, fat: 10 };
+        expect(macrosLine(oldMacros, settings)).toBe('400 kcal · 50 g carbs · 0 g fiber');
+    });
+
+    test('nothing about fiber when it is switched off', () => {
+        const macros = { calories: 400, protein: 20, carbs: 50, fiber: 7, fat: 10 };
+        expect(macrosLine(macros, { ...settings, showFiber: false })).toBe('400 kcal · 50 g carbs');
     });
 });

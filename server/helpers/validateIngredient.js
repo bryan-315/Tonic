@@ -9,7 +9,7 @@
 // {
 //   name: "Whey",
 //   serving: [{ amount: 1, unit: "scoop" }, { amount: 30, unit: "g" }],
-//   calories: 120, protein: 24, carbs: 3, fat: null,
+//   calories: 120, protein: 24, carbs: 3, fiber: 1, fat: null,
 //   imageUrl: "https://res.cloudinary.com/..."   (optional)
 // }
 
@@ -24,7 +24,7 @@ const MAX_UNITS = 10;
 // true for a real, finite number (rejects strings like "12", NaN and Infinity)
 const isNumber = (x) => typeof x === "number" && Number.isFinite(x);
 
-// Optional macros (protein, carbs, fat):
+// Optional macros (protein, carbs, fiber, fat):
 // - not sent, or null  -> saved as null ("left blank"; counts as 0 in totals later)
 // - a number >= 0     -> saved as is
 // - anything else     -> error
@@ -41,7 +41,7 @@ const validateIngredient = (body) => {
     if (!body || typeof body !== "object") {
         return { error: "Missing food data." };
     }
-    const { name, serving, calories, protein, carbs, fat, imageUrl } = body;
+    const { name, serving, calories, protein, carbs, fiber, fat, imageUrl } = body;
 
     // --- name: required text ---
     // Type check BEFORE .trim(), otherwise a number or undefined would crash
@@ -85,11 +85,16 @@ const validateIngredient = (body) => {
         return { error: "Calories must be a number of 0 or more." };
     }
 
-    // --- protein, carbs, fat: optional ---
+    // --- protein, carbs, fiber, fat: optional ---
     const cleanProtein = cleanOptionalMacro(protein, "Protein");
     if (cleanProtein.error) return cleanProtein;
     const cleanCarbs = cleanOptionalMacro(carbs, "Carbs");
     if (cleanCarbs.error) return cleanCarbs;
+    // Fiber is part of carbs, but it isn't checked against them on purpose (2026-12-20):
+    // people can type what they like, as long as it's a number of 0 or more.
+    // Foods saved before fiber existed have no fiber field: the app counts that as 0.
+    const cleanFiber = cleanOptionalMacro(fiber, "Fiber");
+    if (cleanFiber.error) return cleanFiber;
     const cleanFat = cleanOptionalMacro(fat, "Fat");
     if (cleanFat.error) return cleanFat;
 
@@ -105,6 +110,7 @@ const validateIngredient = (body) => {
             calories,
             protein: cleanProtein.value,
             carbs: cleanCarbs.value,
+            fiber: cleanFiber.value,
             fat: cleanFat.value,
             imageUrl: cleanImageUrl.value,
         },

@@ -40,3 +40,9 @@
     margin: 0;
     font-size: 0.95rem;
 }
+
+/* "6 g fiber", small under the carbs number: fiber is part of carbs */
+.grid .fiber {
+    font-size: 0.75rem;
+    color: var(--text-faded);
+}

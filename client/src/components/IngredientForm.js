@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 import ImageUploader from './ImageUploader';
+import { useSettings } from '../contexts/SettingsContext';
 
 // toNumber ("1,5" -> 1.5) and isNumberText are shared with the recipe form
 import { toNumber, isNumberText } from '../utils/numberText';
@@ -18,6 +19,7 @@ export const blankIngredientForm = {
     calories: '',
     protein: '',
     carbs: '',
+    fiber: '',
     fat: '',
     imageUrl: '', // '' = no photo
 };
@@ -30,6 +32,8 @@ export const ingredientToForm = (ingredient) => ({
     calories: String(ingredient.calories),
     protein: ingredient.protein === null ? '' : String(ingredient.protein),
     carbs: ingredient.carbs === null ? '' : String(ingredient.carbs),
+    // Foods saved before fiber existed have no fiber at all (undefined): blank box
+    fiber: ingredient.fiber === null || ingredient.fiber === undefined ? '' : String(ingredient.fiber),
     fat: ingredient.fat === null ? '' : String(ingredient.fat),
     // Ingredients saved before photos existed don't have this field at all
     imageUrl: ingredient.imageUrl || '',
@@ -40,6 +44,7 @@ const MACRO_FIELDS = [
     ['calories', 'Calories'],
     ['protein', 'Protein'],
     ['carbs', 'Carbs'],
+    ['fiber', 'Fiber'],
     ['fat', 'Fat'],
 ];
 
@@ -54,6 +59,8 @@ const formToPayload = (form) => ({
     // Optional macros: empty box -> null ("not tracked")
     protein: form.protein.trim() === '' ? null : toNumber(form.protein),
     carbs: form.carbs.trim() === '' ? null : toNumber(form.carbs),
+    // Sent even when the Fiber box is hidden (setting off), so a food's fiber is kept as it was
+    fiber: form.fiber.trim() === '' ? null : toNumber(form.fiber),
     fat: form.fat.trim() === '' ? null : toNumber(form.fat),
     imageUrl: form.imageUrl || null,
 });
@@ -69,6 +76,7 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel 
     const [error, setError] = useState('');
     const [saving, setSaving] = useState(false);
     const navigate = useNavigate();
+    const { settings } = useSettings(); // settings.showFiber: show the Fiber box?
 
     // If the page loads new data (edit page after its fetch), show it
     useEffect(() => {
@@ -83,7 +91,7 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel 
 
     const handleCancel = onCancel || (() => navigate(-1));
 
-    // For the simple text boxes (name, calories, protein, carbs, fat)
+    // For the simple text boxes (name, calories, protein, carbs, fiber, fat)
     const handleChange = (e) => {
         const { name, value } = e.target;
         setForm((prev) => ({ ...prev, [name]: value }));
@@ -237,6 +245,14 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel 
                         <input className={styles.input} type="text" inputMode="decimal"
                             name="carbs" value={form.carbs} onChange={handleChange} />
                     </label>
+                    {/* Only for people who track fiber (Settings) */}
+                    {settings.showFiber && (
+                        <label className={styles.field}>
+                            <span className={styles.label}>Fiber <span className={styles.unit}>g · optional</span></span>
+                            <input className={styles.input} type="text" inputMode="decimal"
+                                name="fiber" value={form.fiber} onChange={handleChange} />
+                        </label>
+                    )}
                     <label className={styles.field}>
                         <span className={styles.label}>Fat <span className={styles.unit}>g · optional</span></span>
                         <input className={styles.input} type="text" inputMode="decimal"

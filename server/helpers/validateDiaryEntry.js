@@ -47,18 +47,25 @@ const isDateKey = (x) => {
     return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
 };
 
-// { calories, protein, carbs, fat }: all numbers of 0 or more
+// An optional macro: null, or a number of 0 or more. Returns undefined if it's wrong.
+const cleanOptional = (x) => (x === null ? null : isNumber(x) && x >= 0 ? x : undefined);
+
+// Fiber was added later (2026-12-20). Entries saved before that, or sent by a phone still
+// running the old version, have no fiber at all: that's allowed, and saved as null.
+const cleanFiber = (x) => (x === undefined ? null : cleanOptional(x));
+
+// { calories, protein, carbs, fiber, fat }: all numbers of 0 or more.
+// fiber may be missing (older entries): it's then saved as 0.
 const cleanMacros = (m) => {
     if (!isPlainObject(m)) return null;
     const keys = ["calories", "protein", "carbs", "fat"];
     if (keys.some((key) => !isNumber(m[key]) || m[key] < 0)) return null;
-    return { calories: m.calories, protein: m.protein, carbs: m.carbs, fat: m.fat };
+    const fiber = m.fiber === undefined ? 0 : m.fiber;
+    if (!isNumber(fiber) || fiber < 0) return null;
+    return { calories: m.calories, protein: m.protein, carbs: m.carbs, fiber, fat: m.fat };
 };
 
-// An optional macro: null, or a number of 0 or more. Returns undefined if it's wrong.
-const cleanOptional = (x) => (x === null ? null : isNumber(x) && x >= 0 ? x : undefined);
-
-// The copy of an ingredient saved inside a meal: { name, serving, calories, protein, carbs, fat }
+// The copy of an ingredient saved inside a meal: { name, serving, calories, protein, carbs, fiber, fat }
 const cleanIngredientCopy = (ing) => {
     if (!isPlainObject(ing)) return null;
     if (typeof ing.name !== "string" || ing.name.length > MAX_NAME_LENGTH) return null;
@@ -71,14 +78,16 @@ const cleanIngredientCopy = (ing) => {
     if (!isNumber(ing.calories) || ing.calories < 0) return null;
     const protein = cleanOptional(ing.protein);
     const carbs = cleanOptional(ing.carbs);
+    const fiber = cleanFiber(ing.fiber);
     const fat = cleanOptional(ing.fat);
-    if (protein === undefined || carbs === undefined || fat === undefined) return null;
+    if (protein === undefined || carbs === undefined || fiber === undefined || fat === undefined) return null;
     return {
         name: ing.name,
         serving: ing.serving.map((row) => ({ amount: row.amount, unit: row.unit })),
         calories: ing.calories,
         protein,
         carbs,
+        fiber,
         fat,
     };
 };
@@ -121,13 +130,14 @@ const cleanTypeFields = (e) => {
             if (!isNumber(e.calories) || e.calories < 0) return { error: "Quick food calories must be 0 or more." };
             const protein = cleanOptional(e.protein);
             const carbs = cleanOptional(e.carbs);
+            const fiber = cleanFiber(e.fiber);
             const fat = cleanOptional(e.fat);
-            if (protein === undefined || carbs === undefined || fat === undefined) {
-                return { error: "Quick food protein, carbs and fat must be 0 or more, or blank." };
+            if (protein === undefined || carbs === undefined || fiber === undefined || fat === undefined) {
+                return { error: "Quick food protein, carbs, fiber and fat must be 0 or more, or blank." };
             }
             const macros = cleanMacros(e.macros);
             if (!macros) return { error: "Bad macros." };
-            return { fields: { name: e.name, calories: e.calories, protein, carbs, fat, macros } };
+            return { fields: { name: e.name, calories: e.calories, protein, carbs, fiber, fat, macros } };
         }
 
         case "ingredient": {

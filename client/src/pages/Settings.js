@@ -74,6 +74,25 @@ const Settings = () => {
                 ))}
             </fieldset>
 
+            {/* Fiber is more than a counter switch: it also adds the Fiber boxes to the forms,
+                so it gets its own section */}
+            <fieldset className={formStyles.group}>
+                <legend className={formStyles.legend}>Fiber</legend>
+                <p className={formStyles.hint}>
+                    Adds a Fiber box to foods and quick foods, and shows fiber (part of carbs) in
+                    every total. Foods without fiber count as 0.
+                </p>
+                <label className={styles.switchRow}>
+                    <input
+                        type="checkbox"
+                        className={styles.checkbox}
+                        checked={settings.showFiber}
+                        onChange={(e) => updateSettings({ showFiber: e.target.checked })}
+                    />
+                    Track fiber
+                </label>
+            </fieldset>
+
             <fieldset className={formStyles.group}>
                 <legend className={formStyles.legend}>Weight unit</legend>
                 <p className={formStyles.hint}>
