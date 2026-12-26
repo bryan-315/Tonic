@@ -458,8 +458,8 @@ Things noticed while using the live app every day, before starting React Native.
   - Deleting a folder never deletes a food: its foods and subfolders move up one level. Searching inside a folder includes its subfolders. Moving a folder into another: skipped for now
   - Saved as a `folders` collection (`name`, `parentId`), and a `folderId` on each food (missing = "Not in a folder", so no database script)
   - [x] Step 1: server routes (list, create, rename, delete, move many foods)
-  - [ ] Step 2: My Foods gets "All foods | Folders", new folder, and a settings button to rename or delete
-  - [ ] Step 3: "+ Add foods" with checkboxes, and a Folder dropdown in the food form
+  - [x] Step 2: My Foods gets "All foods | Folders", new folder, and a settings button to rename or delete
+  - [x] Step 3: "+ Add foods" with checkboxes, and a Folder dropdown in the food form
   - [ ] Step 4: browse by folder when picking a food for a recipe or the Diary
 - [ ] Home page circle design (logged in): two halves that complete each other, like a yin-yang or two tomoe commas. Recipes top-left (fades in downward), Foods bottom-right (fades in upward), a closed book in the middle for the Diary showing today's date and calories. Animation every visit (~0.7s), off when the phone asks for "reduce motion"
   - **Waiting for the owner's drawing in Figma**, exported as an SVG file, so the shape is exact (a mockup was tried from a phone sketch on 2026-12-19)

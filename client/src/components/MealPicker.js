@@ -2,8 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import DiarySheet from './DiarySheet';
+import FolderFilter from './FolderFilter';
 import Loading from './Loading';
 import useCachedFetch from '../utils/useCachedFetch';
+import useFolderFilter from '../utils/useFolderFilter';
 import { OFFLINE_MESSAGE } from '../utils/connection';
 import { recipeTotals, perPortion, indexById, formatKcal } from '../utils/macros';
 import { servingText } from '../utils/ingredientText';
@@ -25,6 +27,7 @@ const MealPicker = ({ onPick, onClose }) => {
     const [tab, setTab] = useState('recipes');
     const [search, setSearch] = useState('');
     const [ticked, setTicked] = useState([]); // food IDs ticked on the Foods tab, in tap order
+    const folderFilter = useFolderFilter(); // the folder dropdown on the Foods tab
 
     // The recipes and the ingredients, each from the copy saved on the phone first
     // (so this works offline), then the latest from the server. See utils/useCachedFetch.js.
@@ -85,6 +88,7 @@ const MealPicker = ({ onPick, onClose }) => {
                 aria-label={tab === 'recipes' ? 'Search my recipes' : 'Search my foods'}
                 autoComplete="off"
             />
+            {tab === 'ingredients' && <FolderFilter filter={folderFilter} />}
         </>
     );
 
@@ -142,13 +146,13 @@ const MealPicker = ({ onPick, onClose }) => {
         );
     } else {
         // Favourites (★) first, so the things you eat most are at the top
-        const shown = favoritesFirst(data.ingredients.filter((ing) => matches(ing.name)));
+        const shown = favoritesFirst(folderFilter.apply(data.ingredients).filter((ing) => matches(ing.name)));
         content = data.ingredients.length === 0 ? (
             <p className={pickerStyles.message}>
                 You don't have any foods yet. <Link to="/foods/new">Add one</Link>
             </p>
         ) : shown.length === 0 ? (
-            <p className={pickerStyles.message}>No foods match "{search.trim()}".</p>
+            <p className={pickerStyles.message}>{folderFilter.nothingText(search)}</p>
         ) : (
             <ul className={pickerStyles.list}>
                 {shown.map((ing) => {

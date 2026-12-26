@@ -1,9 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 
+import FolderFilter from './FolderFilter';
 import IngredientForm, { blankIngredientForm } from './IngredientForm';
 import { servingText } from '../utils/ingredientText';
 import { matchesSearch, favoritesFirst } from '../utils/sortList';
+import { NO_FOLDER } from '../utils/folders';
+import useFolderFilter from '../utils/useFolderFilter';
 
 import styles from '../styles/IngredientPicker.module.css';
 
@@ -28,6 +31,16 @@ const IngredientPicker = ({
     const [search, setSearch] = useState('');
     const [selected, setSelected] = useState([]); // picked IDs, in tap order
     const [creating, setCreating] = useState(false); // is the "new ingredient" layer open?
+    const folderFilter = useFolderFilter(); // the folder dropdown under the search box
+    const { folderId } = folderFilter;
+
+    // A new food starts in the folder you're looking at.
+    // useMemo keeps it the SAME object between renders: IngredientForm starts over whenever
+    // initialData changes, which would erase what's typed.
+    const newFoodData = useMemo(
+        () => ({ ...blankIngredientForm, folderId: folderId === NO_FOLDER ? '' : folderId }),
+        [folderId]
+    );
 
     // While the panel is open, stop the page behind it from scrolling (otherwise phones scroll both).
     // The cleanup function runs when the panel closes and puts scrolling back.
@@ -70,12 +83,15 @@ const IngredientPicker = ({
         onIngredientCreated(created);               // the recipe form adds it to the list
         setSelected((prev) => [...prev, created._id]); // ...and it comes back already ✓ selected
         setSearch('');                              // clear the search so it's visible in the list
+        // Same reason: saved in another folder than the one shown? Go back to all foods
+        if ((created.folderId || '') !== folderId) folderFilter.setFolderId('');
+        folderFilter.reload();                      // a new folder may have been made in the form
         setCreating(false);
     };
 
     // Search ignores capitals and spaces around the text ("  OAT" finds "Oats").
     // Favourites (★) first, so the things you use most are at the top.
-    const shown = favoritesFirst(ingredients.filter((ing) => matchesSearch(ing.name, search)));
+    const shown = favoritesFirst(folderFilter.apply(ingredients).filter((ing) => matchesSearch(ing.name, search)));
 
     const count = selected.length;
 
@@ -98,7 +114,7 @@ const IngredientPicker = ({
                 </div>
                 <div className={styles.listArea}>
                     <IngredientForm
-                        initialData={blankIngredientForm}
+                        initialData={newFoodData}
                         onSubmit={handleCreate}
                         onCancel={() => setCreating(false)}
                         submitLabel="Save and select"
@@ -128,6 +144,7 @@ const IngredientPicker = ({
                     aria-label="Search my foods"
                     autoComplete="off"
                 />
+                <FolderFilter filter={folderFilter} />
             </div>
 
             <div className={styles.listArea}>
@@ -136,9 +153,9 @@ const IngredientPicker = ({
                     <p className={styles.message}>You don't have any foods yet.</p>
                 )}
 
-                {/* Ingredients exist, but none match the search */}
+                {/* Ingredients exist, but none match the search or the folder */}
                 {ingredients.length > 0 && shown.length === 0 && (
-                    <p className={styles.message}>No foods match "{search.trim()}".</p>
+                    <p className={styles.message}>{folderFilter.nothingText(search)}</p>
                 )}
 
                 {shown.length > 0 && (

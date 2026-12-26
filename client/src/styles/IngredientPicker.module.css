@@ -65,6 +65,12 @@
     outline-offset: 1px;
 }
 
+/* The folder dropdown under the search box (FolderFilter.js). Looks like .search. */
+.folderFilter {
+    margin-top: 0.5rem;
+    cursor: pointer;
+}
+
 /* The middle part takes all the leftover height and scrolls on its own */
 .listArea {
     flex: 1;
