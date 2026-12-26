@@ -102,6 +102,12 @@
     --diary-faded-more:  color-mix(in srgb, var(--diary) 20%, transparent);  /* same, when hovered or chosen */
     --on-diary:          var(--theme-background);  /* text on a solid gold background (chosen tab, filled day) */
 
+    /* ── Graphs (the Progress page) ─────────────────────────────────── */
+    --graph-calories:  var(--theme-diary);   /* gold */
+    --graph-protein:   var(--theme-accent);  /* blue (teal in the light theme) */
+    --graph-weight:    var(--theme-accent);
+    --graph-grid:      color-mix(in srgb, var(--theme-text) 12%, transparent);  /* the lines across */
+
     /* ── Favourites ─────────────────────────────────────────────────── */
     --star:           var(--theme-warning);  /* favourite star ★ */
 

@@ -71,6 +71,17 @@ const Sidebar = ({ children }) => {
                                 </span>
                             </NavLink>
                         </li>
+                        {/* Graphs of the diary, so it's in the diary's color too */}
+                        <li>
+                            <NavLink to="/progress"
+                            className={({ isActive }) =>
+                                `${styles.navLink} ${styles.diaryLink} ${isActive ? styles.diaryLinkActive : ''}`
+                            }>
+                                <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
+                                    Progress
+                                </span>
+                            </NavLink>
+                        </li>
                         <li>
                             <NavLink to="/recipes"
                             className={({ isActive }) =>

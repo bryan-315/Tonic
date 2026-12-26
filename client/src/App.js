@@ -19,6 +19,7 @@ import EditRecipe from './pages/EditRecipe';
 import RecipePage from './pages/RecipePage';
 // Diary and settings
 import Diary from './pages/Diary';
+import Progress from './pages/Progress';
 import Settings from './pages/Settings';
 import Account from './pages/Account';
 import NotFound from './pages/NotFound';
@@ -75,6 +76,8 @@ const App = () => {
                         {/* Diary: /diary is today, /diary/2026-11-23 is that day */}
                         <Route path='/diary' element={<Diary />} />
                         <Route path='/diary/:date' element={<Diary />} />
+                        {/* Graphs of the diary */}
+                        <Route path='/progress' element={<Progress />} />
                         <Route path='/settings' element={<Settings />} />
                         <Route path='/account' element={<Account />} />
                         {/* Foods ("ingredients" in the code) */}

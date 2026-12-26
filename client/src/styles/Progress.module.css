@@ -1,0 +1,190 @@
+/* The Progress page and its graphs. Phone first. */
+
+/* ---------- The two rows of buttons ---------- */
+
+.tabs {
+    display: flex;
+    margin-bottom: 0.6rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden; /* keeps the coloured part inside the rounded corners */
+}
+.tab {
+    flex: 1 1 auto; /* longer words get a bit more room */
+    min-height: 44px;
+    padding: 0 0.15rem;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.tab + .tab {
+    border-left: 1px solid var(--border);
+}
+.tab:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px; /* inside, because .tabs hides what sticks out */
+}
+.tabOn {
+    background-color: var(--diary);
+    color: var(--on-diary);
+    font-weight: bold;
+}
+/* Softer than the tab above it, so it's clear which row comes first */
+.rangeOn {
+    background-color: var(--diary-faded-more);
+    font-weight: bold;
+}
+
+/* ---------- ‹ Dec 20 – Dec 26 › ---------- */
+
+
+.period {
+    margin: 0;
+    font-size: 0.9rem;     /* the longest, "Jul 2025 – Jan 2026", fits on one line */
+    white-space: nowrap;
+    text-align: center;
+}
+.arrow:disabled {
+    opacity: 0.25;
+    background: transparent;
+    cursor: default;
+}
+
+/* ---------- The graphs ---------- */
+
+.graphs {
+    display: grid;
+    gap: 0.75rem;
+    margin-top: 0.5rem;
+    min-height: 320px; /* while the diary is being read, so the page doesn't jump */
+    align-content: start;
+}
+
+.card {
+    min-width: 0; /* lets it get narrower than its drawing when the screen shrinks */
+    padding: 0.85rem 0.75rem 0.5rem;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+}
+
+/* Each graph's colour. The shapes below only say var(--graph). */
+.calories { --graph: var(--graph-calories); }
+.protein  { --graph: var(--graph-protein); }
+.weight   { --graph: var(--graph-weight); }
+
+/* Always the same height, so the graph doesn't move when you tap a bar */
+.headline {
+    min-height: 5.25rem;
+}
+.small {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-faded);
+}
+.big {
+    margin: 0.1rem 0;
+    line-height: 1.8rem;
+}
+.big strong {
+    font-size: 1.5rem;
+}
+.openDay {
+    display: inline-block;
+    padding: 0.25rem 1rem 0.25rem 0; /* easier to tap */
+    font-size: 0.9rem;
+    text-decoration: underline;
+}
+
+.drawing {
+    display: block;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent; /* no grey flash over the whole graph on phones */
+}
+.drawing:focus {
+    outline: none;
+}
+.drawing:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+}
+.drawing text {
+    font-size: 11px;
+    fill: var(--text-faded); /* in an SVG, `fill` is the colour */
+    user-select: none;
+}
+
+.gridLine { stroke: var(--graph-grid); }
+.guide    { stroke: var(--border-strong); }
+.gap      { fill: var(--border-strong); }
+.average {
+    stroke: var(--text-faded);
+    stroke-dasharray: 3 4; /* dotted: 3 drawn, 4 empty */
+}
+
+.bar {
+    fill: var(--graph);
+    /* Grow from the bar's own bottom edge */
+    transform-box: fill-box;
+    transform-origin: bottom;
+    /* `both`: before its turn, a bar already looks like the first moment (flat) */
+    animation: grow 0.45s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+}
+.line {
+    fill: none;
+    stroke: var(--graph);
+    stroke-width: 2;
+    stroke-linejoin: round;
+    /* One dash as long as the whole line, pushed out of sight and then pulled in */
+    stroke-dasharray: 1;
+    animation: draw 0.8s ease-out both;
+}
+.dot {
+    fill: var(--graph);
+    stroke: var(--card-bg);
+    stroke-width: 2;
+    animation: appear 0.2s both;
+}
+
+/* Today isn't finished */
+.today {
+    fill-opacity: 0.45;
+}
+/* fill-opacity, not opacity: the dots' own animation already uses opacity */
+.faded {
+    fill-opacity: 0.35;
+}
+
+@keyframes grow {
+    from { transform: scaleY(0); }
+}
+@keyframes draw {
+    from { stroke-dashoffset: 1; }
+    to   { stroke-dashoffset: 0; }
+}
+@keyframes appear {
+    from { opacity: 0; }
+}
+
+/* Some people turn animations off in their phone's settings (they can cause dizziness) */
+@media (prefers-reduced-motion: reduce) {
+    .bar,
+    .line,
+    .dot {
+        animation: none;
+    }
+}
+
+/* Computers: the two graphs of Mix next to each other */
+@media (min-width: 768px) {
+    .sideBySide {
+        grid-template-columns: 1fr 1fr;
+    }
+    .tab {
+        font-size: 1rem;
+    }
+}

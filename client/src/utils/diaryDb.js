@@ -118,6 +118,26 @@ export const getFilledDays = async (userId, first, last) => {
     return new Set(entries.map((entry) => entry.date));
 };
 
+// Everything between two date keys (included), for the Progress graphs
+export const getEntriesBetween = (userId, first, last) =>
+    db.entries
+        .where('[userId+date]')
+        .between([userId, first], [userId, last], true, true)
+        .filter((entry) => entry.deleted === 0)
+        .toArray();
+
+// The date key of the oldest entry, or null for an empty diary. The Progress page uses it
+// to know when there's nothing earlier to go back to.
+// Searching by [userId+date] goes through the days in order, so the first match is the oldest.
+export const getFirstDay = async (userId) => {
+    const oldest = await db.entries
+        .where('[userId+date]')
+        .between([userId, Dexie.minKey], [userId, Dexie.maxKey])
+        .filter((entry) => entry.deleted === 0)
+        .first();
+    return oldest ? oldest.date : null;
+};
+
 // ---------- The weight and the day's note (one of each per day) ----------
 //
 // These two always sit at the top of the day, so their ID is built from the day

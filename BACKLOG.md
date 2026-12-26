@@ -453,21 +453,28 @@ Things noticed while using the live app every day, before starting React Native.
   - Decided: a "Track fiber" switch in Settings, off by default. On: a Fiber box in the food and quick food forms, fiber small under Carbs in recipe totals, and in the diary counter and meal lines. Off: Tonic looks like before
   - Old foods and diary entries have no fiber and count as 0 (`fiber ?? 0` everywhere, no database script). Edit a food to add its fiber; past diary entries keep 0
   - Fiber isn't checked against carbs: any number of 0 or more is accepted
-- [ ] Food folders: organize My Foods in folders of your choice (2026-12-25)
+- [x] Food folders: organize My Foods in folders of your choice (2026-12-25, done 2026-12-26)
   - Decided: every food is always in "All foods". Folders can hold folders, up to 3 levels (Meat / Chicken / Frozen). A food is in ONE folder at most: adding it to another moves it. No starter folders. Foods only, not recipes
   - Deleting a folder never deletes a food: its foods and subfolders move up one level. Searching inside a folder includes its subfolders. Moving a folder into another: skipped for now
   - Saved as a `folders` collection (`name`, `parentId`), and a `folderId` on each food (missing = "Not in a folder", so no database script)
   - [x] Step 1: server routes (list, create, rename, delete, move many foods)
   - [x] Step 2: My Foods gets "All foods | Folders", new folder, and a settings button to rename or delete
   - [x] Step 3: "+ Add foods" with checkboxes, and a Folder dropdown in the food form
-  - [ ] Step 4: browse by folder when picking a food for a recipe or the Diary
-- [ ] Our own icons instead of emojis (2026-12-26)
+  - [x] Step 4: browse by folder when picking a food for a recipe or the Diary
+- [x] Our own icons instead of emojis (2026-12-26, done 2026-12-26)
   - Decided: line icons with sharp corners, one colour, taking the colour of the text around them. The side menu uses them too (`react-icons` removed). Sliders for settings, a kettlebell for weight. Folder dropdowns: text only (phones don't allow icons there)
   - The drawings are plain text in `client/src/icons.js`, so the React Native app can use the same file. A test fails if an emoji comes back
 - [ ] Home page circle design (logged in): two halves that complete each other, like a yin-yang or two tomoe commas. Recipes top-left (fades in downward), Foods bottom-right (fades in upward), a closed book in the middle for the Diary showing today's date and calories. Animation every visit (~0.7s), off when the phone asks for "reduce motion"
   - **Waiting for the owner's drawing in Figma**, exported as an SVG file, so the shape is exact (a mockup was tried from a phone sketch on 2026-12-19)
   - New colour jobs `--home-recipes` / `--home-foods` in `colors.css`, pointing at the theme's recipe and food colours
 - [ ] Progress tab with graphs (web): body weight, calories and protein over days or weeks. Moved before React Native (2026-12-17): the web app will be used for a while. Keep the math (averages, trends) in plain JavaScript files apart from the drawing, so the phone app can reuse it
+  - Decided (2026-12-26): tabs Calories | Protein | Weight | Mix. Mix = calories and weight with the same days lined up (under each other on phones, side by side on computers). Bars for food, a line for weight. Calories gold, protein and weight blue
+  - Week (default, 7 days) / Month (30 days) / 6 months (26 weeks) / Year (12 months), with arrows to go back. A week or month bar is the average per logged day
+  - Empty days are gaps and never count in averages (no switch to hide them). Today is faded and not in the average
+  - Tap a bar: its number, and "Open day" for single days. Weight shows the latest and the change. Drawn by us, no chart library. Reads the diary on the phone, so it works offline
+  - Not now: goal line, carbs and fat graphs
+  - [x] Step 1: the math, with tests (`utils/progress.js`)
+  - [ ] Step 2: the page, the graphs with their animation, "Progress" under Diary in the side menu (gold, no icon)
 - [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
   - **Postponed (2026-12-18) until the owner says Tonic is ready for other people.** Do it before sharing Tonic with anyone or publishing to the app stores. It's no harder later, even after React Native
   - Plan so far: Resend (free: 100 emails a day). Its testing mode needs no domain but only sends to the Resend account's own email. Buy the domain at the same time, verify it in Resend, change the "from" address; no code changes
