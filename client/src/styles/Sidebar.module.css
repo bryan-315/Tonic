@@ -66,13 +66,31 @@
     background-color: var(--sidebar-active-bg);
 }
 
-/* The Diary link: its own color, so it stands apart from the recipe-book links */
+/* The Diary link: its own color, so it stands apart from the links below it */
 .diaryLink {
     color: var(--diary);
     font-weight: bold;
 }
 .diaryLinkActive {
     background-color: var(--diary-faded-more);
+}
+
+/* The My Foods link: Tonic's blue, like the food names */
+.foodLink {
+    color: var(--food-name);
+    font-weight: bold;
+}
+.foodLinkActive {
+    background-color: var(--food-active);
+}
+
+/* The My Recipes link: green, like the recipe pages */
+.recipeLink {
+    color: var(--recipe-name);
+    font-weight: bold;
+}
+.recipeLinkActive {
+    background-color: var(--recipe-active);
 }
 
 /* Text next to icon */

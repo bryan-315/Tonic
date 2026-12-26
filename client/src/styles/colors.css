@@ -49,8 +49,10 @@
     --focus-ring:       var(--highlight);     /* outline around the box you're typing in */
 
     /* ── Names ──────────────────────────────────────────────────────── */
-    --food-name:      var(--theme-food);    /* food names in My Foods */
-    --recipe-name:    var(--theme-recipe);  /* recipe names in My Recipes */
+    --food-name:      var(--theme-food);    /* food names in My Foods, the side menu link */
+    --food-active:    color-mix(in srgb, var(--theme-food) 20%, transparent);    /* that link, when you're on it */
+    --recipe-name:    var(--theme-recipe);  /* recipe names in My Recipes, the side menu link */
+    --recipe-active:  color-mix(in srgb, var(--theme-recipe) 20%, transparent);  /* that link, when you're on it */
 
     /* ── Macros (ready, not used yet: macro text is plain text for now) ─ */
     --protein:        var(--theme-protein);
@@ -103,15 +105,11 @@
     --on-diary:          var(--theme-background);  /* text on a solid gold background (chosen tab, filled day) */
 
     /* ── Home page: the two arrows and the book ──────────────────────── */
+    /* Each one's outline, name and underline. The inside is just the page's colour. */
+    --home-foods:        var(--theme-food);
     --home-recipes:      var(--theme-recipe);
-    --on-home-recipes:   var(--theme-background);     /* the word on it */
-    --home-foods:        var(--theme-homeFoods);
-    --on-home-foods:     var(--theme-homeFoodsText);
-    --home-book:         var(--diary);
-    --on-home-book:      var(--on-diary);
-    /* Paper: white with a bit of the diary's gold (light in every theme, like real paper) */
-    --home-pages:        color-mix(in srgb, var(--diary) 15%, white);
-    --home-pages-edge:   color-mix(in srgb, var(--diary) 45%, white);
+    --home-diary:        var(--diary);
+    --home-pages:        color-mix(in srgb, var(--home-diary) 25%, var(--theme-surface));  /* the pages that flick */
 
     /* ── Graphs (the Progress page) ─────────────────────────────────── */
     --graph-calories:  var(--theme-diary);   /* gold */
@@ -125,4 +123,20 @@
     /* ── Pop-up messages (toasts) ───────────────────────────────────── */
     --toast-bg:       var(--theme-surface);
     --toast-border:   var(--card-border);
+}
+
+/*
+  The recipe pages (My Recipes, a recipe, the recipe form) look like the food pages, but in the
+  recipe colour. RecipeColors.js puts this class around them, and inside it these jobs point at
+  the recipe colour instead of the accent. Everything outside (the top bar, the side menu)
+  keeps its normal colours.
+*/
+.recipe-colors {
+    --link:                  var(--theme-recipe);
+    --highlight:             var(--theme-recipe);
+    --highlight-faded:       color-mix(in srgb, var(--theme-recipe) 12%, transparent);
+    --focus-ring:            var(--theme-recipe);
+    --button-main-bg:        var(--theme-recipe);
+    --button-main-hover-bg:  color-mix(in srgb, var(--theme-recipe) 80%, var(--theme-text));
+    --spinner:               var(--theme-recipe);
 }

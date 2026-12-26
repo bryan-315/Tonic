@@ -82,23 +82,24 @@ const Sidebar = ({ children }) => {
                                 </span>
                             </NavLink>
                         </li>
+                        {/* Foods, then recipes: the same order and colors as on the home page */}
                         <li>
-                            <NavLink to="/recipes"
+                            <NavLink to="/foods"
                             className={({ isActive }) =>
-                                `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                                `${styles.navLink} ${styles.foodLink} ${isActive ? styles.foodLinkActive : ''}`
                             }>
                                 <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
-                                    My Recipes
+                                    My Foods
                                 </span>
                             </NavLink>
                         </li>
                         <li>
-                            <NavLink to="/foods"
+                            <NavLink to="/recipes"
                             className={({ isActive }) =>
-                                `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
+                                `${styles.navLink} ${styles.recipeLink} ${isActive ? styles.recipeLinkActive : ''}`
                             }>
                                 <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
-                                    My Foods
+                                    My Recipes
                                 </span>
                             </NavLink>
                         </li>

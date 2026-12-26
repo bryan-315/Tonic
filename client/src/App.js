@@ -29,6 +29,7 @@ import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import Footer from './components/Footer';
 import OfflineBar from './components/OfflineBar';
+import RecipeColors from './components/RecipeColors';
 
 //Style imports
 import layout from "./styles/Layout.module.css";
@@ -86,13 +87,16 @@ const App = () => {
                         <Route path='/foods/:id/edit' element={<EditIngredient />} />
                         {/* The old addresses: /ingredients and anything under it ("/*") */}
                         <Route path='/ingredients/*' element={<RenamedToFoods />} />
-                        {/* Recipes */}
-                        <Route path='/recipes' element={<MyRecipes />} />
-                        <Route path='/recipes/new' element={<CreateRecipe />} />
-                        {/* React Router picks the most specific match, so "/recipes/new" above
-                            still wins over ":id" (it won't think "new" is a recipe ID) */}
-                        <Route path='/recipes/:id' element={<RecipePage />} />
-                        <Route path='/recipes/:id/edit' element={<EditRecipe />} />
+                        {/* Recipes. A route without a path wraps the ones inside it: they
+                            all get the recipe colour. */}
+                        <Route element={<RecipeColors />}>
+                            <Route path='/recipes' element={<MyRecipes />} />
+                            <Route path='/recipes/new' element={<CreateRecipe />} />
+                            {/* React Router picks the most specific match, so "/recipes/new" above
+                                still wins over ":id" (it won't think "new" is a recipe ID) */}
+                            <Route path='/recipes/:id' element={<RecipePage />} />
+                            <Route path='/recipes/:id/edit' element={<EditRecipe />} />
+                        </Route>
                         {/* "*" matches any other address: show a friendly "not found" page */}
                         <Route path='*' element={<NotFound />} />
                     </Routes>

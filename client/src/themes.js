@@ -30,13 +30,11 @@ export const MAIN_COLORS = [
 // They're ready for trying new colours (e.g. a colour per macro) without
 // every theme having to choose them.
 export const EXTRA_COLORS = {
-    food: 'accent',    // food names
-    recipe: 'accent',  // recipe names
+    food: 'accent',    // food names, Foods on the home page
+    recipe: 'accent',  // everything recipes: its pages, its side menu link, Recipes on the home page
     protein: 'text',
     carbs: 'text',
     fat: 'text',
-    homeFoods: 'text',            // the Foods arrow on the home page
-    homeFoodsText: 'background',  // the word on it
 };
 
 export const THEMES = {
@@ -53,6 +51,7 @@ export const THEMES = {
             error:      '#E06C75',
             warning:    '#E5C07B',
             success:    '#98C379',
+            recipe:     '#5CC49A', // mint green
         },
     },
     light: {
@@ -68,8 +67,7 @@ export const THEMES = {
             error:      '#B3363F',
             warning:    '#875600',
             success:    '#2E7234',
-            homeFoods:     '#9DB7BE', // a paler teal than the Recipes arrow
-            homeFoodsText: '#1E2A2F',
+            recipe:     '#1C7A4B', // a deeper green, readable on a light page
         },
     },
 };

@@ -464,11 +464,15 @@ Things noticed while using the live app every day, before starting React Native.
 - [x] Our own icons instead of emojis (2026-12-26, done 2026-12-26)
   - Decided: line icons with sharp corners, one colour, taking the colour of the text around them. The side menu uses them too (`react-icons` removed). Sliders for settings, a kettlebell for weight. Folder dropdowns: text only (phones don't allow icons there)
   - The drawings are plain text in `client/src/icons.js`, so the React Native app can use the same file. A test fails if an emoji comes back
-- [ ] Home page circle design (logged in): two halves that complete each other, like a yin-yang or two tomoe commas. Recipes top-left (fades in downward), Foods bottom-right (fades in upward), a closed book in the middle for the Diary showing today's date and calories. Animation every visit (~0.7s), off when the phone asks for "reduce motion"
+- [x] Home page circle design (logged in): two halves that complete each other, like a yin-yang or two tomoe commas. Recipes top-left (fades in downward), Foods bottom-right (fades in upward), a closed book in the middle for the Diary showing today's date and calories. Animation every visit (~0.7s), off when the phone asks for "reduce motion"
   - Drawn by the owner in Figma (2026-12-26): not a yin-yang after all, but two bent arrows chasing each other clockwise around the book. Made exactly symmetrical in code (`components/HomeWheel.js`)
   - Decided (2026-12-26): both arrows grow from base to tip, their words fade in once they're in place. At the same time the book closes: pages flick over, then the cover. Sharp corners, like the icons. 0.7 seconds, on every home page open
   - Then (2026-12-26): as big as the screen allows, with the old cards' descriptions curved along the arrows, and the three names underlined and in small letters like the "tonic" title. Foods on top (you save foods first, then build recipes), Recipes at the bottom
-  - Colours: `--home-...` in `colors.css`; the light theme has its own paler teal for Foods (`homeFoods` in `themes.js`)
+  - Solid colours were too bright in the dark theme, so (2026-12-26): the page's colour inside, with colour only in the outlines, names and underlines. A light tint fades in on hover
+- [x] A colour for recipes (2026-12-26): mint green, next to Tonic's blue (foods and shared things) and the diary's gold. On the home page, the side menu link and all recipe pages
+  - Picked from a preview: purple was too close to the blue, coral to the gold
+  - It's `recipe` in `themes.js` (one per theme). `.recipe-colors` in `colors.css` recolours the recipe pages
+  - Side menu: My Foods (blue) above My Recipes (green), like the home page
 - [ ] Use the free space on computers (idea from 2026-12-26, not planned yet; the phone layout stays the same)
   - Home: the circle on the left, today's meals and this week's calories on the right. My Foods and My Recipes: cards in 2 or 3 columns. Later: Diary in two columns, bigger Progress graphs, side menu open by default
   - Make a preview first

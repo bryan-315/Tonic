@@ -2,6 +2,8 @@
 
 .wheel {
     --time: 0.7s; /* how long the whole animation takes: change it here */
+    --inside: var(--page-bg);
+    --hover-fade: 0.25s ease; /* how softly the colour comes in when hovered */
 
     position: relative;
     /* Phones: as wide as the screen allows, right past the page's own empty edges */
@@ -23,15 +25,18 @@
     height: 100%;
 }
 
-.recipes { --fill: var(--home-recipes); --word: var(--on-home-recipes); }
-.foods   { --fill: var(--home-foods);   --word: var(--on-home-foods); }
+.recipes { --accent: var(--home-recipes); }
+.foods   { --accent: var(--home-foods); }
 
 .arrowLink {
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
 .arrow {
-    fill: var(--fill);
+    fill: var(--inside);
+    stroke: var(--accent);
+    stroke-width: 6; /* half of it is outside the arrow's shape and gets cut off, so you see 3 */
+    transition: fill var(--hover-fade);
     transform-origin: 154px 154px; /* turn around the middle of the circle */
     animation: slideAround var(--time) cubic-bezier(0.6, 0, 0.2, 1) both;
 }
@@ -39,7 +44,7 @@
     fill: transparent;
 }
 .words {
-    fill: var(--word);
+    fill: var(--accent);
     text-anchor: middle;
     pointer-events: none; /* taps go through to the arrow */
     /* Waits until the arrow is in place */
@@ -52,17 +57,26 @@
 }
 .underline {
     fill: none;
-    stroke: var(--word);
-    stroke-width: 2;
+    stroke: var(--accent);
+    stroke-width: 2.5;
 }
 .text {
+    fill: var(--text);
     font-size: 11px;
 }
 
-/* Hovered with a mouse, or being pressed */
-.arrowLink:hover .arrow,
+/* Hovered with a mouse, or being pressed: a light tint fades in (see `transition` above).
+   "hover: hover" = only with a real mouse. On a phone, a tapped button would stay "hovered". */
+@media (hover: hover) {
+    .arrowLink:hover .arrow {
+        fill: color-mix(in srgb, var(--accent) 18%, var(--inside));
+    }
+    .book:hover .cover {
+        background-color: color-mix(in srgb, var(--home-diary) 18%, var(--inside));
+    }
+}
 .arrowLink:active .arrow {
-    fill: color-mix(in srgb, var(--fill) 85%, var(--word));
+    fill: color-mix(in srgb, var(--accent) 18%, var(--inside));
 }
 /* Reached with the Tab key: an outline along the arrow's own shape */
 .arrowLink:focus {
@@ -97,7 +111,9 @@
 .cover {
     position: absolute;
     inset: 0;
-    background-color: var(--home-book);
+    box-sizing: border-box;
+    border: 0.97cqw solid var(--home-diary); /* as thick as the arrows' outline */
+    background-color: var(--inside);
 }
 
 /* The pages and the cover are attached on the left (the spine). They start turned open,
@@ -111,8 +127,7 @@
     /* A bit smaller than the cover, so none show when the book is closed */
     inset: 1.5cqw 1.2cqw 1.5cqw 0;
     background-color: var(--home-pages);
-    border: 1px solid var(--home-pages-edge);
-    box-sizing: border-box;
+    border-width: 1px;
     animation-delay: calc(var(--n) * var(--time) * 0.07);
 }
 .cover {
@@ -121,11 +136,11 @@
     align-items: center;
     justify-content: center;
     padding-left: 5cqw; /* past the spine line */
-    box-sizing: border-box;
-    color: var(--on-home-book);
+    color: var(--text);
     font-weight: bold;
     line-height: 1.5;
     text-align: center;
+    transition: background-color var(--hover-fade);
     animation-delay: calc(var(--time) * 0.4); /* last: 0.4 + 0.6 = the whole time */
 }
 /* The line along the spine */
@@ -135,15 +150,15 @@
     left: 4cqw;
     top: 0;
     bottom: 0;
-    width: 1cqw;
-    background-color: var(--page-bg);
+    width: 0.97cqw;
+    background-color: var(--home-diary);
 }
-.book:hover .cover,
 .book:active .cover {
-    background-color: color-mix(in srgb, var(--home-book) 88%, var(--on-home-book));
+    background-color: color-mix(in srgb, var(--home-diary) 18%, var(--inside));
 }
 
 .title {
+    color: var(--home-diary);
     font-size: 6.4cqw;
     line-height: 1.6;
     letter-spacing: 0.1em;
