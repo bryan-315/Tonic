@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 
 import DiarySheet from './DiarySheet';
 import FolderFilter from './FolderFilter';
+import Icon from './Icon';
 import Loading from './Loading';
 import useCachedFetch from '../utils/useCachedFetch';
 import useFolderFilter from '../utils/useFolderFilter';
@@ -132,7 +133,7 @@ const MealPicker = ({ onPick, onClose }) => {
                             >
                                 <span className={pickerStyles.rowText}>
                                     <span className={pickerStyles.name}>
-                                        {recipe.favorite && <span className={pickerStyles.favMark} aria-label="Favourite">★</span>}
+                                        {recipe.favorite && <span className={pickerStyles.favMark} role="img" aria-label="Favourite"><Icon name="star" filled /></span>}
                                         {recipe.name}
                                     </span>
                                     <span className={pickerStyles.serving}>{hint}</span>
@@ -166,10 +167,10 @@ const MealPicker = ({ onPick, onClose }) => {
                                 onClick={() => toggleFood(ing._id)}
                                 aria-pressed={isTicked}
                             >
-                                <span className={pickerStyles.check} aria-hidden="true">{isTicked ? '✓' : ''}</span>
+                                <span className={pickerStyles.check} aria-hidden="true">{isTicked && <Icon name="check" />}</span>
                                 <span className={pickerStyles.rowText}>
                                     <span className={pickerStyles.name}>
-                                        {ing.favorite && <span className={pickerStyles.favMark} aria-label="Favourite">★</span>}
+                                        {ing.favorite && <span className={pickerStyles.favMark} role="img" aria-label="Favourite"><Icon name="star" filled /></span>}
                                         {ing.name}
                                     </span>
                                     <span className={pickerStyles.serving}>

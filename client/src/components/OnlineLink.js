@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import toast from 'react-hot-toast';
 
+import needsConnection from '../utils/needsConnection';
 import { useServerReachable } from '../utils/connection';
 
 import styles from '../styles/Ingredients.module.css';
@@ -23,8 +23,7 @@ const OnlineLink = ({ to, state, className, offlineMessage, children }) => {
             className={`${className} ${styles.needsConnection}`}
             // aria-disabled (not disabled) so it can still be tapped to show the message
             aria-disabled="true"
-            // `id` stops the same message from stacking up if tapped several times
-            onClick={() => toast(offlineMessage, { id: 'needs-connection', icon: '📴' })}
+            onClick={() => needsConnection(offlineMessage)}
         >
             {children}
         </button>

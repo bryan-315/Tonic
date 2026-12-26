@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 
+import Icon from './Icon';
 import { useDiarySync } from '../contexts/DiarySyncContext';
 
 import styles from '../styles/Diary.module.css';
@@ -19,7 +20,7 @@ const BackupNote = () => {
     if (!loggedIn) {
         return (
             <p className={`${styles.backupNote} ${styles.backupWarn}`}>
-                ⚠ <Link to="/login">Log in again</Link> to back up
+                <Icon name="warning" /> <Link to="/login">Log in again</Link> to back up
                 {waiting > 0 ? ` (${waiting} change${waiting === 1 ? '' : 's'} waiting)` : ''}
             </p>
         );
@@ -27,12 +28,13 @@ const BackupNote = () => {
 
     const changes = `${waiting} change${waiting === 1 ? '' : 's'}`;
     let text;
+    let icon = null; // the name of the icon before the text, if any
     let warn = false;
-    if (syncing) text = '⟳ Backing up…';
-    else if (problem) { text = `⚠ Backup problem: ${problem}. Tap to try again.`; warn = true; }
+    if (syncing) { text = 'Backing up…'; icon = 'sync'; }
+    else if (problem) { text = `Backup problem: ${problem}. Tap to try again.`; icon = 'warning'; warn = true; }
     else if (waiting > 0 && !online) text = `${changes} waiting, will back up when online`;
     else if (waiting > 0) text = `${changes} waiting to back up`;
-    else text = '✓ Backed up';
+    else { text = 'Backed up'; icon = 'check'; }
 
     return (
         <button
@@ -43,7 +45,7 @@ const BackupNote = () => {
             // aria-live: screen readers hear it when it changes ("Backed up")
             aria-live="polite"
         >
-            {text}
+            {icon && <Icon name={icon} />} {text}
         </button>
     );
 };

@@ -29,6 +29,7 @@
     border: none;
     border-radius: 50%;
     color: var(--text);
+    font-size: 1rem; /* the icon's size follows it */
     cursor: pointer;
     display: flex;
     align-items: center;

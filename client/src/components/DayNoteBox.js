@@ -1,5 +1,7 @@
 import { useState, useEffect, useRef } from 'react';
 
+import Icon from './Icon';
+
 import formStyles from '../styles/IngredientForm.module.css';
 import styles from '../styles/Diary.module.css';
 
@@ -46,7 +48,7 @@ const DayNoteBox = ({ entry, onSave, onClear }) => {
     return (
         <div className={styles.dayBox}>
             <div className={styles.noteLabelRow}>
-                <span className={styles.dayBoxLabel}>📝 Note</span>
+                <span className={styles.dayBoxLabel}><Icon name="note" /> Note</span>
                 <span className={styles.saved} aria-live="polite">{justSaved ? 'Saved' : ''}</span>
             </div>
             <textarea

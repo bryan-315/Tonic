@@ -1,10 +1,11 @@
+import Icon from './Icon';
 import { useSettings } from '../contexts/SettingsContext';
 import { mealAmountText, macrosLine } from '../utils/diaryMeals';
 
 import styles from '../styles/Diary.module.css';
 
-// A little picture for each kind of block
-const ICONS = { recipe: '🍽', ingredient: '🥄', quick: '⚡', note: '📝' };
+// The icon for each kind of block (names from src/icons.js)
+const BLOCK_ICONS = { recipe: 'meal', ingredient: 'food', quick: 'quick', note: 'note' };
 
 // The blocks on a day (meals, quick foods, extra notes), in the order they were added.
 // Each block is a button: tapping it opens it for editing.
@@ -24,7 +25,7 @@ const DiaryBlocks = ({ entries, onOpen }) => {
             {entries.map((entry) => (
                 <li key={entry.id}>
                     <button type="button" className={styles.block} onClick={() => onOpen(entry)}>
-                        <span className={styles.blockIcon} aria-hidden="true">{ICONS[entry.type]}</span>
+                        <span className={styles.blockIcon}><Icon name={BLOCK_ICONS[entry.type]} /></span>
                         {entry.type === 'note' ? (
                             // A note: its text, line breaks kept
                             <span className={styles.blockNote}>{entry.text}</span>

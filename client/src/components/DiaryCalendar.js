@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 
 import DiarySheet from './DiarySheet';
+import Icon from './Icon';
 import { getFilledDays } from '../utils/diaryDb';
 import { monthOf, addMonths, formatMonth, monthRange, monthGrid, formatDay } from '../utils/dates';
 
@@ -36,7 +37,7 @@ const DiaryCalendar = ({ userId, selected, today, onPick, onClose }) => {
                         onClick={() => setShown((m) => addMonths(m, -1))}
                         aria-label="Previous month"
                     >
-                        ‹
+                        <Icon name="left" />
                     </button>
                     <h4 className={styles.monthTitle}>{formatMonth(shown)}</h4>
                     <button
@@ -45,7 +46,7 @@ const DiaryCalendar = ({ userId, selected, today, onPick, onClose }) => {
                         onClick={() => setShown((m) => addMonths(m, 1))}
                         aria-label="Next month"
                     >
-                        ›
+                        <Icon name="right" />
                     </button>
                 </div>
 

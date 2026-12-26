@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
 
+import Icon from './Icon';
 import { useServerReachable, checkServer } from '../utils/connection';
 
 import styles from '../styles/OfflineBar.module.css';
@@ -29,7 +30,7 @@ const OfflineBar = () => {
     return (
         // role="status": screen readers announce it when it appears
         <div className={styles.bar} role="status">
-            <span>📴 Offline: showing saved data.</span>
+            <span><Icon name="offline" /> Offline: showing saved data.</span>
             <button type="button" className={styles.retryBtn} onClick={checkServer}>
                 Try again
             </button>

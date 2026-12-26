@@ -17,7 +17,7 @@ const FolderFilter = ({ filter }) => {
         >
             <option value="">All foods</option>
             {folderOptions(filter.folders).map((option) => (
-                <option key={option.id} value={option.id}>📁 {option.label}</option>
+                <option key={option.id} value={option.id}>{option.label}</option>
             ))}
             <option value={NO_FOLDER}>Not in a folder</option>
         </select>

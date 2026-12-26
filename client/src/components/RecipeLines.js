@@ -1,3 +1,4 @@
+import Icon from './Icon';
 import { lineMacros, formatKcal } from '../utils/macros';
 import { numberOrNaN } from '../utils/numberText';
 
@@ -53,7 +54,7 @@ const RecipeLines = ({ lines, ingredientsById, onLineChange, onRemoveLine, isCha
                                 onClick={() => onRemoveLine(line.key)}
                                 aria-label={`Remove line ${index + 1} (${name})`}
                             >
-                                ✕
+                                <Icon name="close" />
                             </button>
                         )}
                     </div>

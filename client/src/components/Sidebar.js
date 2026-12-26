@@ -1,7 +1,8 @@
 //import { useState } from 'react';
 import { useEffect } from 'react';
 import { NavLink, useLocation } from 'react-router-dom';
-import { FaBars, FaTimes, FaHome, FaBookOpen, FaCog, FaUser } from 'react-icons/fa';
+
+import Icon from './Icon';
 
 import styles from '../styles/Sidebar.module.css'; 
 
@@ -38,7 +39,7 @@ const Sidebar = ({ children }) => {
                 onClick={toggle}
                 aria-label={isOpen ? 'Close sidebar' : 'Open sidebar'}
             >
-                {isOpen ? <FaTimes /> : <FaBars />}
+                <Icon name={isOpen ? 'close' : 'menu'} />
             </button>
             
             {isOpen && <nav className={styles.nav}>
@@ -49,7 +50,7 @@ const Sidebar = ({ children }) => {
                         className={({ isActive }) =>
                             `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                         }>
-                        <FaHome />
+                        <Icon name="home" />
                         { isOpen && <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
                         Home
                         </span>}
@@ -64,7 +65,7 @@ const Sidebar = ({ children }) => {
                             className={({ isActive }) =>
                                 `${styles.navLink} ${styles.diaryLink} ${isActive ? styles.diaryLinkActive : ''}`
                             }>
-                                <FaBookOpen />
+                                <Icon name="book" />
                                 <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
                                     Diary
                                 </span>
@@ -96,7 +97,7 @@ const Sidebar = ({ children }) => {
                             className={({ isActive }) =>
                                 `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                             }>
-                                <FaUser />
+                                <Icon name="account" />
                                 <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
                                     Account
                                 </span>
@@ -109,7 +110,7 @@ const Sidebar = ({ children }) => {
                         className={({ isActive }) =>
                             `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`
                         }>
-                            <FaCog />
+                            <Icon name="settings" />
                             <span className={isOpen ? styles.linkText : styles.linkTextHidden}>
                                 Settings
                             </span>

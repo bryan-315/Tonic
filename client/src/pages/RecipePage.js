@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 
+import Icon from '../components/Icon';
 import Loading from '../components/Loading';
 import OnlineLink from '../components/OnlineLink';
 import useCachedFetch from '../utils/useCachedFetch';
@@ -124,7 +125,7 @@ const RecipePage = () => {
 
     return (
         <div className={pageStyles.page}>
-            <Link to="/recipes" className={styles.back}>← My Recipes</Link>
+            <Link to="/recipes" className={styles.back}><Icon name="back" /> My Recipes</Link>
 
             {recipe.imageUrl && (
                 <img src={recipe.imageUrl} alt={recipe.name} className={styles.photo} />

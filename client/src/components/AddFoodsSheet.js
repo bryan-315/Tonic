@@ -2,6 +2,7 @@ import { useState } from 'react';
 import toast from 'react-hot-toast';
 
 import DiarySheet from './DiarySheet';
+import Icon from './Icon';
 import { matchesSearch, sortItems } from '../utils/sortList';
 import { NO_FOLDER, folderPathText, foodsDirectlyIn } from '../utils/folders';
 
@@ -93,12 +94,12 @@ const AddFoodsSheet = ({ folder, folders, foods, onAdd, onClose }) => {
                                 onClick={() => toggle(food._id)}
                                 aria-pressed={isSelected}
                             >
-                                <span className={styles.check} aria-hidden="true">{isSelected ? '✓' : ''}</span>
+                                <span className={styles.check} aria-hidden="true">{isSelected && <Icon name="check" />}</span>
                                 <span className={styles.rowText}>
                                     <span className={styles.name}>{food.name}</span>
                                     {/* So it's no surprise that adding it here takes it out of there */}
                                     <span className={styles.serving}>
-                                        {where ? `Now in 📁 ${where}` : 'Not in a folder'}
+                                        {where ? <>Now in <Icon name="folder" /> {where}</> : 'Not in a folder'}
                                     </span>
                                 </span>
                                 {food.imageUrl && <img src={food.imageUrl} alt="" className={styles.thumb} />}

@@ -4,6 +4,8 @@ import toast from 'react-hot-toast';
 
 import AddFoodsSheet from './AddFoodsSheet';
 import FolderDialog from './FolderDialog';
+import Icon from './Icon';
+import needsConnection from '../utils/needsConnection';
 import { useServerReachable } from '../utils/connection';
 import useSendJson from '../utils/useSendJson';
 import {
@@ -43,7 +45,7 @@ const FolderBrowser = ({ folders, foods, folderId, updateFolders, updateFoods, o
     // Changing folders needs a connection, like every other change to foods
     const openDialog = (which) => {
         if (!online) {
-            toast('Changing folders needs a connection.', { id: 'needs-connection', icon: '📴' });
+            needsConnection('Changing folders needs a connection.');
             return;
         }
         setDialog(which);
@@ -112,7 +114,7 @@ const FolderBrowser = ({ folders, foods, folderId, updateFolders, updateFoods, o
                             onClick={() => openDialog('settings')}
                             aria-label={`Settings of the folder ${folder.name}`}
                         >
-                            ⚙
+                            <Icon name="settings" />
                         </button>
                     )}
                 </div>
@@ -139,7 +141,7 @@ const FolderBrowser = ({ folders, foods, folderId, updateFolders, updateFoods, o
                         <FolderRow
                             key={one._id}
                             to={folderUrl(one._id)}
-                            icon="📁"
+                            icon="folder"
                             name={one.name}
                             count={foodsAnywhereIn(foods, folders, one._id).length}
                         />
@@ -148,7 +150,7 @@ const FolderBrowser = ({ folders, foods, folderId, updateFolders, updateFoods, o
                     {atTop && looseCount > 0 && (
                         <FolderRow
                             to={folderUrl(NO_FOLDER)}
-                            icon="🍽️"
+                            icon="food"
                             name="Not in a folder"
                             count={looseCount}
                         />
@@ -189,9 +191,9 @@ const FolderBrowser = ({ folders, foods, folderId, updateFolders, updateFoods, o
 const FolderRow = ({ to, icon, name, count }) => (
     <li>
         <Link to={to} className={`${pageStyles.card} ${styles.folderRow}`}>
-            <span aria-hidden="true">{icon}</span>
+            <span className={styles.folderIcon}><Icon name={icon} /></span>
             <span className={styles.folderName}>{name}</span>
-            <span className={styles.count} aria-label={`${count} food${count === 1 ? '' : 's'}`}>{count} ›</span>
+            <span className={styles.count} aria-label={`${count} food${count === 1 ? '' : 's'}`}>{count} <Icon name="right" /></span>
         </Link>
     </li>
 );

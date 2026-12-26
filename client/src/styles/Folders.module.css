@@ -97,6 +97,9 @@
     align-items: center;
     gap: 0.75rem;
 }
+.folderIcon {
+    color: var(--highlight);
+}
 .folderName {
     flex: 1;
     min-width: 0;

@@ -1,0 +1,19 @@
+/* Tonic's icons (Icon.js) */
+.icon {
+    /* em = the size of the text around it, so an icon grows with its text */
+    width: 1.25em;
+    height: 1.25em;
+    flex-shrink: 0;         /* never squashed next to a long name */
+    vertical-align: -0.25em; /* lines it up with the middle of the text */
+    fill: none;
+    /* currentColor = the colour of the text around it */
+    stroke: currentColor;
+    /* Sharp corners, to match the blocky letters of the title */
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+
+/* A chosen star */
+.filled {
+    fill: currentColor;
+}

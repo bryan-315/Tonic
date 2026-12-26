@@ -2,6 +2,7 @@ import { useState, useEffect, useMemo } from 'react';
 import { useAuth } from '../contexts/AuthContext';
 
 import FolderFilter from './FolderFilter';
+import Icon from './Icon';
 import IngredientForm, { blankIngredientForm } from './IngredientForm';
 import { servingText } from '../utils/ingredientText';
 import { matchesSearch, favoritesFirst } from '../utils/sortList';
@@ -107,7 +108,7 @@ const IngredientPicker = ({
                             onClick={() => setCreating(false)}
                             aria-label="Back to the list"
                         >
-                            ✕
+                            <Icon name="close" />
                         </button>
                         <h3 className={styles.title}>New food</h3>
                     </div>
@@ -131,7 +132,7 @@ const IngredientPicker = ({
             <div className={styles.top}>
                 <div className={styles.titleRow}>
                     <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">
-                        ✕
+                        <Icon name="close" />
                     </button>
                     <h3 className={styles.title}>{title}</h3>
                 </div>
@@ -173,11 +174,11 @@ const IngredientPicker = ({
                                         aria-pressed={isSelected}
                                     >
                                         <span className={styles.check} aria-hidden="true">
-                                            {isSelected ? '✓' : ''}
+                                            {isSelected && <Icon name="check" />}
                                         </span>
                                         <span className={styles.rowText}>
                                             <span className={styles.name}>
-                                                {ing.favorite && <span className={styles.favMark} aria-label="Favourite">★</span>}
+                                                {ing.favorite && <span className={styles.favMark} role="img" aria-label="Favourite"><Icon name="star" filled /></span>}
                                                 {ing.name}
                                                 {usedIds.has(ing._id) && (
                                                     <span className={styles.tag}>{usedLabel}</span>

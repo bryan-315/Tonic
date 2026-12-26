@@ -1,5 +1,7 @@
 import { useEffect } from 'react';
 
+import Icon from './Icon';
+
 import styles from '../styles/IngredientPicker.module.css';
 
 // A full-screen panel that slides over the diary page (same look as the recipe form's
@@ -37,7 +39,7 @@ const DiarySheet = ({ title, onClose, top, footer, children }) => {
             <div className={styles.top}>
                 <div className={top ? styles.titleRow : `${styles.titleRow} ${styles.titleRowAlone}`}>
                     <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">
-                        ✕
+                        <Icon name="close" />
                     </button>
                     <h3 className={styles.title}>{title}</h3>
                 </div>

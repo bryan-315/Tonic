@@ -113,6 +113,11 @@
     white-space: nowrap;
 }
 
+/* The kettlebell and the note, in the diary's gold */
+.dayBoxLabel svg {
+    color: var(--diary);
+}
+
 .weightRow {
     display: flex;
     align-items: center;
@@ -197,6 +202,7 @@
 }
 
 .blockIcon {
+    color: var(--diary);
     flex: 0 0 1.5rem;
     font-size: 1.1rem;
     line-height: 1.4;
@@ -253,15 +259,25 @@
 }
 
 .addChoice {
+    display: flex;
+    flex-direction: column; /* the icon above the word */
+    align-items: center;
+    /* from the top, so the three icons line up even when a word wraps */
+    justify-content: flex-start;
+    gap: 0.35rem;
     flex: 1;
     min-height: 52px;
-    padding: 0.25rem;
+    padding: 0.6rem 0.25rem;
     border: 1px solid var(--diary);
     border-radius: 8px;
     background-color: var(--diary-faded);
     color: var(--text);
     font-size: 0.9rem;
     cursor: pointer;
+}
+.addChoice svg {
+    color: var(--diary);
+    font-size: 1.1rem;
 }
 .addChoice:hover {
     background-color: var(--diary-faded-more);

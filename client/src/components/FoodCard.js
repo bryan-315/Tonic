@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useSettings } from '../contexts/SettingsContext';
 
 import FavoriteStar from './FavoriteStar';
+import Icon from './Icon';
 import { servingText, macrosText } from '../utils/ingredientText';
 
 import styles from '../styles/Ingredients.module.css';
@@ -34,7 +35,7 @@ const FoodCard = ({ food, onToggleFavorite, from, folderText }) => {
                     <p className={styles.name}>{food.name}</p>
                     <p className={styles.serving}>{servingText(food.serving)}</p>
                     <p className={styles.macros}>{macrosText(food, settings.showFiber)}</p>
-                    {folderText && <p className={styles.serving}>📁 {folderText}</p>}
+                    {folderText && <p className={styles.serving}><Icon name="folder" /> {folderText}</p>}
                 </div>
             </Link>
             {/* ☆ / ★, placed over the card's right side (see FavoriteStar.js) */}

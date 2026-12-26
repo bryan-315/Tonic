@@ -1,6 +1,7 @@
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 import { useServerReachable } from './connection';
+import needsConnection from './needsConnection';
 
 // Tapping ☆ / ★ on My Foods and My Recipes. Shared, so both lists behave the same.
 //
@@ -28,7 +29,7 @@ const useFavoriteToggle = ({ apiPath, listKey, updateData }) => {
 
     return async (item) => {
         if (!online) {
-            toast('Pinning a favourite needs a connection.', { id: 'needs-connection', icon: '📴' });
+            needsConnection('Pinning a favourite needs a connection.');
             return;
         }
         const favorite = !item.favorite;

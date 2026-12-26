@@ -461,6 +461,9 @@ Things noticed while using the live app every day, before starting React Native.
   - [x] Step 2: My Foods gets "All foods | Folders", new folder, and a settings button to rename or delete
   - [x] Step 3: "+ Add foods" with checkboxes, and a Folder dropdown in the food form
   - [ ] Step 4: browse by folder when picking a food for a recipe or the Diary
+- [ ] Our own icons instead of emojis (2026-12-26)
+  - Decided: line icons with sharp corners, one colour, taking the colour of the text around them. The side menu uses them too (`react-icons` removed). Sliders for settings, a kettlebell for weight. Folder dropdowns: text only (phones don't allow icons there)
+  - The drawings are plain text in `client/src/icons.js`, so the React Native app can use the same file. A test fails if an emoji comes back
 - [ ] Home page circle design (logged in): two halves that complete each other, like a yin-yang or two tomoe commas. Recipes top-left (fades in downward), Foods bottom-right (fades in upward), a closed book in the middle for the Diary showing today's date and calories. Animation every visit (~0.7s), off when the phone asks for "reduce motion"
   - **Waiting for the owner's drawing in Figma**, exported as an SVG file, so the shape is exact (a mockup was tried from a phone sketch on 2026-12-19)
   - New colour jobs `--home-recipes` / `--home-foods` in `colors.css`, pointing at the theme's recipe and food colours

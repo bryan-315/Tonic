@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 
+import Icon from './Icon';
 import { isNumberText, toNumber } from '../utils/numberText';
 import { weightText, MAX_WEIGHT } from '../utils/weight';
 import { useSettings } from '../contexts/SettingsContext';
@@ -68,7 +69,7 @@ const WeightBox = ({ entry, onSave, onClear }) => {
     return (
         <div className={styles.dayBox}>
             <label className={styles.weightRow}>
-                <span className={styles.dayBoxLabel}>⚖ Weight</span>
+                <span className={styles.dayBoxLabel}><Icon name="weight" /> Weight</span>
                 <input
                     ref={inputRef}
                     className={`${formStyles.input} ${styles.weightInput}`}

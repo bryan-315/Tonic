@@ -4,6 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 
+import Icon from '../components/Icon';
 import Loading from '../components/Loading';
 import DayCounter from '../components/DayCounter';
 import WeightBox from '../components/WeightBox';
@@ -204,7 +205,7 @@ const Diary = () => {
             {/* Day switcher: ‹ previous day | the day | next day › */}
             <nav className={styles.dayNav} aria-label="Change day">
                 <Link to={`/diary/${addDays(date, -1)}`} className={styles.arrow} aria-label="Previous day">
-                    ‹
+                    <Icon name="left" />
                 </Link>
                 {/* The title is also the calendar button: tap the day to pick another one */}
                 <button
@@ -215,12 +216,12 @@ const Diary = () => {
                 >
                     <h2 className={styles.dayTitle}>{title}</h2>
                     <p className={styles.daySubtitle}>
-                        📅 {/* Under "Today" / "Yesterday" / "Tomorrow", also say which date it is */}
+                        <Icon name="calendar" /> {/* Under "Today" / "Yesterday" / "Tomorrow", also say which date it is */}
                         {['Today', 'Yesterday', 'Tomorrow'].includes(title) ? formatDay(date) : 'Calendar'}
                     </p>
                 </button>
                 <Link to={`/diary/${addDays(date, 1)}`} className={styles.arrow} aria-label="Next day">
-                    ›
+                    <Icon name="right" />
                 </Link>
             </nav>
             {date !== today && (
@@ -252,13 +253,13 @@ const Diary = () => {
             {addOpen ? (
                 <div className={styles.addChoices}>
                     <button type="button" className={styles.addChoice} onClick={() => startAdding('meal')}>
-                        🍽 Meal
+                        <Icon name="meal" /> Meal
                     </button>
                     <button type="button" className={styles.addChoice} onClick={() => startAdding('quick')}>
-                        ⚡ Quick food
+                        <Icon name="quick" /> Quick food
                     </button>
                     <button type="button" className={styles.addChoice} onClick={() => startAdding('note')}>
-                        📝 Note
+                        <Icon name="note" /> Note
                     </button>
                     <button
                         type="button"
@@ -266,7 +267,7 @@ const Diary = () => {
                         onClick={() => setAddOpen(false)}
                         aria-label="Close the add choices"
                     >
-                        ✕
+                        <Icon name="close" />
                     </button>
                 </div>
             ) : (

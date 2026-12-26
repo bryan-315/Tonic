@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
 import FolderDialog from './FolderDialog';
+import Icon from './Icon';
 import ImageUploader from './ImageUploader';
 import { useSettings } from '../contexts/SettingsContext';
 
@@ -268,7 +269,7 @@ const IngredientForm = ({ initialData, onSubmit, submitLabel = 'Save', onCancel 
                                     onClick={() => removeServingRow(index)}
                                     aria-label={`Remove unit ${index + 1}`}
                                 >
-                                    ✕
+                                    <Icon name="close" />
                                 </button>
                             )}
                         </div>

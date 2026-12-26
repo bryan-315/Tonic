@@ -1,3 +1,5 @@
+import Icon from './Icon';
+
 import styles from '../styles/Ingredients.module.css';
 
 // The ☆ / ★ button on a card in My Foods and My Recipes.
@@ -14,7 +16,7 @@ const FavoriteStar = ({ item, onToggle }) => (
         aria-pressed={item.favorite === true}
         aria-label={item.favorite ? `Unpin ${item.name} from the top` : `Pin ${item.name} to the top`}
     >
-        {item.favorite ? '★' : '☆'}
+        <Icon name="star" filled={item.favorite === true} />
     </button>
 );
 
