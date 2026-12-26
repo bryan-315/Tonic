@@ -102,6 +102,17 @@
     --diary-faded-more:  color-mix(in srgb, var(--diary) 20%, transparent);  /* same, when hovered or chosen */
     --on-diary:          var(--theme-background);  /* text on a solid gold background (chosen tab, filled day) */
 
+    /* ── Home page: the two arrows and the book ──────────────────────── */
+    --home-recipes:      var(--theme-recipe);
+    --on-home-recipes:   var(--theme-background);     /* the word on it */
+    --home-foods:        var(--theme-homeFoods);
+    --on-home-foods:     var(--theme-homeFoodsText);
+    --home-book:         var(--diary);
+    --on-home-book:      var(--on-diary);
+    /* Paper: white with a bit of the diary's gold (light in every theme, like real paper) */
+    --home-pages:        color-mix(in srgb, var(--diary) 15%, white);
+    --home-pages-edge:   color-mix(in srgb, var(--diary) 45%, white);
+
     /* ── Graphs (the Progress page) ─────────────────────────────────── */
     --graph-calories:  var(--theme-diary);   /* gold */
     --graph-protein:   var(--theme-accent);  /* blue (teal in the light theme) */

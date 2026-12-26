@@ -7,7 +7,7 @@
 //   3. barValues()  one number per bar (or null = nothing logged, drawn as a gap)
 //   4. summary()    the number above the graph
 //   5. makeScale()  the numbers on the left side
-import { addDays, fromDateKey, toDateKey, monthOf, addMonths, monthRange } from './dates';
+import { addDays, fromDateKey, toDateKey, monthOf, addMonths, monthRange, formatShortDay } from './dates';
 import { convertWeight } from './weight';
 
 // The four time buttons. Longer times group the days, so there are never more than 30 bars.
@@ -21,7 +21,6 @@ export const RANGES = {
 // ---------- 1. The bars ----------
 
 const format = (key, options) => fromDateKey(key).toLocaleDateString('en-US', options);
-const shortDay = (key) => format(key, { month: 'short', day: 'numeric' }); // "Dec 8"
 
 // Every day from first to last, both included. Date keys compare like normal text.
 const daysBetween = (first, last) => {
@@ -54,7 +53,7 @@ export const makeBars = (range, back, today) => {
             // the end: right at the edge there's no room to centre a date under its bar.
             const tick = count <= 7
                 ? format(day, { weekday: 'short' })
-                : ((count - 1 - i) % 7 === 3 ? shortDay(day) : '');
+                : ((count - 1 - i) % 7 === 3 ? formatShortDay(day) : '');
             return {
                 days: [day],
                 label: format(day, { weekday: 'short', month: 'short', day: 'numeric' }),
@@ -75,7 +74,7 @@ export const makeBars = (range, back, today) => {
             const newMonth = i > 0 && monthOf(first).month !== monthOf(addDays(first, -7)).month;
             return {
                 days: daysBetween(first, last < today ? last : today),
-                label: `${shortDay(first)} – ${shortDay(last)}`,
+                label: `${formatShortDay(first)} – ${formatShortDay(last)}`,
                 tick: newMonth ? format(first, { month: 'short' }) : '',
                 isToday: false,
             };
@@ -105,7 +104,7 @@ export const periodText = (range, bars) => {
     if (RANGES[range].each === 'day') {
         // Another year? Then say which one
         const year = last.slice(0, 4) === toDateKey(new Date()).slice(0, 4) ? '' : `, ${last.slice(0, 4)}`;
-        return `${shortDay(first)} – ${shortDay(last)}${year}`;
+        return `${formatShortDay(first)} – ${formatShortDay(last)}${year}`;
     }
     const monthYear = { month: 'short', year: 'numeric' };
     // The same year isn't said twice (it's also too long for a phone)

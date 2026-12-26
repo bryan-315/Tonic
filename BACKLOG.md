@@ -465,16 +465,21 @@ Things noticed while using the live app every day, before starting React Native.
   - Decided: line icons with sharp corners, one colour, taking the colour of the text around them. The side menu uses them too (`react-icons` removed). Sliders for settings, a kettlebell for weight. Folder dropdowns: text only (phones don't allow icons there)
   - The drawings are plain text in `client/src/icons.js`, so the React Native app can use the same file. A test fails if an emoji comes back
 - [ ] Home page circle design (logged in): two halves that complete each other, like a yin-yang or two tomoe commas. Recipes top-left (fades in downward), Foods bottom-right (fades in upward), a closed book in the middle for the Diary showing today's date and calories. Animation every visit (~0.7s), off when the phone asks for "reduce motion"
-  - **Waiting for the owner's drawing in Figma**, exported as an SVG file, so the shape is exact (a mockup was tried from a phone sketch on 2026-12-19)
-  - New colour jobs `--home-recipes` / `--home-foods` in `colors.css`, pointing at the theme's recipe and food colours
-- [ ] Progress tab with graphs (web): body weight, calories and protein over days or weeks. Moved before React Native (2026-12-17): the web app will be used for a while. Keep the math (averages, trends) in plain JavaScript files apart from the drawing, so the phone app can reuse it
+  - Drawn by the owner in Figma (2026-12-26): not a yin-yang after all, but two bent arrows chasing each other clockwise around the book. Made exactly symmetrical in code (`components/HomeWheel.js`)
+  - Decided (2026-12-26): both arrows grow from base to tip, their words fade in once they're in place. At the same time the book closes: pages flick over, then the cover. Sharp corners, like the icons. 0.7 seconds, on every home page open
+  - Then (2026-12-26): as big as the screen allows, with the old cards' descriptions curved along the arrows, and the three names underlined and in small letters like the "tonic" title. Foods on top (you save foods first, then build recipes), Recipes at the bottom
+  - Colours: `--home-...` in `colors.css`; the light theme has its own paler teal for Foods (`homeFoods` in `themes.js`)
+- [ ] Use the free space on computers (idea from 2026-12-26, not planned yet; the phone layout stays the same)
+  - Home: the circle on the left, today's meals and this week's calories on the right. My Foods and My Recipes: cards in 2 or 3 columns. Later: Diary in two columns, bigger Progress graphs, side menu open by default
+  - Make a preview first
+- [x] Progress tab with graphs (web, done 2026-12-26): body weight, calories and protein over days or weeks. Moved before React Native (2026-12-17): the web app will be used for a while. Keep the math (averages, trends) in plain JavaScript files apart from the drawing, so the phone app can reuse it
   - Decided (2026-12-26): tabs Calories | Protein | Weight | Mix. Mix = calories and weight with the same days lined up (under each other on phones, side by side on computers). Bars for food, a line for weight. Calories gold, protein and weight blue
   - Week (default, 7 days) / Month (30 days) / 6 months (26 weeks) / Year (12 months), with arrows to go back. A week or month bar is the average per logged day
   - Empty days are gaps and never count in averages (no switch to hide them). Today is faded and not in the average
   - Tap a bar: its number, and "Open day" for single days. Weight shows the latest and the change. Drawn by us, no chart library. Reads the diary on the phone, so it works offline
   - Not now: goal line, carbs and fat graphs
   - [x] Step 1: the math, with tests (`utils/progress.js`)
-  - [ ] Step 2: the page, the graphs with their animation, "Progress" under Diary in the side menu (gold, no icon)
+  - [x] Step 2: the page, the graphs with their animation, "Progress" under Diary in the side menu (gold, no icon)
 - [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
   - **Postponed (2026-12-18) until the owner says Tonic is ready for other people.** Do it before sharing Tonic with anyone or publishing to the app stores. It's no harder later, even after React Native
   - Plan so far: Resend (free: 100 emails a day). Its testing mode needs no domain but only sends to the Resend account's own email. Buy the domain at the same time, verify it in Resend, change the "from" address; no code changes

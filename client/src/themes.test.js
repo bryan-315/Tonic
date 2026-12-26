@@ -55,6 +55,16 @@ describe.each(Object.entries(THEMES))('theme "%s"', (key, theme) => {
     ])('%s is readable on %s (contrast 4.5 or more)', (fg, bg) => {
         expect(contrast(theme.colors[fg], theme.colors[bg])).toBeGreaterThanOrEqual(4.5);
     });
+
+    // The words on the home page's arrows and book (some of these are extra colours)
+    test.each([
+        ['background', 'recipe'],
+        ['homeFoodsText', 'homeFoods'],
+        ['background', 'diary'],
+    ])('%s is readable on %s (home page)', (fg, bg) => {
+        const colors = allColors(theme);
+        expect(contrast(colors[fg], colors[bg])).toBeGreaterThanOrEqual(4.5);
+    });
 });
 
 test('the default theme exists', () => {

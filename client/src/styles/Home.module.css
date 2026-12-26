@@ -62,77 +62,28 @@
 
 /* --- Logged in --- */
 
-.sections {
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
+/* Room for the big round menu (its own styles are in HomeWheel.module.css) */
+.wide {
+    max-width: 1000px;
+    padding-top: 1rem;
 }
 
-/* One big card per section */
-.sectionCard {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    padding: 1.25rem 1rem;
-    border: 1px solid var(--card-border);
-    border-radius: 8px;
-    background-color: var(--card-bg);
-    color: var(--text);
-}
-.sectionCard:hover,
-.sectionCard:focus-visible {
-    border-color: var(--highlight);
-}
-
-.sectionName {
-    font-size: 1.2rem;
-    font-weight: bold;
-    color: var(--highlight);
-}
-
-.sectionText {
-    font-size: 0.9rem;
-    opacity: 0.8;
-}
-
-/* The Diary card: the diary's own color, like the Diary link in the side menu */
-.diaryCard {
-    border-color: var(--diary);
-    /* color-mix: the diary color, faded to 8% over a see-through background */
-    background-color: var(--diary-faded);
-}
-.diaryCard:hover,
-.diaryCard:focus-visible {
-    border-color: var(--diary);
-    background-color: var(--diary-faded-more);
-}
-.diaryName {
-    color: var(--diary);
-}
-
-/* Wider screens: buttons and cards side by side */
+/* Wider screens: buttons side by side */
 @media (min-width: 600px) {
     .page {
         padding: 2.5rem 2rem;
     }
+    .wide {
+        padding-top: 1.25rem;
+    }
     .title {
         font-size: 2rem;
     }
-    .buttons,
-    .sections {
+    .buttons {
         flex-direction: row;
     }
-    /* flex-wrap lets the cards go onto a second line, so the Diary card can
-       take the whole first line and the other two sit side by side under it */
-    .sections {
-        flex-wrap: wrap;
-    }
     .primaryBtn,
-    .secondaryBtn,
-    .sectionCard {
+    .secondaryBtn {
         flex: 1;
-    }
-    .diaryCard {
-        flex-basis: 100%;
     }
 }

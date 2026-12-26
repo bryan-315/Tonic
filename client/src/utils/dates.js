@@ -47,6 +47,10 @@ export const addDays = (key, days) => {
 export const formatDay = (key) =>
     fromDateKey(key).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 
+// "2026-11-23" -> "Nov 23"
+export const formatShortDay = (key) =>
+    fromDateKey(key).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+
 // ---------- Months, for the calendar ----------
 // A month is { year: 2026, month: 11 } (month counted from 1, like people do)
 

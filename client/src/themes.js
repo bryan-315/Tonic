@@ -35,6 +35,8 @@ export const EXTRA_COLORS = {
     protein: 'text',
     carbs: 'text',
     fat: 'text',
+    homeFoods: 'text',            // the Foods arrow on the home page
+    homeFoodsText: 'background',  // the word on it
 };
 
 export const THEMES = {
@@ -66,6 +68,8 @@ export const THEMES = {
             error:      '#B3363F',
             warning:    '#875600',
             success:    '#2E7234',
+            homeFoods:     '#9DB7BE', // a paler teal than the Recipes arrow
+            homeFoodsText: '#1E2A2F',
         },
     },
 };

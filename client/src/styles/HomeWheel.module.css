@@ -1,0 +1,197 @@
+/* The round menu on the home page (HomeWheel.js): two arrows around a book. */
+
+.wheel {
+    --time: 0.7s; /* how long the whole animation takes: change it here */
+
+    position: relative;
+    /* Phones: as wide as the screen allows, right past the page's own empty edges */
+    width: calc(100% + 2.5rem);
+    aspect-ratio: 1; /* always a square */
+    /* Phones are taller than wide, so there is room left over: put half of it above the wheel.
+       17rem = about the top bar, the greeting and a bit of footer. Never less than 0. */
+    margin: max(0px, (100vh - 100vw - 17rem) / 2) -1.25rem 0;
+    /* Makes "cqw" work inside: 1cqw = 1% of the wheel's width. The book uses it for every
+       size, so it grows and shrinks together with the arrows. */
+    container-type: inline-size;
+}
+
+/* ---------- The arrows ---------- */
+
+.drawing {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.recipes { --fill: var(--home-recipes); --word: var(--on-home-recipes); }
+.foods   { --fill: var(--home-foods);   --word: var(--on-home-foods); }
+
+.arrowLink {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.arrow {
+    fill: var(--fill);
+    transform-origin: 154px 154px; /* turn around the middle of the circle */
+    animation: slideAround var(--time) cubic-bezier(0.6, 0, 0.2, 1) both;
+}
+.tapArea {
+    fill: transparent;
+}
+.words {
+    fill: var(--word);
+    text-anchor: middle;
+    pointer-events: none; /* taps go through to the arrow */
+    /* Waits until the arrow is in place */
+    animation: fadeIn 0.25s var(--time) both;
+}
+/* Spaced out and underlined, like "tonic" at the top of the page */
+.word {
+    font-weight: bold;
+    letter-spacing: 0.1em; /* also counted in LETTER_WIDTH in HomeWheel.js */
+}
+.underline {
+    fill: none;
+    stroke: var(--word);
+    stroke-width: 2;
+}
+.text {
+    font-size: 11px;
+}
+
+/* Hovered with a mouse, or being pressed */
+.arrowLink:hover .arrow,
+.arrowLink:active .arrow {
+    fill: color-mix(in srgb, var(--fill) 85%, var(--word));
+}
+/* Reached with the Tab key: an outline along the arrow's own shape */
+.arrowLink:focus {
+    outline: none;
+}
+.arrowLink:focus-visible .tapArea {
+    stroke: var(--text);
+    stroke-width: 3;
+}
+
+/* ---------- The book ---------- */
+
+.book {
+    position: absolute;
+    z-index: 1; /* above the arrows: the open cover reaches over them */
+    left: 32.47cqw;
+    top: 29.87cqw;
+    width: 35.06cqw;
+    height: 40.26cqw;
+    /* Depth: things turning towards you look bigger. Smaller number = stronger. */
+    perspective: 120cqw;
+    animation: fadeIn calc(var(--time) * 0.25) both;
+    -webkit-tap-highlight-color: transparent;
+}
+.book:focus-visible {
+    outline: 2px solid var(--text);
+    outline-offset: 2px;
+}
+
+.back,
+.page,
+.cover {
+    position: absolute;
+    inset: 0;
+    background-color: var(--home-book);
+}
+
+/* The pages and the cover are attached on the left (the spine). They start turned open,
+   lying on the left, and swing shut one after the other. */
+.page,
+.cover {
+    transform-origin: left;
+    animation: turnShut calc(var(--time) * 0.6) ease-in-out both;
+}
+.page {
+    /* A bit smaller than the cover, so none show when the book is closed */
+    inset: 1.5cqw 1.2cqw 1.5cqw 0;
+    background-color: var(--home-pages);
+    border: 1px solid var(--home-pages-edge);
+    box-sizing: border-box;
+    animation-delay: calc(var(--n) * var(--time) * 0.07);
+}
+.cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-left: 5cqw; /* past the spine line */
+    box-sizing: border-box;
+    color: var(--on-home-book);
+    font-weight: bold;
+    line-height: 1.5;
+    text-align: center;
+    animation-delay: calc(var(--time) * 0.4); /* last: 0.4 + 0.6 = the whole time */
+}
+/* The line along the spine */
+.cover::before {
+    content: "";
+    position: absolute;
+    left: 4cqw;
+    top: 0;
+    bottom: 0;
+    width: 1cqw;
+    background-color: var(--page-bg);
+}
+.book:hover .cover,
+.book:active .cover {
+    background-color: color-mix(in srgb, var(--home-book) 88%, var(--on-home-book));
+}
+
+.title {
+    font-size: 6.4cqw;
+    line-height: 1.6;
+    letter-spacing: 0.1em;
+    text-decoration: underline;
+}
+.line {
+    max-width: 100%;
+    min-height: 1.5em; /* keeps its place while the diary is being read */
+    font-size: 4.3cqw;
+    overflow: hidden; /* a gigantic number can't stick out of the book */
+}
+/* The words are printed on the FRONT: seen from behind, while the cover is open, they're hidden */
+.title,
+.line {
+    animation: showFront calc(var(--time) * 0.6) calc(var(--time) * 0.4) both;
+}
+
+/* ---------- The movements ---------- */
+
+/* Half a circle back is exactly where the other arrow is, so at the start nothing shows */
+@keyframes slideAround {
+    from { transform: rotate(-180deg); }
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+}
+@keyframes turnShut {
+    from { transform: rotateY(-165deg); }
+}
+/* The cover passes "straight up" (90 degrees) a bit before the middle */
+@keyframes showFront {
+    0%, 45% { opacity: 0; }
+    55%     { opacity: 1; }
+}
+
+/* People who turned animations off in their phone's settings see it finished right away */
+@media (prefers-reduced-motion: reduce) {
+    .wheel,
+    .wheel * {
+        animation: none;
+    }
+}
+
+/* Bigger screens: as big as fits under the top bar and the greeting, so you see it all without
+   scrolling. 100vh = the height of the window. Never smaller than 420px. */
+@media (min-width: 600px) {
+    .wheel {
+        width: min(100%, max(420px, 100vh - 13rem));
+        margin: 0 auto;
+    }
+}

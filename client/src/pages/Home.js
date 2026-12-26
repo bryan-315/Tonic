@@ -2,17 +2,18 @@ import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { useAuth } from '../contexts/AuthContext';
 import { getDayEntries } from '../utils/diaryDb';
-import { todayKey, formatDay } from '../utils/dates';
+import { todayKey, formatShortDay } from '../utils/dates';
 import { ZERO_MACROS, addMacros, formatKcal } from '../utils/macros';
 import { greetingFor } from '../utils/greeting';
+
+import HomeWheel from '../components/HomeWheel';
 
 import styles from '../styles/Home.module.css';
 
 // Home page.
 // - Logged out: what Tonic is, plus Log in / Sign up
-// - Logged in: a greeting that follows the time of day, then big buttons to the main
-//   sections. The Diary button shows today's date and the calories eaten so far.
-// Later: the round "two halves" design (BACKLOG.md, waiting for a Figma drawing).
+// - Logged in: a greeting that follows the time of day, then the round menu
+//   (HomeWheel.js): Recipes, Foods, and the Diary with today's date and calories.
 const Home = () => {
     // Hooks first, before the early return below
     const { user } = useAuth();
@@ -46,14 +47,14 @@ const Home = () => {
         );
     }
 
-    // The Diary button's small line: "Fri, Dec 19 · 1240 kcal".
-    // - still reading the diary: just the date (no "0 kcal" flash for a split second)
-    // - nothing at all logged today: "Nothing logged yet"
+    // The last line on the book:
+    // - still reading the diary: nothing (no "0 kcal" flash for a split second)
+    // - nothing at all logged today: "Empty" (short: it has to fit on the book)
     // - otherwise: the calories so far, added up like the Diary page's counter
     //   (only entries with macros count: meals and quick foods, not weight or notes)
-    let todayText = null;
+    let todayText = '';
     if (entries && entries.length === 0) {
-        todayText = 'Nothing logged yet';
+        todayText = 'Empty';
     } else if (entries) {
         const totals = entries
             .filter((entry) => entry.macros)
@@ -62,29 +63,10 @@ const Home = () => {
     }
 
     return (
-        <div className={styles.page}>
+        <div className={`${styles.page} ${styles.wide}`}>
             {/* "Good morning", "Good evening" or "Hello", by the phone's clock */}
             <h2 className={styles.title}>{greetingFor()}, {user.username}</h2>
-            {/* Big tappable cards to the main sections */}
-            <nav className={styles.sections} aria-label="Main sections">
-                {/* Diary first, full width and in its own color: it's what you open every day.
-                    "/diary" with no date opens today. */}
-                <Link to="/diary" className={`${styles.sectionCard} ${styles.diaryCard}`}>
-                    <span className={`${styles.sectionName} ${styles.diaryName}`}>Diary</span>
-                    <span className={styles.sectionText}>
-                        {formatDay(today)}
-                        {todayText && ` · ${todayText}`}
-                    </span>
-                </Link>
-                <Link to="/recipes" className={styles.sectionCard}>
-                    <span className={styles.sectionName}>My Recipes</span>
-                    <span className={styles.sectionText}>Build meals and see their totals</span>
-                </Link>
-                <Link to="/foods" className={styles.sectionCard}>
-                    <span className={styles.sectionName}>My Foods</span>
-                    <span className={styles.sectionText}>The foods you use, with their macros</span>
-                </Link>
-            </nav>
+            <HomeWheel date={formatShortDay(today)} today={todayText} />
         </div>
     );
 };
