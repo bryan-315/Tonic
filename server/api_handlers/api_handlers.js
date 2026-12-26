@@ -7,6 +7,12 @@ const getOneIngredient = require("./getOneIngredient.js");
 const editIngredient = require("./editIngredient.js");
 const deleteIngredient = require("./deleteIngredient.js");
 const favoriteIngredient = require("./favoriteIngredient.js");
+// Food folders
+const getFolders = require("./getFolders.js");
+const createFolder = require("./createFolder.js");
+const renameFolder = require("./renameFolder.js");
+const deleteFolder = require("./deleteFolder.js");
+const moveFoods = require("./moveFoods.js");
 // Recipes
 const createRecipe = require("./createRecipe.js");
 const getRecipes = require("./getRecipes.js");
@@ -27,6 +33,11 @@ module.exports = {
     editIngredient,
     deleteIngredient,
     favoriteIngredient,
+    getFolders,
+    createFolder,
+    renameFolder,
+    deleteFolder,
+    moveFoods,
     createRecipe,
     getRecipes,
     getOneRecipe,

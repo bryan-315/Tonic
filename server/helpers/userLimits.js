@@ -6,6 +6,7 @@ const { db } = require("../db");
 
 const MAX_INGREDIENTS = 2000;
 const MAX_RECIPES = 1000;
+const MAX_FOLDERS = 200;
 // About 10 diary entries a day for 13 years. Deleted entries count too: they're kept as
 // "tombstones" so other devices learn about the delete (see pushDiary.js).
 const MAX_DIARY_ENTRIES = 50000;
@@ -20,6 +21,13 @@ const ingredientCapError = async (userId) => {
     const count = await db.collection("ingredients").countDocuments({ ownerId: userId, deleted: { $ne: true } });
     return count >= MAX_INGREDIENTS
         ? `You've reached the limit of ${nice(MAX_INGREDIENTS)} foods. Delete some to add new ones.`
+        : null;
+};
+
+const folderCapError = async (userId) => {
+    const count = await db.collection("folders").countDocuments({ ownerId: userId });
+    return count >= MAX_FOLDERS
+        ? `You've reached the limit of ${nice(MAX_FOLDERS)} folders. Delete some to add new ones.`
         : null;
 };
 
@@ -46,8 +54,10 @@ const diaryCapError = async (userId, ids) => {
 module.exports = {
     MAX_INGREDIENTS,
     MAX_RECIPES,
+    MAX_FOLDERS,
     MAX_DIARY_ENTRIES,
     ingredientCapError,
+    folderCapError,
     recipeCapError,
     diaryCapError,
 };

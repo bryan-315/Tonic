@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import toast from 'react-hot-toast';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -14,6 +14,9 @@ const EditIngredient = () => {
     const { id } = useParams();
     const { user, authFetch } = useAuth();
     const navigate = useNavigate();
+    // The list this food was opened from (maybe inside a folder), sent along by FoodCard.js,
+    // so saving goes back to the same place. Opened another way: the normal list.
+    const backTo = useLocation().state?.from || '/foods';
 
     const [ingredient, setIngredient] = useState(null); // the saved ingredient (null = loading)
     const [formData, setFormData] = useState(null);     // the same data, as form text
@@ -58,7 +61,7 @@ const EditIngredient = () => {
         if (!res.ok) throw new Error(data.message || 'Could not save your changes.');
 
         toast.success(`${data.ingredient.name} updated!`);
-        navigate('/foods');
+        navigate(backTo);
     };
 
     // Send the delete. `choice` is "remove" or "keep" when recipes use it, otherwise undefined.
@@ -80,7 +83,7 @@ const EditIngredient = () => {
             if (!res.ok) throw new Error(data.message || 'Could not delete this food.');
 
             toast.success(data.message);
-            navigate('/foods');
+            navigate(backTo);
         } catch (err) {
             toast.error(err.message);
             setDeleting(false);
@@ -113,7 +116,7 @@ const EditIngredient = () => {
         return (
             <div className={styles.page}>
                 <p className={styles.errorBox} role="alert">{error}</p>
-                <p className={styles.prompt}><Link to="/foods">Back to my foods</Link></p>
+                <p className={styles.prompt}><Link to={backTo}>Back to my foods</Link></p>
             </div>
         );
     }

@@ -1,0 +1,169 @@
+/* Folders on My Foods (FolderBrowser.js, FolderDialog.js, and the switch in MyIngredients.js).
+   Phone first; nothing here needs to change on wider screens. */
+
+/* "All foods | Folders": two halves of one bar */
+.views {
+    display: flex;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden; /* keeps the coloured half inside the rounded corners */
+}
+.view {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    color: var(--text);
+}
+.view + .view {
+    border-left: 1px solid var(--border);
+}
+.view:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -2px; /* inside, because .views hides what sticks out */
+}
+.viewOn {
+    background-color: var(--highlight);
+    color: var(--on-highlight);
+    font-weight: bold;
+}
+
+/* Folders / Meat / Chicken          ⚙ */
+.pathRow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 44px;
+    margin-bottom: 0.5rem;
+}
+.path {
+    flex: 1;
+    min-width: 0;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.path a {
+    display: inline-block;
+    padding: 0.6rem 0; /* taller than the text, so it's easy to tap */
+    color: var(--highlight);
+    text-decoration: underline;
+}
+
+/* "+ Add foods" and "+ New folder" */
+.actions {
+    display: flex;
+    flex-wrap: wrap; /* under each other if they don't fit side by side */
+    gap: 0.5rem;
+    margin-bottom: 0.75rem;
+}
+.actionBtn {
+    flex: 1;
+    min-height: 44px;
+    border: 1px dashed var(--highlight);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--highlight);
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.actionBtn:hover {
+    background-color: var(--highlight-faded);
+}
+.settingsBtn {
+    flex: 0 0 44px;
+    height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text);
+    font-size: 1.25rem;
+    cursor: pointer;
+}
+.settingsBtn:hover {
+    background-color: var(--hover-bg);
+}
+
+.folderList {
+    margin-bottom: 0.5rem;
+}
+.folderList:empty {
+    display: none;
+}
+.folderRow {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+.folderName {
+    flex: 1;
+    min-width: 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+.count {
+    color: var(--text-faded);
+    white-space: nowrap;
+}
+
+/* ---------- The pop-up ---------- */
+
+.dialogError {
+    margin: 0 0 0.75rem;
+    padding: 0.75rem;
+    border-radius: 6px;
+    background-color: var(--error-faded);
+    color: var(--error-box-text);
+}
+.nameLabel {
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+.nameInput {
+    min-height: 48px;
+    padding: 0.5rem 0.75rem;
+    box-sizing: border-box;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background-color: var(--input-bg);
+    color: var(--text);
+    /* 16px: smaller text makes phones zoom in when you tap the box */
+    font-size: 16px;
+    font-family: inherit;
+}
+.nameInput:focus {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 1px;
+}
+.saveBtn,
+.dangerBtn {
+    min-height: 48px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.saveBtn {
+    background-color: var(--button-main-bg);
+    color: var(--button-main-text);
+}
+.saveBtn:hover:not(:disabled) {
+    background-color: var(--button-main-hover-bg);
+    color: var(--button-main-hover-text);
+}
+.dangerBtn {
+    border: 1px solid var(--error);
+    background: transparent;
+    color: var(--error);
+}
+.dangerBtn:hover:not(:disabled) {
+    background-color: var(--error-faded);
+}
+.saveBtn:disabled,
+.dangerBtn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}

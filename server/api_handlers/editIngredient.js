@@ -1,6 +1,7 @@
 // Shared database connection, opened once when the server starts (see db.js)
 const { db } = require("../db");
 const { validateIngredient, NAME_COLLATION } = require("../helpers/validateIngredient");
+const { folderFieldForFood } = require("../helpers/folderRules");
 const findOwnIngredient = require("../helpers/findOwnIngredient");
 const { recipesUsingIngredient } = require("../helpers/recipesUsingIngredient");
 const { deletePhotoIfUnused } = require("../helpers/photos");
@@ -20,6 +21,12 @@ const editIngredient = async (req, res) => {
         const { error, value } = validateIngredient(req.body);
         if (error) {
             return res.status(400).json({ status: 400, message: error });
+        }
+
+        // The folder, if one was sent: does it exist, and is it yours?
+        const folderField = await folderFieldForFood(req.body, req.userId);
+        if (folderField.status) {
+            return res.status(folderField.status).json({ status: folderField.status, message: folderField.message });
         }
 
         const ingredients = db.collection("ingredients");
@@ -67,7 +74,7 @@ const editIngredient = async (req, res) => {
         }
 
         // 5. Save
-        const updated = { ...value, updatedAt: new Date() };
+        const updated = { ...value, ...folderField.fields, updatedAt: new Date() };
         await ingredients.updateOne({ _id: found.ingredient._id }, { $set: updated });
 
         res.status(200).json({

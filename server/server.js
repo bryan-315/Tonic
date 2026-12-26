@@ -44,6 +44,11 @@ const {
     editIngredient,
     deleteIngredient,
     favoriteIngredient,
+    getFolders,
+    createFolder,
+    renameFolder,
+    deleteFolder,
+    moveFoods,
     createRecipe,
     getRecipes,
     getOneRecipe,
@@ -119,6 +124,13 @@ App.get("/api/ingredients/:id", requireAuth, getOneIngredient);
 App.patch("/api/ingredients/:id", requireAuth, editIngredient);
 App.delete("/api/ingredients/:id", requireAuth, deleteIngredient);
 App.patch("/api/ingredients/:id/favorite", requireAuth, favoriteIngredient); // pin / unpin (★)
+
+// Food folders: folders can hold foods and other folders, up to 3 levels (see helpers/folderRules.js)
+App.get("/api/folders", requireAuth, getFolders);                // my folders
+App.post("/api/folders", requireAuth, createFolder);
+App.patch("/api/folders/:id", requireAuth, renameFolder);
+App.delete("/api/folders/:id", requireAuth, deleteFolder);       // its foods move up, never deleted
+App.post("/api/folders/move-foods", requireAuth, moveFoods);     // put many foods in a folder at once
 
 // Recipes: also private to each user. Responses include the ingredients the recipes use,
 // so the website can calculate totals.

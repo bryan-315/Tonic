@@ -9,6 +9,7 @@
 // filter(userId): the MongoDB filter that finds that user's documents in that collection.
 const USER_DATA = [
     { collection: "ingredients", filter: (userId) => ({ ownerId: userId }) },
+    { collection: "folders", filter: (userId) => ({ ownerId: userId }) },
     { collection: "recipes", filter: (userId) => ({ ownerId: userId }) },
     { collection: "diaryEntries", filter: (userId) => ({ ownerId: userId }) },
     // The diary's change counter (see pushDiary.js) uses the user's ID as its own _id

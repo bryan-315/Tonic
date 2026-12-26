@@ -449,10 +449,18 @@ Things noticed while using the live app every day, before starting React Native.
   - Decided: "Good morning" 5am–11am, "Good evening" 5pm–10pm, "Hello" the rest of the time (`utils/greeting.js`, tested). The Diary card shows today's date and the calories so far ("Fri, Dec 19 · 1240 kcal"), read from the diary on the phone, so it's instant and works offline
 - [x] New app icon (2026-12-19, done 2026-12-19): lowercase "t" in the title's font (Chivo Mono, bold), underlined. Tonic Dark's blue t, the diary's gold underline, on the dark top-bar colour (a teal-on-cream version looked too much like Tumblr's)
   - Made by `client/tools/make-icons.html`: colours at the top, "Download all 5 icons", replace `client/public/icons/`. The splash screen stays dark
-- [ ] Fiber (optional, part of carbs) for people who track it (2026-12-20)
+- [x] Fiber (optional, part of carbs) for people who track it (2026-12-20, done 2026-12-21)
   - Decided: a "Track fiber" switch in Settings, off by default. On: a Fiber box in the food and quick food forms, fiber small under Carbs in recipe totals, and in the diary counter and meal lines. Off: Tonic looks like before
   - Old foods and diary entries have no fiber and count as 0 (`fiber ?? 0` everywhere, no database script). Edit a food to add its fiber; past diary entries keep 0
   - Fiber isn't checked against carbs: any number of 0 or more is accepted
+- [ ] Food folders: organize My Foods in folders of your choice (2026-12-25)
+  - Decided: every food is always in "All foods". Folders can hold folders, up to 3 levels (Meat / Chicken / Frozen). A food is in ONE folder at most: adding it to another moves it. No starter folders. Foods only, not recipes
+  - Deleting a folder never deletes a food: its foods and subfolders move up one level. Searching inside a folder includes its subfolders. Moving a folder into another: skipped for now
+  - Saved as a `folders` collection (`name`, `parentId`), and a `folderId` on each food (missing = "Not in a folder", so no database script)
+  - [x] Step 1: server routes (list, create, rename, delete, move many foods)
+  - [ ] Step 2: My Foods gets "All foods | Folders", new folder, and a settings button to rename or delete
+  - [ ] Step 3: "+ Add foods" with checkboxes, and a Folder dropdown in the food form
+  - [ ] Step 4: browse by folder when picking a food for a recipe or the Diary
 - [ ] Home page circle design (logged in): two halves that complete each other, like a yin-yang or two tomoe commas. Recipes top-left (fades in downward), Foods bottom-right (fades in upward), a closed book in the middle for the Diary showing today's date and calories. Animation every visit (~0.7s), off when the phone asks for "reduce motion"
   - **Waiting for the owner's drawing in Figma**, exported as an SVG file, so the shape is exact (a mockup was tried from a phone sketch on 2026-12-19)
   - New colour jobs `--home-recipes` / `--home-foods` in `colors.css`, pointing at the theme's recipe and food colours
