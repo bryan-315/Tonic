@@ -60,6 +60,7 @@ const {
     createShare,
     getShares,
     openShare,
+    addShare,
     deleteShare,
 } = require("./api_handlers/api_handlers.js");
 
@@ -156,6 +157,7 @@ App.get("/api/diary/changes", requireAuth, getDiaryChanges);   // get changes ma
 App.post("/api/shares", requireAuth, createShare);
 App.get("/api/shares", requireAuth, getShares);                // my links
 App.get("/api/shares/:code", openShare);                       // NO login: anyone with the link can look
+App.post("/api/shares/:code/add", requireAuth, addShare);      // copy it all into my account
 App.delete("/api/shares/:id", requireAuth, deleteShare);       // turn a link off
 
 // Users endpoints

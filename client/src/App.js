@@ -23,6 +23,7 @@ import Progress from './pages/Progress';
 import Settings from './pages/Settings';
 import Account from './pages/Account';
 import NotFound from './pages/NotFound';
+import SharedPage from './pages/SharedPage';
 
 // Component imports
 import Navbar from './components/Navbar';
@@ -81,6 +82,8 @@ const App = () => {
                         <Route path='/progress' element={<Progress />} />
                         <Route path='/settings' element={<Settings />} />
                         <Route path='/account' element={<Account />} />
+                        {/* A shared link: anyone can look, with or without an account */}
+                        <Route path='/share/:code' element={<SharedPage />} />
                         {/* Foods ("ingredients" in the code) */}
                         <Route path='/foods' element={<MyIngredients />} />
                         <Route path='/foods/new' element={<CreateIngredient />} />

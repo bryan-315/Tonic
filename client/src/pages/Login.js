@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useAuth } from "../contexts/AuthContext";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { fetchTracked } from "../utils/connection";
 
 import styles from "../styles/Auth.module.css";
@@ -19,6 +19,11 @@ const Login = () => {
     const [message, setMessage] = useState("");
     const navigate = useNavigate();
     const { user, login } = useAuth();
+    // Where to go afterwards: back to the page that sent you here (a shared link), or home.
+    // `state` comes from our own <Link state={...}>, never from the web address, so a link can't
+    // use it to send you to another website.
+    const location = useLocation();
+    const goTo = location.state?.from || '/';
 
     // Functions
     const handleInputChange = (e) => {
@@ -62,7 +67,7 @@ const Login = () => {
             setLoading(false);
             // login() returns false if this device holds another account's diary changes that
             // aren't backed up, and the person chose not to lose them (see AuthContext.js)
-            if (await login(data.user, data.token)) navigate('/');
+            if (await login(data.user, data.token)) navigate(goTo);
         } catch (err) {
             setLoading(false);
             // Handle error
@@ -109,7 +114,7 @@ const Login = () => {
                 </button>
                 {/*{!loading && <button type="submit">Log in</button>}
                 {loading && <button disabled>Loading...</button>}*/}
-            <p>Don't have an account? <Link to="/signup">Sign up</Link></p>
+            <p>Don't have an account? <Link to="/signup" state={location.state}>Sign up</Link></p>
             </form>
         </>}
         {user && <div>

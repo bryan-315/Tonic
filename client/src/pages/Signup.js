@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useAuth } from "../contexts/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import toast from "react-hot-toast";
 import { fetchTracked } from "../utils/connection";
 
@@ -18,6 +18,11 @@ const Signup = () => {
     const { login } = useAuth();
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
+    // Where to go afterwards: back to the page that sent you here (a shared link), or home.
+    // `state` comes from our own <Link state={...}>, never from the web address, so a link can't
+    // use it to send you to another website.
+    const location = useLocation();
+    const goTo = location.state?.from || '/';
 
     // Functions
     const handleInputChange = (e) => {
@@ -68,8 +73,8 @@ const Signup = () => {
                 if (await login(data.user, data.token)) {
                     // Show success message
                     toast.success("Account created successfully!");
-                    // Redirect to home page
-                    navigate('/');
+                    // Redirect to the home page, or back to a shared link
+                    navigate(goTo);
                 } else {
                     toast("Account created. Log in when you're ready.");
                 }

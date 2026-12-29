@@ -125,3 +125,133 @@
     gap: 0.5rem;
     margin-top: 0.5rem;
 }
+
+/* ---------- The page someone sees when they open a link (SharedPage.js) ---------- */
+
+.recipeCard:hover {
+    border-color: var(--card-border); /* it's not a link, so no link-like border */
+}
+.recipeSummary {
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+}
+.lines {
+    margin: 0.75rem 0 0;
+    padding: 0.75rem 0 0 1.25rem;
+    border-top: 1px solid var(--line);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+.notes {
+    margin: 0.75rem 0 0;
+    white-space: pre-line; /* keeps the line breaks as typed */
+    overflow-wrap: anywhere;
+}
+
+/* "1 recipe", "3 foods" */
+.listTitle {
+    margin: 1.25rem 0 0.5rem;
+    font-size: 1.1rem;
+}
+
+/* The buttons at the end. sticky = they stay in view at the bottom of the screen while
+   scrolling a long list. */
+.addBar {
+    position: sticky;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    padding: 0.75rem 0;
+    background-color: var(--page-bg);
+}
+.mainBtn,
+.outlineLink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 0.25rem 1rem;
+    box-sizing: border-box;
+    border: 1px solid var(--button-main-bg);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1rem;
+    text-align: center;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+}
+.mainBtn {
+    background-color: var(--button-main-bg);
+    color: var(--button-main-text);
+}
+.mainBtn:hover:not(:disabled) {
+    background-color: var(--button-main-hover-bg);
+    color: var(--button-main-hover-text);
+}
+.mainBtn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.outlineLink {
+    border-color: var(--highlight);
+    color: var(--highlight);
+}
+.outlineLink:hover {
+    background-color: var(--highlight-faded);
+}
+.nextLinks {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+/* ---------- Same name, different food (ShareChoices.js) ---------- */
+
+.question {
+    margin: 1rem 0 0;
+    padding: 0.5rem 1rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    min-width: 0; /* a fieldset won't get narrower than its content without this */
+}
+.questionName {
+    padding: 0 0.35rem;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+.sides {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.side {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.answer {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 48px;
+    padding: 0.25rem 0;
+    cursor: pointer;
+}
+.answer input {
+    flex: 0 0 1.25rem;
+    height: 1.25rem;
+    accent-color: var(--highlight);
+}
+.answerOff {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.answerText {
+    display: block;
+    font-size: 0.85rem;
+    opacity: 0.8;
+    overflow-wrap: anywhere;
+}

@@ -3,6 +3,7 @@
 /* Logo on the left, login buttons on the right */
 .navbar {
     display: flex;
+    flex-wrap: wrap; /* narrow phone: buttons that don't fit go under the logo, not off the screen */
     align-items: center;
     justify-content: space-between;
     gap: 0.75rem;
@@ -41,6 +42,7 @@
     background-color: var(--button-main-bg);
     color: var(--button-main-text);
     font-size: 0.9rem;
+    white-space: nowrap;
     cursor: pointer;
     transition: background 0.2s;
 }

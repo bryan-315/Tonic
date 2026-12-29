@@ -486,7 +486,7 @@ Things noticed while using the live app every day, before starting React Native.
   - Not now: goal line, carbs and fat graphs
   - [x] Step 1: the math, with tests (`utils/progress.js`)
   - [x] Step 2: the page, the graphs with their animation, "Progress" under Diary in the side menu (gold, no icon)
-- [ ] Share foods and recipes with a link (planned 2026-12-29). So people who don't want to search every macro (parents, friends) can get them from someone who did. Does most of what the social part was wanted for
+- [x] Share foods and recipes with a link (done 2026-12-29). So people who don't want to search every macro (parents, friends) can get them from someone who did. Does most of what the social part was wanted for
   - Links only, no files: a link is tap, look, add. A file is only better as a personal backup (maybe later)
   - The other person gets their own copy: changes on one side never reach the other
   - One link can hold one recipe, several picked foods and recipes, or a whole food folder. A recipe brings its foods along
@@ -498,7 +498,8 @@ Things noticed while using the live app every day, before starting React Native.
   - [x] Preview of the screens
   - [x] Step 1: server: make, list, open and turn off links (`helpers/shareRules.js`). At most 50 links per person, 20 recipes and 200 foods per link
   - [x] Step 2: Share buttons, picking several, the list of links on the Account page
-  - [ ] Step 3: the page they open, adding everything, same names. Push only when all three work together
+  - Same name and numbers = theirs is used, so adding a link twice makes no doubles. Same rules for recipes (`helpers/planShareAdd.js`)
+  - [x] Step 3: the page they open, adding everything, same names. Push only when all three work together
 - [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
   - **Postponed (2026-12-18) until the owner says Tonic is ready for other people.** Do it before sharing Tonic with anyone or publishing to the app stores. It's no harder later, even after React Native
   - **Next after sharing by link (2026-12-29)**, before the owner's parents join and before React Native: a friend uses Tonic now, and a forgotten password can't be reset

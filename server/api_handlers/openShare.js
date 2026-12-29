@@ -1,6 +1,6 @@
 // Shared database connection, opened once when the server starts (see db.js)
 const { db } = require("../db");
-const { isShareCode } = require("../helpers/shareRules");
+const { findLiveShare, SHARE_GONE } = require("../helpers/findLiveShare");
 
 // GET /api/shares/:code
 // What someone sees when they open a link. The ONLY route with user data that needs no login:
@@ -8,17 +8,10 @@ const { isShareCode } = require("../helpers/shareRules");
 // and never the owner's ID or email.
 const openShare = async (req, res) => {
     // The same answer whether the link is wrong, expired or turned off
-    const notFound = () => res.status(404).json({
-        status: 404,
-        message: "This link doesn't work anymore. Ask for a new one.",
-    });
+    const notFound = () => res.status(404).json({ status: 404, message: SHARE_GONE });
 
     try {
-        const { code } = req.params;
-        if (!isShareCode(code)) return notFound();
-
-        // The database deletes expired links about once a minute, so check the date here too
-        const share = await db.collection("shares").findOne({ code, expiresAt: { $gt: new Date() } });
+        const share = await findLiveShare(req.params.code);
         if (!share) return notFound();
 
         // The username is looked up now, not copied, so it's right even after a name change.

@@ -27,12 +27,14 @@ const getDiaryChanges = require("./getDiaryChanges.js");
 const createShare = require("./createShare.js");
 const getShares = require("./getShares.js");
 const openShare = require("./openShare.js");
+const addShare = require("./addShare.js");
 const deleteShare = require("./deleteShare.js");
 
 module.exports = {
     createShare,
     getShares,
     openShare,
+    addShare,
     deleteShare,
     pushDiary,
     getDiaryChanges,

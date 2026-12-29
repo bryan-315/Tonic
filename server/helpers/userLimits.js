@@ -16,26 +16,27 @@ const MAX_DIARY_ENTRIES = 50000;
 // "2000" -> "2,000", for friendlier messages
 const nice = (n) => n.toLocaleString("en-US");
 
-// Each returns an error message if the user is at the cap, or null if there's room.
+// Each returns an error message if there's no room for more, or null if there is.
+// adding: how many you want to save. Usually 1; adding a shared link can be many (addShare.js).
 
 // Ingredients removed with "keep" (soft delete) don't count: they're gone from your list.
-const ingredientCapError = async (userId) => {
+const ingredientCapError = async (userId, adding = 1) => {
     const count = await db.collection("ingredients").countDocuments({ ownerId: userId, deleted: { $ne: true } });
-    return count >= MAX_INGREDIENTS
+    return count + adding > MAX_INGREDIENTS
         ? `You've reached the limit of ${nice(MAX_INGREDIENTS)} foods. Delete some to add new ones.`
         : null;
 };
 
-const folderCapError = async (userId) => {
+const folderCapError = async (userId, adding = 1) => {
     const count = await db.collection("folders").countDocuments({ ownerId: userId });
-    return count >= MAX_FOLDERS
+    return count + adding > MAX_FOLDERS
         ? `You've reached the limit of ${nice(MAX_FOLDERS)} folders. Delete some to add new ones.`
         : null;
 };
 
-const recipeCapError = async (userId) => {
+const recipeCapError = async (userId, adding = 1) => {
     const count = await db.collection("recipes").countDocuments({ ownerId: userId });
-    return count >= MAX_RECIPES
+    return count + adding > MAX_RECIPES
         ? `You've reached the limit of ${nice(MAX_RECIPES)} recipes. Delete some to add new ones.`
         : null;
 };
