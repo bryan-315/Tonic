@@ -7,6 +7,8 @@ const { db } = require("../db");
 const MAX_INGREDIENTS = 2000;
 const MAX_RECIPES = 1000;
 const MAX_FOLDERS = 200;
+// Links that still work. Each one holds a copy of its foods and recipes, so they take real space.
+const MAX_SHARES = 50;
 // About 10 diary entries a day for 13 years. Deleted entries count too: they're kept as
 // "tombstones" so other devices learn about the delete (see pushDiary.js).
 const MAX_DIARY_ENTRIES = 50000;
@@ -38,6 +40,13 @@ const recipeCapError = async (userId) => {
         : null;
 };
 
+const shareCapError = async (userId) => {
+    const count = await db.collection("shares").countDocuments({ ownerId: userId, expiresAt: { $gt: new Date() } });
+    return count >= MAX_SHARES
+        ? `You've reached the limit of ${nice(MAX_SHARES)} links. Turn some off to make new ones.`
+        : null;
+};
+
 // For a diary backup: only entries the server doesn't have yet make the diary grow
 // (changes to existing entries replace them). `ids` are the ids being backed up.
 const diaryCapError = async (userId, ids) => {
@@ -55,9 +64,11 @@ module.exports = {
     MAX_INGREDIENTS,
     MAX_RECIPES,
     MAX_FOLDERS,
+    MAX_SHARES,
     MAX_DIARY_ENTRIES,
     ingredientCapError,
     folderCapError,
     recipeCapError,
+    shareCapError,
     diaryCapError,
 };

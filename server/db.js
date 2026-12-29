@@ -34,6 +34,16 @@ const connectToDb = async () => {
     const diaryEntries = db.collection("diaryEntries");
     await diaryEntries.createIndex({ ownerId: 1, id: 1 }, { unique: true });
     await diaryEntries.createIndex({ ownerId: 1, seq: 1 });
+
+    // Shared links (see helpers/shareRules.js)
+    // - code: find a link fast, and never two links with the same code
+    // - ownerId: my list of links
+    // - expiresAt: a "TTL" (time to live) index. MongoDB itself deletes each link once its
+    //   expiresAt date has passed, so old ones don't pile up and we need no cleanup code.
+    const shares = db.collection("shares");
+    await shares.createIndex({ code: 1 }, { unique: true });
+    await shares.createIndex({ ownerId: 1 });
+    await shares.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 };
 
 // Called when the server shuts down (Ctrl+C), to hang up politely.

@@ -23,8 +23,17 @@ const favoriteRecipe = require("./favoriteRecipe.js");
 // Diary backup
 const pushDiary = require("./pushDiary.js");
 const getDiaryChanges = require("./getDiaryChanges.js");
+// Sharing with a link
+const createShare = require("./createShare.js");
+const getShares = require("./getShares.js");
+const openShare = require("./openShare.js");
+const deleteShare = require("./deleteShare.js");
 
 module.exports = {
+    createShare,
+    getShares,
+    openShare,
+    deleteShare,
     pushDiary,
     getDiaryChanges,
     createIngredient,

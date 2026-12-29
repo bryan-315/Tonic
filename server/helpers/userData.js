@@ -11,6 +11,8 @@ const USER_DATA = [
     { collection: "ingredients", filter: (userId) => ({ ownerId: userId }) },
     { collection: "folders", filter: (userId) => ({ ownerId: userId }) },
     { collection: "recipes", filter: (userId) => ({ ownerId: userId }) },
+    // Links they made (see shareRules.js). They stop working when the account is deleted.
+    { collection: "shares", filter: (userId) => ({ ownerId: userId }) },
     { collection: "diaryEntries", filter: (userId) => ({ ownerId: userId }) },
     // The diary's change counter (see pushDiary.js) uses the user's ID as its own _id
     { collection: "diaryCounters", filter: (userId) => ({ _id: userId }) },

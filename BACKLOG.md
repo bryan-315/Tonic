@@ -400,6 +400,8 @@ Done when:
 
 ## 7. Social (optional)
 
+**After React Native, and only if still missed (2026-12-29):** sharing by link (see "Found while using Tonic") covers most of it.
+
 **Story:** As a user, I want to follow friends and see what they eat, just for fun, without it being required.
 
 Done when:
@@ -484,8 +486,22 @@ Things noticed while using the live app every day, before starting React Native.
   - Not now: goal line, carbs and fat graphs
   - [x] Step 1: the math, with tests (`utils/progress.js`)
   - [x] Step 2: the page, the graphs with their animation, "Progress" under Diary in the side menu (gold, no icon)
+- [ ] Share foods and recipes with a link (planned 2026-12-29). So people who don't want to search every macro (parents, friends) can get them from someone who did. Does most of what the social part was wanted for
+  - Links only, no files: a link is tap, look, add. A file is only better as a personal backup (maybe later)
+  - The other person gets their own copy: changes on one side never reach the other
+  - One link can hold one recipe, several picked foods and recipes, or a whole food folder. A recipe brings its foods along
+  - Same name already there: identical = theirs is used. Different = they choose: keep theirs, or add the new one as "Oats (2)"
+  - Anyone with the link can look, adding needs an account. The link can't be guessed, stops after 30 days, and can be turned off sooner. Never shows diary, weight or email
+  - No photos in the first version (two people sharing one photo makes deleting it tricky)
+  - For the code: shares are a new collection that belongs to a user, so add it to `helpers/userData.js`. Give it a limit in `helpers/userLimits.js`
+  - Decided (2026-12-29): the link shows your username. It's a snapshot: later edits don't change it. A whole folder arrives as a folder (or in theirs, if they have one with that name); other foods arrive without one
+  - [x] Preview of the screens
+  - [x] Step 1: server: make, list, open and turn off links (`helpers/shareRules.js`). At most 50 links per person, 20 recipes and 200 foods per link
+  - [ ] Step 2: Share buttons, picking several, the list of links on the Account page
+  - [ ] Step 3: the page they open, adding everything, same names. Push only when all three work together
 - [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
   - **Postponed (2026-12-18) until the owner says Tonic is ready for other people.** Do it before sharing Tonic with anyone or publishing to the app stores. It's no harder later, even after React Native
+  - **Next after sharing by link (2026-12-29)**, before the owner's parents join and before React Native: a friend uses Tonic now, and a forgotten password can't be reset
   - Plan so far: Resend (free: 100 emails a day). Its testing mode needs no domain but only sends to the Resend account's own email. Buy the domain at the same time, verify it in Resend, change the "from" address; no code changes
   - Before starting: change the owner's account email from the fake one to a real one; mark existing accounts as confirmed
   - Ready for it: every email change goes through `changeEmail.js` (later: save as `pendingEmail`, send a link), users have `emailVerified`, and the password rules live in `helpers/accountRules.js`

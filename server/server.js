@@ -57,6 +57,10 @@ const {
     favoriteRecipe,
     pushDiary,
     getDiaryChanges,
+    createShare,
+    getShares,
+    openShare,
+    deleteShare,
 } = require("./api_handlers/api_handlers.js");
 
 // Other handlers
@@ -146,6 +150,13 @@ App.patch("/api/recipes/:id/favorite", requireAuth, favoriteRecipe); // pin / un
 // The newest change wins, per entry (see pushDiary.js).
 App.post("/api/diary/push", requireAuth, pushDiary);           // send my changes
 App.get("/api/diary/changes", requireAuth, getDiaryChanges);   // get changes made elsewhere
+
+// Sharing foods and recipes with a link. A link holds a copy, and stops working after 30 days
+// (see helpers/shareRules.js).
+App.post("/api/shares", requireAuth, createShare);
+App.get("/api/shares", requireAuth, getShares);                // my links
+App.get("/api/shares/:code", openShare);                       // NO login: anyone with the link can look
+App.delete("/api/shares/:id", requireAuth, deleteShare);       // turn a link off
 
 // Users endpoints
 // Each has its own stricter limit, which runs before the handler (see security.js)
