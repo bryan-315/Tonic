@@ -5,6 +5,7 @@ import { useSettings } from '../contexts/SettingsContext';
 
 import Loading from '../components/Loading';
 import OnlineLink from '../components/OnlineLink';
+import ShareButton from '../components/ShareButton';
 import ListTools from '../components/ListTools';
 import FoodCard from '../components/FoodCard';
 import FolderBrowser from '../components/FolderBrowser';
@@ -17,6 +18,7 @@ import {
 
 import styles from '../styles/Ingredients.module.css';
 import folderStyles from '../styles/Folders.module.css';
+import shareStyles from '../styles/Share.module.css';
 
 // "My Foods" (called ingredients in the code): the logged-in user's saved foods.
 // Two views, chosen by the address so the Back button works between them:
@@ -88,18 +90,28 @@ const MyIngredients = () => {
         <div className={styles.page}>
             <div className={styles.header}>
                 <h2 className={styles.heading}>My Foods</h2>
-                <OnlineLink
-                    to="/foods/new"
-                    // Made from inside a folder: the new food starts in it, and saving comes back here
-                    state={{
-                        from: location.pathname + location.search,
-                        folderId: folderId === NO_FOLDER ? null : folderId,
-                    }}
-                    className={styles.newBtn}
-                    offlineMessage="Adding a food needs a connection."
-                >
-                    + New
-                </OnlineLink>
+                <div className={shareStyles.headerButtons}>
+                    {/* Inside a folder, that folder starts ticked. The key = a fresh button per folder. */}
+                    {ready && ingredients.length > 0 && (
+                        <ShareButton
+                            key={folderId || 'all'}
+                            startTab="foods"
+                            startFolderId={folderId === NO_FOLDER || folderGone ? null : folderId}
+                        />
+                    )}
+                    <OnlineLink
+                        to="/foods/new"
+                        // Made from inside a folder: the new food starts in it, and saving comes back here
+                        state={{
+                            from: location.pathname + location.search,
+                            folderId: folderId === NO_FOLDER ? null : folderId,
+                        }}
+                        className={styles.newBtn}
+                        offlineMessage="Adding a food needs a connection."
+                    >
+                        + New
+                    </OnlineLink>
+                </div>
             </div>
 
             {/* All foods | Folders. Links, not buttons: each view has its own address. */}

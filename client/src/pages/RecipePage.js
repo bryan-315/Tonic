@@ -5,6 +5,7 @@ import { useAuth } from '../contexts/AuthContext';
 import Icon from '../components/Icon';
 import Loading from '../components/Loading';
 import OnlineLink from '../components/OnlineLink';
+import ShareButton from '../components/ShareButton';
 import useCachedFetch from '../utils/useCachedFetch';
 import MacroTotals from '../components/MacroTotals';
 import RecipeLines from '../components/RecipeLines';
@@ -21,6 +22,7 @@ import { perPortion, indexById } from '../utils/macros';
 import pageStyles from '../styles/Ingredients.module.css';   // page width, header, error box
 import formStyles from '../styles/IngredientForm.module.css'; // inputs, labels, hints
 import recipeFormStyles from '../styles/RecipeForm.module.css'; // the totals boxes
+import shareStyles from '../styles/Share.module.css';
 import styles from '../styles/RecipePage.module.css';
 
 // The part of a recipe you can play with on this page: the lines (amount + unit)
@@ -133,14 +135,20 @@ const RecipePage = () => {
 
             <div className={pageStyles.header}>
                 <h2 className={pageStyles.heading}>{recipe.name}</h2>
-                {/* Permanent changes happen on the edit page, which starts from the SAVED recipe */}
-                <OnlineLink
-                    to={`/recipes/${id}/edit`}
-                    className={pageStyles.newBtn}
-                    offlineMessage="Editing a recipe needs a connection. Adjusting it below still works."
-                >
-                    Edit
-                </OnlineLink>
+                <div className={shareStyles.headerButtons}>
+                    <ShareButton
+                        recipe={recipe}
+                        note={anyChanged ? 'This shares your saved recipe, without today\'s changes.' : ''}
+                    />
+                    {/* Permanent changes happen on the edit page, which starts from the SAVED recipe */}
+                    <OnlineLink
+                        to={`/recipes/${id}/edit`}
+                        className={pageStyles.newBtn}
+                        offlineMessage="Editing a recipe needs a connection. Adjusting it below still works."
+                    >
+                        Edit
+                    </OnlineLink>
+                </div>
             </div>
 
             {/* Totals: whole recipe, plus one portion when the portion count is valid */}

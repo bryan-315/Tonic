@@ -497,7 +497,7 @@ Things noticed while using the live app every day, before starting React Native.
   - Decided (2026-12-29): the link shows your username. It's a snapshot: later edits don't change it. A whole folder arrives as a folder (or in theirs, if they have one with that name); other foods arrive without one
   - [x] Preview of the screens
   - [x] Step 1: server: make, list, open and turn off links (`helpers/shareRules.js`). At most 50 links per person, 20 recipes and 200 foods per link
-  - [ ] Step 2: Share buttons, picking several, the list of links on the Account page
+  - [x] Step 2: Share buttons, picking several, the list of links on the Account page
   - [ ] Step 3: the page they open, adding everything, same names. Push only when all three work together
 - [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
   - **Postponed (2026-12-18) until the owner says Tonic is ready for other people.** Do it before sharing Tonic with anyone or publishing to the app stores. It's no harder later, even after React Native

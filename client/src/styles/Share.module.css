@@ -1,0 +1,127 @@
+/* Sharing with a link: the Share button, the window to pick things, the pop-up with the link,
+   and the list of links on the Account page. Phone first.
+   --highlight is blue, or green inside ".recipe-colors" (see colors.css). */
+
+/* Outlined, so the filled button next to it (+ New, Edit) stays the main one */
+.shareBtn,
+.outlineBtn,
+.offBtn,
+.plainBtn {
+    min-height: 44px;
+    padding: 0 0.85rem;
+    border: 1px solid var(--highlight);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--highlight);
+    font-family: inherit;
+    font-size: 1rem;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.shareBtn:hover:not(:disabled),
+.outlineBtn:hover {
+    background-color: var(--highlight-faded);
+}
+.offBtn {
+    border-color: var(--error);
+    color: var(--error);
+}
+.offBtn:hover:not(:disabled) {
+    background-color: var(--error-faded);
+}
+.plainBtn {
+    border-color: transparent;
+    color: var(--text);
+}
+.plainBtn:hover:not(:disabled) {
+    background-color: var(--hover-bg);
+}
+.shareBtn:disabled,
+.offBtn:disabled,
+.plainBtn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Share and + New / Edit, side by side on the right of the page's title */
+.headerButtons {
+    display: flex;
+    flex-shrink: 0; /* a long title wraps instead of squeezing the buttons */
+    gap: 0.5rem;
+}
+
+/* ---------- Picking what to share ---------- */
+
+/* Foods | Recipes */
+.tabs {
+    display: flex;
+    margin-bottom: 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden; /* so the filled tab follows the round corners */
+}
+.tab {
+    flex: 1;
+    min-height: 44px;
+    border: none;
+    background: transparent;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 1rem;
+    cursor: pointer;
+}
+.tabOn {
+    background-color: var(--highlight);
+    color: var(--on-highlight);
+}
+.tab:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: -4px; /* inside: the frame around the tabs would cut it off */
+}
+
+.extra {
+    margin: 0 0 0.5rem;
+    font-size: 0.85rem;
+    text-align: center;
+}
+
+/* ---------- The pop-up with the link ---------- */
+
+.wrap {
+    overflow-wrap: anywhere; /* long names wrap instead of stretching the box */
+}
+.link {
+    width: 100%;
+    margin: 0.75rem 0;
+    text-overflow: ellipsis;
+}
+.small {
+    margin: 0.25rem 0;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.8;
+}
+
+/* ---------- The list on the Account page ---------- */
+
+.sectionTitle {
+    margin: 0 0 0.5rem;
+    font-size: 1.1rem;
+}
+.linkRow {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--card-border);
+    border-radius: 8px;
+    background-color: var(--card-bg);
+}
+.linkName {
+    margin: 0;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+.linkButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}

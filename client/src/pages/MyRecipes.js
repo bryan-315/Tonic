@@ -5,6 +5,7 @@ import { useSettings } from '../contexts/SettingsContext';
 
 import Loading from '../components/Loading';
 import OnlineLink from '../components/OnlineLink';
+import ShareButton from '../components/ShareButton';
 import ListTools from '../components/ListTools';
 import FavoriteStar from '../components/FavoriteStar';
 import useCachedFetch from '../utils/useCachedFetch';
@@ -14,6 +15,7 @@ import useFavoriteToggle from '../utils/useFavoriteToggle';
 
 // Page layout (heading, "+ New", cards, empty/error messages) is shared with My Ingredients
 import pageStyles from '../styles/Ingredients.module.css';
+import shareStyles from '../styles/Share.module.css';
 
 // The macro text on a card, e.g. "412 kcal · 31.5 g protein".
 // With portions set, it shows ONE portion instead: "206 kcal · 15.8 g protein per burrito".
@@ -58,13 +60,16 @@ const MyRecipes = () => {
         <div className={pageStyles.page}>
             <div className={pageStyles.header}>
                 <h2 className={pageStyles.heading}>My Recipes</h2>
-                <OnlineLink
-                    to="/recipes/new"
-                    className={pageStyles.newBtn}
-                    offlineMessage="Making a recipe needs a connection."
-                >
-                    + New
-                </OnlineLink>
+                <div className={shareStyles.headerButtons}>
+                    {recipes && recipes.length > 0 && <ShareButton startTab="recipes" />}
+                    <OnlineLink
+                        to="/recipes/new"
+                        className={pageStyles.newBtn}
+                        offlineMessage="Making a recipe needs a connection."
+                    >
+                        + New
+                    </OnlineLink>
+                </div>
             </div>
 
             {/* 1. Error */}

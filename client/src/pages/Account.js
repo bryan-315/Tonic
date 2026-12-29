@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import toast from 'react-hot-toast';
 
 import { useAuth } from '../contexts/AuthContext';
+import SharedLinks from '../components/SharedLinks';
 import { addedTime } from '../utils/sortList';
 
 import pageStyles from '../styles/Ingredients.module.css'; // page width, heading
@@ -80,6 +81,8 @@ const Account = () => {
                 startValues={() => ({ currentPassword: '', newPassword: '', confirmPassword: '' })}
                 successText={() => 'Password changed. Other devices are logged out.'}
             />
+
+            <SharedLinks />
 
             <DeleteAccount />
         </div>
