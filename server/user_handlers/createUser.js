@@ -9,6 +9,7 @@ const {
     cleanEmail,
     emailError,
     isEmailTaken,
+    isEmailTakenError,
     passwordError,
     hashPassword,
     publicUser,
@@ -75,6 +76,9 @@ const createUser = async (req, res) => {
         // Same shape as login: { user, token }. publicUser() removes the password.
         res.status(201).json({ status: 201, message: "User created successfully", user: publicUser(newUser), token });
     } catch (err) {
+        if (isEmailTakenError(err)) {
+            return res.status(400).json({ status: 400, message: "An account with this email already exists." });
+        }
         console.error("Error during signup:", err);
         res.status(500).json({ status: 500, message: "Server error during signup." });
     }

@@ -1,6 +1,6 @@
 // Shared database connection, opened once when the server starts (see db.js)
 const { db } = require("../db");
-const { cleanEmail, emailError, isEmailTaken, isRightPassword, publicUser } = require("../helpers/accountRules");
+const { cleanEmail, emailError, isEmailTaken, isEmailTakenError, isRightPassword, publicUser } = require("../helpers/accountRules");
 
 // PATCH /api/me/email   body: { email, currentPassword }
 // Change my email (Account page). The email is what you log in with, so the current
@@ -55,6 +55,9 @@ const changeEmail = async (req, res) => {
 
         return res.status(200).json({ status: 200, message: "Email changed.", user: publicUser(updated) });
     } catch (err) {
+        if (isEmailTakenError(err)) {
+            return res.status(400).json({ status: 400, message: "Another account already uses this email." });
+        }
         console.error("changeEmail error:", err);
         return res.status(500).json({ status: 500, message: "Internal server error" });
     }

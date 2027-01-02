@@ -5,8 +5,8 @@ client/node_modules/
 # The finished website made by `yarn build` (Cloudflare builds its own copy)
 client/build/
 
-# Ignore .env file in the server directory
-server/.env
+# Ignore .env files in the server directory: .env, and .env.backup (see server/scripts/backup.js)
+server/.env*
 
 # Ignore .env file in the client directory
 client/.env

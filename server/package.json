@@ -23,7 +23,9 @@
   },
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "backup": "node scripts/backup.js",
+    "test-backup": "node scripts/testBackup.js"
   },
   "engines": {
     "node": "22.x"

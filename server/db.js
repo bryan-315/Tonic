@@ -44,6 +44,20 @@ const connectToDb = async () => {
     await shares.createIndex({ code: 1 }, { unique: true });
     await shares.createIndex({ ownerId: 1 });
     await shares.createIndex({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+
+    // One account per email, enforced by the database itself. The handlers check first, but two
+    // signups at the exact same moment could both be told "free". The database can't be fooled.
+    // partialFilterExpression: only look at users that have an email (very old ones may not).
+    try {
+        await db.collection("users").createIndex(
+            { email: 1 },
+            { unique: true, partialFilterExpression: { email: { $type: "string" } } }
+        );
+    } catch (err) {
+        // This fails if two accounts ALREADY share an email. Tonic still works without the rule
+        // (the handlers keep checking), so warn loudly instead of taking the whole app down.
+        console.error("WARNING: couldn't add the one-account-per-email rule:", err.codeName || err.name);
+    }
 };
 
 // Called when the server shuts down (Ctrl+C), to hang up politely.

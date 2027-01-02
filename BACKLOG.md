@@ -500,12 +500,20 @@ Things noticed while using the live app every day, before starting React Native.
   - [x] Step 2: Share buttons, picking several, the list of links on the Account page
   - Same name and numbers = theirs is used, so adding a link twice makes no doubles. Same rules for recipes (`helpers/planShareAdd.js`)
   - [x] Step 3: the page they open, adding everything, same names. Push only when all three work together
-- [ ] Email confirmation + "Forgot password?" by email: needs an email-sending service. Wanted for real use and for the portfolio (2026-12-17)
-  - **Postponed (2026-12-18) until the owner says Tonic is ready for other people.** Do it before sharing Tonic with anyone or publishing to the app stores. It's no harder later, even after React Native
-  - **Next after sharing by link (2026-12-29)**, before the owner's parents join and before React Native: a friend uses Tonic now, and a forgotten password can't be reset
-  - Plan so far: Resend (free: 100 emails a day). Its testing mode needs no domain but only sends to the Resend account's own email. Buy the domain at the same time, verify it in Resend, change the "from" address; no code changes
-  - Before starting: change the owner's account email from the fake one to a real one; mark existing accounts as confirmed
-  - Ready for it: every email change goes through `changeEmail.js` (later: save as `pendingEmail`, send a link), users have `emailVerified`, and the password rules live in `helpers/accountRules.js`
+- [ ] Get Tonic ready for real users (planned 2026-12-31; three people use it now). In this order:
+  - [x] **Backups** (first: people's foods and recipes exist only in the database, and the free Atlas plan keeps no copies)
+    - [x] `yarn backup` (in `server/`): copies the live database to `TonicBackups` in my user folder, outside the project. About once a week, and before big updates. Uses a database user that can only read
+    - [x] `yarn test-backup`: puts the newest backup in a practice database, compares everything, cleans up. No "restore live" command, on purpose
+    - [x] The database itself refuses two accounts with the same email
+    - [x] Read-only user in Atlas, `server/.env.backup` filled in, first real backup made and tested (2027-01-02). In PowerShell, type `yarn.cmd` instead of `yarn`
+  - [ ] **A domain name**, used for the website and the emails. Before more people join: phones treat a new address as a new app, so everyone backs up their diary, logs in again and reinstalls. The old address keeps working
+  - [ ] **Emails** with Resend (free: 100 a day; use its web API, Render's free plan blocks normal email ports)
+    - "Forgot password?": a link that works once, for one hour. Resetting logs out the other devices
+    - Confirm your email after signing up or changing it. People can use Tonic before confirming, with a small reminder
+    - Before starting: change my account's email from the fake one to a real one; ask my friends to check theirs
+    - Ready for it: every email change goes through `changeEmail.js` (later: save as `pendingEmail`, send a link), users have `emailVerified`, and the password rules live in `helpers/accountRules.js`
+  - [ ] **Trust**: a short privacy page, a "Report a problem" link (to an address on the new domain), and a friendly "waking up" message while the free server starts
+  - Staying on Render's free plan for now; upgrade if people complain about the wait
 
 ---
 

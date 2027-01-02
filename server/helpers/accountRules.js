@@ -57,6 +57,11 @@ const isEmailTaken = async (users, clean, exceptUserId = null) => {
     return Boolean(found);
 };
 
+// Did saving fail because the DATABASE refused a second account with this email?
+// (See the unique index in db.js. 11000 is MongoDB's number for "this already exists".)
+// Only happens when two requests with the same email arrive at the same moment.
+const isEmailTakenError = (err) => err.code === 11000 && Boolean(err.keyPattern?.email);
+
 // ---------- Password ----------
 
 // At least 8 characters, so passwords like "1" aren't allowed.
@@ -92,6 +97,7 @@ module.exports = {
     cleanEmail,
     emailError,
     isEmailTaken,
+    isEmailTakenError,
     passwordError,
     hashPassword,
     isRightPassword,
