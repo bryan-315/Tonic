@@ -1,0 +1,54 @@
+/* "Tonic has moved" (MovedNotice.js). Only on the old address. Scrolls away with the page. */
+.notice {
+    padding: 0 0.75rem;
+    background-color: var(--bar-bg);
+    border: 1px solid var(--button-main-bg);
+    border-radius: 6px;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+/* The line that's always visible. Tall enough to tap easily. */
+.title {
+    padding: 0.75rem 0;
+    cursor: pointer;
+}
+
+.text {
+    margin: 0 0 0.75rem;
+}
+
+.steps {
+    margin: 0 0 0.75rem;
+    padding-left: 1.5rem; /* room for the 1. 2. 3. */
+}
+.steps li {
+    margin-bottom: 0.35rem;
+}
+
+/* Diary changes that would be left behind */
+.warning {
+    margin: 0 0 0.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--warning);
+    border-radius: 6px;
+    background-color: var(--warning-bar-bg);
+    color: var(--warning);
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 0.75rem;
+    padding: 0 1rem;
+    border-radius: 6px;
+    background-color: var(--button-main-bg);
+    color: var(--button-main-text);
+}
+.button:hover {
+    background-color: var(--button-main-hover-bg);
+    color: var(--button-main-hover-text);
+}

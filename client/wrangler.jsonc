@@ -5,9 +5,19 @@
 //
 // .jsonc = JSON that allows comments (normal JSON doesn't).
 {
-  // The project's name on Cloudflare. It's also the website's address:
+  // The project's name on Cloudflare. It's also in the website's first, free address:
   // tonic-supercharged.<your-account>.workers.dev
   "name": "tonic-supercharged",
+
+  // The website's own address (bought on Cloudflare, 2027-01-02). custom_domain: true means
+  // Cloudflare makes the DNS record (the "signpost") and the https certificate by itself.
+  "routes": [
+    { "pattern": "tonicmacros.com", "custom_domain": true }
+  ],
+
+  // Keep the old workers.dev address working too. Cloudflare turns it OFF by itself as soon as
+  // "routes" exists, and people who installed Tonic from there would lose their app.
+  "workers_dev": true,
 
   // Which version of Cloudflare's behaviour to use. Cloudflare never changes how an existing
   // project behaves on its own; it only changes if we move this date forward ourselves.

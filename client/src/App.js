@@ -30,6 +30,7 @@ import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import Footer from './components/Footer';
 import OfflineBar from './components/OfflineBar';
+import MovedNotice from './components/MovedNotice';
 import RecipeColors from './components/RecipeColors';
 
 //Style imports
@@ -67,6 +68,8 @@ const App = () => {
             <div className={layout.container}>
                 {/* "Offline: showing saved data." (only shows while the server can't be reached) */}
                 <OfflineBar />
+                {/* "Tonic has moved" (only shows on the old address) */}
+                <MovedNotice />
                 <Navbar />
                 <main className={layout.mainContent}>
                     <Routes>

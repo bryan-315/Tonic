@@ -507,6 +507,10 @@ Things noticed while using the live app every day, before starting React Native.
     - [x] The database itself refuses two accounts with the same email
     - [x] Read-only user in Atlas, `server/.env.backup` filled in, first real backup made and tested (2027-01-02). In PowerShell, type `yarn.cmd` instead of `yarn`
   - [ ] **A domain name**, used for the website and the emails. Before more people join: phones treat a new address as a new app, so everyone backs up their diary, logs in again and reinstalls. The old address keeps working
+    - [x] Bought `tonicmacros.com` on Cloudflare (2027-01-02, about $10 a year, auto-renew). If it ever lapses: the emails and the new address stop, the old address and everyone's data don't
+    - [x] Connected in `client/wrangler.jsonc`; the old `workers.dev` address stays on and shows a "Tonic has moved" notice (`MovedNotice.js`). Not an automatic forward: diary entries not backed up yet would be left behind
+    - [ ] `www.tonicmacros.com` forwards to `tonicmacros.com` (Cloudflare redirect rule)
+    - [ ] Everyone has switched. Later: remove the notice, and the old address from Render's `CLIENT_URL`
   - [ ] **Emails** with Resend (free: 100 a day; use its web API, Render's free plan blocks normal email ports)
     - "Forgot password?": a link that works once, for one hour. Resetting logs out the other devices
     - Confirm your email after signing up or changing it. People can use Tonic before confirming, with a small reminder
